@@ -15,9 +15,10 @@ pwsh -File rust/package.ps1 -Renderer Software -OutputDirectory C:/build/HotPE-S
 pwsh -File rust/package.ps1 -WebView2SdkPackage C:/downloads/Microsoft.Web.WebView2.nupkg
 
 The default output is out/rust/HotPE_Client.7z. It contains a single
-HotPE_Client directory with the client and bundled tools. The script builds
-on x64 Windows using Rust and the bundled 7-Zip. It uses the SDK archive
-pinned in webview2-loader.json for the embedded Docs WebView2 loader.
+HotPE_Client directory with the client. The tools and the Docs WebView2
+loader are embedded into the executable and extracted to a temporary
+directory at runtime. The script builds on x64 Windows using Rust and the
+bundled 7-Zip, and uses the SDK archive pinned in webview2-loader.json.
 #>
 [CmdletBinding()]
 param(
@@ -38,7 +39,6 @@ $Repository = Split-Path -Parent $PSScriptRoot
 $Manifest = Join-Path $PSScriptRoot 'Cargo.toml'
 $Program = 'HotPE_Client.exe'
 $Application = 'HotPE_Client'
-$DocsTools = 'resources/tools/docs'
 $SevenZip = Join-Path $Repository 'resources/tools/7z/7z.exe'
 $RendererArgs = @()
 if ($Renderer -eq 'Software') {
@@ -99,7 +99,13 @@ function Export-WebView2Files {
 }
 
 Push-Location -LiteralPath $Repository
+$SdkStage = $null
 try {
+    $SdkStage = Join-Path $OutputDirectory ('.hotpe-webview2-' + [Guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($SdkStage)
+    Export-WebView2Files (Join-Path $PSScriptRoot 'webview2-loader.json') $WebView2SdkPackage $SdkStage $SdkStage
+    $env:HOTPE_WEBVIEW2_LOADER = Join-Path $SdkStage 'WebView2Loader.dll'
+
     $BuildOutput = & cargo build --locked --release --manifest-path $Manifest --message-format=json-render-diagnostics --bin $Application @RendererArgs
     $BuildExitCode = $LASTEXITCODE
     $Executables = @{}
@@ -148,11 +154,6 @@ try {
     }
     $Metadata = ($MetadataOutput -join "`n") | ConvertFrom-Json
 
-    $Tools = & git -c core.quotePath=false ls-files -- 'resources/tools'
-    if ($LASTEXITCODE -ne 0 -or @($Tools).Count -eq 0) {
-        throw 'Cannot list bundled tools. Run from a checkout of the repository.'
-    }
-
     $Stage = Join-Path $OutputDirectory ('.hotpe-package-' + [Guid]::NewGuid().ToString('N'))
     $Payload = Join-Path $Stage $Application
     $Archive = Join-Path $Stage "$Application.7z"
@@ -166,10 +167,12 @@ try {
         Copy-PackageFile (Join-Path $PSScriptRoot 'ui/SEMI-ICONS-LICENSE.txt') (Join-Path $Payload 'licenses/Semi-Icons.txt')
         Copy-PackageFile (Join-Path $PSScriptRoot 'ui/ICON-PARK-LICENSE.txt') (Join-Path $Payload 'licenses/IconPark.txt')
         Copy-PackageFile (Join-Path $PSScriptRoot 'ui/fonts/Noto-Emoji-OFL.txt') (Join-Path $Payload 'licenses/Noto-Emoji-OFL.txt')
-        foreach ($Tool in $Tools) {
-            Copy-PackageFile (Join-Path $Repository $Tool) (Join-Path $Payload $Tool)
+        $Sdk = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'webview2-loader.json') -Raw | ConvertFrom-Json
+        foreach ($File in $Sdk.files) {
+            if (-not $File.embed) {
+                Copy-PackageFile (Join-Path $SdkStage $File.destination) (Join-Path $Payload $File.destination)
+            }
         }
-        Export-WebView2Files (Join-Path $PSScriptRoot 'webview2-loader.json') $WebView2SdkPackage $Stage $Payload
 
         foreach ($Package in $Metadata.packages) {
             $PackageDirectory = Split-Path -Parent $Package.manifest_path
@@ -204,6 +207,8 @@ Extract the complete HotPE_Client folder and run HotPE_Client.exe.
 The native interface is built with Rust and Slint.
 The Docs page embeds the installed WebView2 Runtime and opens the official
 site in the default browser when WebView2 is unavailable.
+The bundled tools and the WebView2 loader are embedded in the executable.
+They are extracted to a temporary directory at startup and removed on exit.
 
 ## Portable data
 
@@ -237,12 +242,13 @@ are under licenses/.
             })
             if (
                 $Paths -cnotcontains "$Application/$Program" -or
-                $Paths -cnotcontains "$Application/resources/tools/7z/7z.exe" -or
-                $Paths -cnotcontains "$Application/$DocsTools/WebView2Loader.dll" -or
                 $Paths -cnotcontains "$Application/licenses/Semi-Icons.txt" -or
-                @($Paths | Where-Object { $_ -cne $Application -and -not $_.StartsWith("$Application/") }).Count -ne 0
+                @($Paths | Where-Object {
+                    ($_ -cne $Application -and -not $_.StartsWith("$Application/")) -or
+                    $_.StartsWith("$Application/resources/tools/")
+                }).Count -ne 0
             ) {
-                throw 'The archive does not match the legacy portable layout.'
+                throw 'The archive does not match the expected portable layout.'
             }
         }
         finally {
@@ -283,5 +289,9 @@ are under licenses/.
     }
 }
 finally {
+    Remove-Item Env:HOTPE_WEBVIEW2_LOADER -ErrorAction SilentlyContinue
+    if ($SdkStage -and (Test-Path -LiteralPath $SdkStage -PathType Container)) {
+        Remove-Item -LiteralPath $SdkStage -Recurse -Force
+    }
     Pop-Location
 }

@@ -118,8 +118,22 @@ pub struct Controller {
 }
 
 impl Controller {
+    // The Windows client always passes the toolset extracted from the executable.
+    #[cfg_attr(all(windows, not(test)), allow(dead_code))]
     pub fn new(root: PathBuf, fixture: bool) -> Result<Self> {
-        let paths = LocalPaths::new(root);
+        Self::with_tools(root, fixture, None)
+    }
+
+    /// Uses a toolset extracted from the executable instead of `<root>/resources/tools`.
+    pub fn new_with_tools(root: PathBuf, fixture: bool, tools: PathBuf) -> Result<Self> {
+        Self::with_tools(root, fixture, Some(tools))
+    }
+
+    fn with_tools(root: PathBuf, fixture: bool, tools: Option<PathBuf>) -> Result<Self> {
+        let mut paths = LocalPaths::new(root);
+        if let Some(tools) = tools {
+            paths.tools = tools;
+        }
         let (events, incoming) = mpsc::channel();
         let mut log = Vec::new();
         if !fixture && let Err(error) = paths.ensure_directories() {

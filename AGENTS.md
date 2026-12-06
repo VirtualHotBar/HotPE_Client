@@ -53,7 +53,7 @@ python rust/visual/legacy/prepare.py \
 | `rust/ui/` | Slint native UI |
 | `rust/visual/` | Fixture rendering and legacy screenshot comparison |
 | `docs/` | Rust migration acceptance spec and parity checker |
-| `resources/tools/` | Shipped portable tools; keep versions and architecture consistent |
+| `resources/tools/` | Portable tools embedded into the client at build time; keep versions and architecture consistent |
 
 ## Rules
 

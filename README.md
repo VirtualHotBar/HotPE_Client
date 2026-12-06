@@ -53,7 +53,7 @@ git fetch origin archive/electron-20261206:refs/remotes/origin/archive/electron-
 | `rust/ui/` | Slint 原生界面 |
 | `rust/visual/` | 固定状态渲染和旧版截图对照 |
 | `docs/` | 迁移验收规范和静态对照脚本 |
-| `resources/tools/` | 随客户端分发的便携工具 |
+| `resources/tools/` | 构建时压缩嵌入客户端的便携工具源文件 |
 
 `resources/config.json`、`resources/files/`、`resources/temp/` 和 `out/` 是用户数据或
 构建产物，不进入 Git。

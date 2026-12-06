@@ -183,7 +183,7 @@ python3 docs/check-rust-parity.py
 | Windows x64 HTTPS 更新链路兼容测试 | 在隔离 Wine 10.0 正常启动 `acc195b4…`，从回环 TLS 1.2 服务读取清单。在临时证书存储加入测试 CA 并预缓存有效 CRL，用原生更新弹窗确认，该轮候选归档 `5dc6f00b…` 下载一次，739 个安装文件核对后自动启动 `ce1ac10b…` 并显示更新完成。旧程序已备份，配置和缓存保持原字节。真实 Windows 的线上 HTTPS 更新链路待验收。 |
 | Windows x64 带摘要的 HTTPS 更新兼容测试 | 候选 `e7ac5f8f…` 在隔离 Wine 10.0 使用官方 x64 aria2 1.35.0 测试工具，从 TLS 1.2 服务下载实际候选归档 `c14bf528…`。正确摘要场景完成同版测试部署及重启，739 个安装文件逐项核对，配置和缓存保持原字节。错误摘要场景显示「SHA-256 校验失败」，清理暂存文件，保留原客户端与配置。进程跟踪确认 aria2 使用相对下载目录且启用证书检查。候选归档仍含原 i686 aria2，在真实 Windows 上的执行待验收。 [官方 aria2 发布页](https://github.com/aria2/aria2/releases/tag/release-1.35.0) |
 | Wine 证书校验对照 | 在新建的 Wine 证书库用同一组临时 CA、叶证书和有效 CRL 复测。服务端送出完整链时，缺少受信根和主机名不匹配均被拒绝，HTTP 请求数为零。仅送出叶证书时，Wine CryptoAPI 标出链不完整，SSL 策略仍返回成功，实际 Rust 请求复现相同行为。真实 Windows 上的证书校验待复测。 [TLS 客户端](../rust/src/online.rs) |
-| 文档组件部署和回退 | 临时目录夹具覆盖从无文档助手的旧包升级，以及替换旧助手后新版启动失败。验证助手、加载器、微软许可和声明随新版一同就位。失败时恢复旧工具和许可，拒绝的完整文件回到暂存目录。配置、PE、HPM 和客户端缓存及其他用户文件保持原字节。真实 Windows 上文档窗口运行时的文件占用待实测。 [更新夹具](../rust/src/online/update.rs) |
+| 文档组件部署和回退 | 临时目录夹具覆盖从无文档助手的旧包升级，以及替换旧助手后新版启动失败。验证助手、加载器、微软许可和声明随新版一同就位。失败时恢复旧工具和许可，拒绝的完整文件回到暂存目录。配置、PE、HPM 和客户端缓存及其他用户文件保持原字节。2026-12-06 已在真实 Windows 验证文档页打开后正常退出，嵌入的 WebView2 加载器随临时工具目录删除，无残留文件占用。 [更新夹具](../rust/src/online/update.rs) |
 | Windows x64 HPM 属性兼容测试 | 用 GNU 目标编译 Rust 测试，在隔离 Wine 10.0 中运行 `local::tests::enabling_and_disabling_keeps_user_module_attributes`。验证临时目录内模块启用、禁用和还原时保留隐藏、系统属性。在 Windows 实机的文件系统上仍需复测。 [测试夹具](../rust/src/local/tests.rs) |
 | Windows x64 HPM 下载与管理兼容测试 | 候选 `bed9f74d…` 在隔离 Wine 10.0 中通过只读清单夹具识别临时 `H:` 卷，用官方 x64 aria2 1.35.0 完成回环下载测试。首次关窗保留 2,097,152 字节暂存数据和实际续传记录。重启后客户端发出非零 Range 请求，安装的 4,340,000 字节与源数据哈希一致。另一次主动取消清理自己的暂存文件，保留另一任务的缓存及已安装模块。启用、禁用和删除使用原生模块管理页，旧安装标记和配置字节保持一致。随包 i686 下载器及真实 Windows 存储枚举待验收。 |
 | Windows x64 系统 PE 安装、更新和卸载兼容测试 | GNU 候选 `e4292728…` 在无块设备的隔离 Wine 10.0 环境中，使用随包 Windows 7-Zip 解包，在临时系统卷核对 WIM 和 SDI 的文件哈希。Legacy 固件和 BCD 由测试替身提供，逐项验证 56 次调用的参数、次序和读回分支。错误 SDI 分区触发回退，原文件逐字节恢复。重试成功使用 260102 镜像，保留同名暂存文件，迁移旧模块并保留禁用状态与壁纸。设置页用 Shift+↑ 将等待时间从 9 秒改为 19 秒并保存。卸载只移除 HotPE 目录，保留用户测试文件。真实 Windows 的 BCD、UEFI、写盘和启动待实测。 [安装与回退](../rust/src/platform/windows/system.rs) |
@@ -369,16 +369,16 @@ Windows 桌面和 WinPE 的运行条件各自验收。GNU 候选和随包 7-Zip 
 | `HotPE_Client.exe` | 41,995,704 | `d76d8101015c26f2a7b77f34d890053797b612f202ca6bba6986dde5d9eb6838` |
 | `HotPE_Client.7z` | 18,418,846 | `6533f4077d74654b146e4a0f783f50606cd5dd5fee53aed807b8a9f91f838b02` |
 
-当前 Windows 构建把文档 WebView2 嵌入主程序内容区，通过绝对路径动态加载随包的 `resources/tools/docs/WebView2Loader.dll`，运行时使用系统已安装的 WebView2。主程序导入表不需要 WebView2 DLL，也不再包含独立文档程序。 [嵌入视图](../rust/src/docs/webview.rs) · [浏览器回退](../rust/src/docs/browser.rs) · [加载器清单](../rust/webview2-loader.json)
+当前 Windows 构建把文档 WebView2 嵌入主程序内容区。构建脚本把 `resources/tools` 和固定版本的 `WebView2Loader.dll` 打包为确定性的 zstd tar，再用 `include_bytes!` 嵌入主程序；启动时释放到 `%TEMP%\HotPE-tools-*`，通过绝对路径加载其中的加载器，并使用系统已安装的 WebView2。退出时先关闭并释放加载器和 WebView 线程，再删除工具与文档临时目录。主程序导入表不需要 WebView2 DLL，也不再包含独立文档程序。 [嵌入视图](../rust/src/docs/webview.rs) · [工具释放](../rust/src/tools.rs) · [浏览器回退](../rust/src/docs/browser.rs) · [加载器清单](../rust/webview2-loader.json)
 
 ### Windows MSVC 内嵌文档构建
 
-2026-12-06 在 Windows 10.0.26300 x64 用 Rust 1.100.1 MSVC 构建 `winit-software` 发布版，并以固定版本的 Microsoft WebView2 SDK 加载器打包。实际窗口在 900×640 逻辑尺寸、150% 缩放下把官网首页绘制在侧栏右侧的内容区；切换到设置页时 WebView2 子窗口隐藏，返回文档页后恢复同一页面。便携归档通过 `rust/verify-release.py`，共 42 个成员，不含 `HotPE_Docs.exe`、内置文章或搜索索引。
+2026-12-06 在 Windows 10.0.26300 x64 用 Rust 1.100.1 MSVC 构建 `winit-software` 发布版，工具和加载器嵌入主程序。实际窗口在 900×640 逻辑尺寸、150% 缩放下把官网首页绘制在侧栏右侧的内容区；切换到设置页时 WebView2 子窗口隐藏，返回文档页后恢复同一页面。打开文档后出现 `%TEMP%\HotPE-docs-*`，正常关闭客户端后 `HotPE-tools-*` 与 `HotPE-docs-*` 均被删除，进程退出码为 0。便携归档通过 `rust/verify-release.py`，包含 400 个目录、708 个文件（绝大多数是 Rust 依赖许可证），不含 `resources/tools`、`WebView2Loader.dll`、`HotPE_Docs.exe`、内置文章或搜索索引。
 
 | MSVC 软件渲染产物 | 字节 | SHA-256 |
 | --- | ---: | --- |
-| `HotPE_Client.exe` | 21,765,120 | `ef26f8ac8967a45ac09a739cbfdc8087fce167a416625bbfd4c250093fe5751c` |
-| `HotPE_Client.7z` | 15,079,390 | `85a24a8debdc54c84a6a35c1f1a1884f38ef885fcf55136d03d72029e24f1b29` |
+| `HotPE_Client.exe` | 33,024,000 | `f36b21093d4a710610133e83a148c5e40542a04953648aadc73407fe2377b91b` |
+| `HotPE_Client.7z` | 17,017,497 | `62b9025941b335dd703d281db5c600528976debd145c5efa0601db2c143e40c1` |
 
 该 MSVC 构建动态链接 `VCRUNTIME140.dll` 和 Universal CRT；发布机器需要 Microsoft Visual C++ 运行库。嵌入式 WebView2 运行在客户端自身进程内，而当前客户端清单要求管理员权限。微软建议 WebView2 宿主使用标准用户完整性；本轮按嵌入式区域布局实现，禁用宿主对象、Web 消息和开发者工具，但提权宿主仍是剩余安全风险。 [WebView2 安全建议](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security#recommended-privilege-level-for-webview2-host-applications)
 

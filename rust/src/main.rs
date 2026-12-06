@@ -3,6 +3,8 @@
 
 mod controller;
 mod docs;
+#[cfg(windows)]
+mod tools;
 mod window_frame;
 
 use hotpe_client::{local, online, platform};
@@ -63,6 +65,16 @@ fn run() -> Result<()> {
     let root = root.map_or_else(default_root, Ok)?;
     let root = root.canonicalize().context("无法打开客户端目录")?;
     #[cfg(windows)]
+    let tools_dir = (!fixture)
+        .then(tools::ToolsDir::extract)
+        .transpose()
+        .context("无法准备内置工具")?;
+    #[cfg(windows)]
+    let tools_path = tools_dir.as_ref().map_or_else(
+        || root.join("resources/tools"),
+        |tools| tools.path().to_owned(),
+    );
+    #[cfg(windows)]
     let (font_family, emoji_family) = windows_ui_fonts()?;
     let window = AppWindow::new().context("无法创建 HotPE Client 窗口")?;
     window_frame::install_resize_frame(&window);
@@ -71,6 +83,13 @@ fn run() -> Result<()> {
         window.set_ui_font_family(font_family.into());
         window.set_home_emoji_font_family(emoji_family.into());
     }
+    #[cfg(windows)]
+    let controller = Rc::new(RefCell::new(controller::Controller::new_with_tools(
+        root,
+        fixture,
+        tools_path.clone(),
+    )?));
+    #[cfg(not(windows))]
     let controller = Rc::new(RefCell::new(controller::Controller::new(root, fixture)?));
 
     let weak_window = window.as_weak();
@@ -96,7 +115,10 @@ fn run() -> Result<()> {
     let weak_window = window.as_weak();
     let event_state = Rc::clone(&controller);
     #[cfg(windows)]
-    let docs_view = Rc::new(RefCell::new(docs::DocsWebView::new(fixture)));
+    let docs_view = Rc::new(RefCell::new(docs::DocsWebView::new(
+        fixture,
+        tools_path.join("docs").join("WebView2Loader.dll"),
+    )));
     #[cfg(windows)]
     let docs_tick = Rc::clone(&docs_view);
     timer.start(
@@ -114,7 +136,12 @@ fn run() -> Result<()> {
     controller.borrow_mut().start(&window);
     let result = window.run().context("HotPE Client 界面运行失败");
     #[cfg(windows)]
-    docs_view.borrow_mut().shutdown();
+    {
+        docs_view.borrow_mut().shutdown();
+        if let Some(tools) = tools_dir {
+            tools.cleanup();
+        }
+    }
     result
 }
 

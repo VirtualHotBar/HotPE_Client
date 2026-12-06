@@ -35,7 +35,7 @@ cargo build --locked --release --manifest-path rust/Cargo.toml --target x86_64-p
   --no-default-features --features winit-software
 ```
 
-在 Windows PowerShell 中运行 `./rust/package.ps1`，生成 `out/rust/HotPE_Client.7z` 并打印 SHA-256。便携包包含主程序、当前版本工具以及 `resources/tools/docs` 下的 WebView2 加载器。打包脚本按固定版本下载并校验 Microsoft SDK，也可通过 `-WebView2SdkPackage` 传入已下载的包。运行时使用 Windows 已安装的 WebView2。旧配置、镜像缓存和临时下载属于使用者的便携目录数据。 [SDK 摘要清单](webview2-loader.json)
+在 Windows PowerShell 中运行 `./rust/package.ps1`，生成 `out/rust/HotPE_Client.7z` 并打印 SHA-256。便携包只包含主程序、说明和许可证；`resources/tools` 与 WebView2 加载器在构建时以 zstd 压缩 tar 嵌入可执行文件，启动时释放到 `%TEMP%\HotPE-tools-*`，正常退出时删除。打包脚本按固定版本下载并校验 Microsoft SDK，也可通过 `-WebView2SdkPackage` 传入已下载的包，并把加载器路径通过 `HOTPE_WEBVIEW2_LOADER` 交给构建脚本。运行时使用 Windows 已安装的 WebView2，其临时用户数据目录 `%TEMP%\HotPE-docs-*` 也会在退出时清理。旧配置、镜像缓存和临时下载属于使用者的便携目录数据。 [SDK 摘要清单](webview2-loader.json)
 
 用 `./rust/package.ps1 -Renderer Software -OutputDirectory out/rust-software` 可以另外生成软件渲染版便携包。
 
@@ -45,7 +45,7 @@ cargo build --locked --release --manifest-path rust/Cargo.toml --target x86_64-p
 python rust/verify-release.py --exe rust/target/release/HotPE_Client.exe --archive out/rust/HotPE_Client.7z
 ```
 
-验证器检查 x64 GUI PE 的权限清单、主程序图标、普通和延迟 DLL 导入、归档结构，以及程序、工具、WebView2 加载器和许可证的字节一致性。Windows 实机验收覆盖内嵌文档、浏览器回退、启动、写盘、BCD 和更新。
+验证器检查 x64 GUI PE 的权限清单、主程序图标、普通和延迟 DLL 导入、归档结构，以及程序和许可证的字节一致性；归档不得包含 `resources/tools` 或 WebView2 加载器。Windows 实机验收覆盖内嵌文档、浏览器回退、启动、写盘、BCD 和更新。
 
 ## 验证
 

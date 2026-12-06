@@ -4,18 +4,21 @@
   "files": [
     {
       "source": "build/native/x64/WebView2Loader.dll",
-      "destination": "resources/tools/docs/WebView2Loader.dll",
-      "sha256": "37996d81f0f3a13e93549f74f722fce25d70b00e93e4a470c34b75d7231bfd1d"
+      "destination": "WebView2Loader.dll",
+      "sha256": "37996d81f0f3a13e93549f74f722fce25d70b00e93e4a470c34b75d7231bfd1d",
+      "embed": true
     },
     {
       "source": "LICENSE.txt",
       "destination": "licenses/Microsoft-WebView2-LICENSE.txt",
-      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+      "embed": false
     },
     {
       "source": "NOTICE.txt",
       "destination": "licenses/Microsoft-WebView2-NOTICE.txt",
-      "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+      "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+      "embed": false
     }
   ]
 }

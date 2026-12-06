@@ -13,8 +13,6 @@ import xml.etree.ElementTree as ET
 
 ROOT = "HotPE_Client"
 PROGRAM = f"{ROOT}.exe"
-DOCS_TOOLS = "resources/tools/docs"
-WEBVIEW2_LOADER_PATH = f"{DOCS_TOOLS}/WebView2Loader.dll"
 BROWSER_DLLS = ("chrome", "chromium", "electron", "webview2", "libcef", "msedge", "mshtml", "ieframe")
 WINDOWS_DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|CLOCK\$|(?:COM|LPT)[1-9¹²³])", re.IGNORECASE)
 PE_FORMAT = "<HHIIIHH"
@@ -257,22 +255,22 @@ def verify_release(repo: Path, exe: Path, archive: Path, seven_zip: Path) -> Non
     sources = {f"{ROOT}/{PROGRAM}": exe}
     for relative, source in NOTICE_SOURCES.items():
         sources[f"{ROOT}/{relative}"] = repo / source
-    tool_paths = subprocess.run(
-        ["git", "-C", str(repo), "ls-files", "-z", "--", "resources/tools"],
-        check=True, capture_output=True, encoding="utf-8",
-    ).stdout.split("\0")
-    tools = [path for path in tool_paths if path]
-    require(bool(tools), "no bundled tools were found in Git")
-    for tool in tools:
-        sources[f"{ROOT}/{tool}"] = repo / tool
     expected = {name: digest_file(source) for name, source in sources.items()}
     sdk = json.loads((repo / "rust/webview2-loader.json").read_text(encoding="utf-8"))
     require(
-        any(entry["destination"] == WEBVIEW2_LOADER_PATH for entry in sdk["files"]),
-        "the pinned WebView2 loader must be packaged under resources/tools/docs",
+        any(
+            entry.get("embed") and entry["destination"] == "WebView2Loader.dll"
+            for entry in sdk["files"]
+        ),
+        "the pinned WebView2 loader must be embedded into the executable",
     )
     for entry in sdk["files"]:
-        expected[f"{ROOT}/{entry['destination']}"] = entry["sha256"]
+        if not entry.get("embed"):
+            expected[f"{ROOT}/{entry['destination']}"] = entry["sha256"]
+    require(
+        not any(path.startswith(f"{ROOT}/resources/tools") for path in entries),
+        "the archive must not ship the embedded resources/tools tree",
+    )
     readme = f"{ROOT}/README.md"
     regular = expected.keys() | {readme}
     allowed_dirs = {ROOT}

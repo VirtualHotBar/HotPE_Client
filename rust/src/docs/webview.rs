@@ -10,6 +10,7 @@ use std::cell::RefCell;
 use std::ffi::c_void;
 use std::io;
 use std::os::windows::ffi::OsStrExt;
+use std::path::{Path, PathBuf};
 use std::ptr::null_mut;
 use std::rc::Rc;
 use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
@@ -23,15 +24,15 @@ use webview2_com::{
     CoTaskMemPWSTR, CoreWebView2EnvironmentOptions, CreateCoreWebView2ControllerCompletedHandler,
     CreateCoreWebView2EnvironmentCompletedHandler, NewWindowRequestedEventHandler,
 };
-use windows_sys::Win32::Foundation::{FreeLibrary, HWND, LPARAM, LRESULT, WPARAM};
+use windows_sys::Win32::Foundation::{FreeLibrary, HMODULE, HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUninitialize};
 use windows_sys::Win32::System::LibraryLoader::{
     GetModuleHandleW, GetProcAddress, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR,
     LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CREATESTRUCTW, CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, GWLP_USERDATA,
-    GetMessageW, GetWindowLongPtrW, IDC_ARROW, IsWindow, KillTimer, LoadCursorW, MSG, PostMessageW,
+    CREATESTRUCTW, CreateWindowExW, DefWindowProcW, DispatchMessageW, GWLP_USERDATA, GetMessageW,
+    GetWindowLongPtrW, IDC_ARROW, IsWindow, KillTimer, LoadCursorW, MSG, PostMessageW,
     PostQuitMessage, RegisterClassW, SW_HIDE, SW_SHOW, SWP_NOACTIVATE, SWP_NOZORDER, SetTimer,
     SetWindowLongPtrW, SetWindowPos, ShowWindow, TranslateMessage, WM_APP, WM_CLOSE, WM_DESTROY,
     WM_NCCREATE, WM_NCDESTROY, WM_TIMER, WNDCLASSW, WS_CHILD,
@@ -56,16 +57,19 @@ pub struct DocsWebView {
     failed: bool,
     browser_opened: bool,
     fixture: bool,
+    loader: PathBuf,
     shutting_down: bool,
 }
 
 impl DocsWebView {
-    pub fn new(fixture: bool) -> Self {
+    /// `loader` is the WebView2Loader.dll extracted next to the bundled tools.
+    pub fn new(fixture: bool, loader: PathBuf) -> Self {
         Self {
             host: None,
             failed: false,
             browser_opened: false,
             fixture,
+            loader,
             shutting_down: false,
         }
     }
@@ -90,7 +94,7 @@ impl DocsWebView {
             let Some(parent) = window_handle(ui) else {
                 return;
             };
-            match Host::start(parent, bounds, visible) {
+            match Host::start(parent, bounds, visible, self.loader.clone()) {
                 Ok(host) => self.host = Some(host),
                 Err(error) => {
                     self.fail(&error);
@@ -179,13 +183,19 @@ impl Drop for DocsWebView {
 struct Host {
     state: Arc<Mutex<ViewState>>,
     status: Receiver<Status>,
-    _thread: std::thread::JoinHandle<()>,
+    thread: Option<std::thread::JoinHandle<()>>,
+    profile: tempfile::TempDir,
     ready: bool,
     shutting_down: bool,
 }
 
 impl Host {
-    fn start(parent: isize, bounds: ViewBounds, visible: bool) -> Result<Self> {
+    fn start(parent: isize, bounds: ViewBounds, visible: bool, loader: PathBuf) -> Result<Self> {
+        let profile = tempfile::Builder::new()
+            .prefix("HotPE-docs-")
+            .tempdir()
+            .context("无法准备文档视图的临时目录。")?;
+        let profile_path = profile.path().to_owned();
         let state = Arc::new(Mutex::new(ViewState {
             bounds,
             visible,
@@ -198,7 +208,7 @@ impl Host {
             .name("HotPE docs WebView2".into())
             .spawn(move || {
                 let reporter = sender.clone();
-                if let Err(error) = run_host(parent, &thread_state, sender) {
+                if let Err(error) = run_host(parent, &thread_state, loader, profile_path, sender) {
                     let _ = reporter.send(Status::Failed(format!("{error:#}")));
                 }
             })
@@ -206,7 +216,8 @@ impl Host {
         Ok(Self {
             state,
             status,
-            _thread: thread,
+            thread: Some(thread),
+            profile,
             ready: false,
             shutting_down: false,
         })
@@ -228,6 +239,27 @@ impl Host {
         if hwnd != 0 {
             // SAFETY: Posting to a destroyed window fails harmlessly.
             unsafe { PostMessageW(hwnd as HWND, WM_CLOSE, 0, 0) };
+        }
+        if let Some(thread) = self.thread.take() {
+            // The WebView thread owns the loaded loader. Wait for it to finish so the caller can
+            // delete the extracted tool directory afterwards.
+            if thread.join().is_err() {
+                eprintln!("文档 WebView 线程异常结束");
+            }
+        }
+        // The browser process releases its profile files shortly after the controller closes.
+        for attempt in 0..50 {
+            match std::fs::remove_dir_all(self.profile.path()) {
+                Ok(()) => break,
+                Err(error) if error.kind() == io::ErrorKind::NotFound => break,
+                Err(error) if attempt == 49 => {
+                    eprintln!(
+                        "无法清理文档 WebView 临时目录 {}: {error}",
+                        self.profile.path().display()
+                    );
+                }
+                Err(_) => std::thread::sleep(Duration::from_millis(100)),
+            }
         }
     }
 }
@@ -328,22 +360,28 @@ impl HostWindow {
 impl Drop for HostWindow {
     fn drop(&mut self) {
         close_controller(&self.context);
-        // SAFETY: A live window handle belongs to this thread; the context is still alive.
+        // Never destroy the child window here: the client thread may already be joining this
+        // thread, and DestroyWindow would synchronously send WM_PARENTNOTIFY to the blocked
+        // Slint thread. Hiding it is enough; the OS destroys it with the parent or process.
+        // SAFETY: A live window handle belongs to this thread.
         unsafe {
             if IsWindow(self.handle) != 0 {
-                DestroyWindow(self.handle);
+                ShowWindow(self.handle, SW_HIDE);
             }
         }
     }
 }
 
-fn run_host(parent: isize, state: &Arc<Mutex<ViewState>>, status: Sender<Status>) -> Result<()> {
+fn run_host(
+    parent: isize,
+    state: &Arc<Mutex<ViewState>>,
+    loader_path: PathBuf,
+    profile: PathBuf,
+    status: Sender<Status>,
+) -> Result<()> {
     let _apartment = Apartment::enter()?;
-    let init = load_environment_function()?;
-    let profile = tempfile::Builder::new()
-        .prefix("HotPE-docs-")
-        .tempdir()
-        .context("无法准备文档视图的临时目录。")?;
+    let loader = Loader::load(&loader_path)?;
+    let init = loader.function;
     let context = Rc::new(HostContext {
         state: Arc::clone(state),
         controller: RefCell::new(None),
@@ -370,7 +408,7 @@ fn run_host(parent: isize, state: &Arc<Mutex<ViewState>>, status: Sender<Status>
             wake(host_handle);
             Ok(())
         }));
-    let profile_path = wide_path(profile.path());
+    let profile_path = wide_path(&profile);
     // SAFETY: The data-directory buffer and COM interfaces remain valid during the call.
     // A null browser folder selects a locally installed runtime.
     unsafe {
@@ -384,6 +422,9 @@ fn run_host(parent: isize, state: &Arc<Mutex<ViewState>>, status: Sender<Status>
     }
     .context("无法初始化系统 WebView2。")?;
     let environment = timer.wait(environment)?;
+    // The loader only creates the environment. Release it before the client removes the
+    // temporary tools directory on exit.
+    drop(loader);
     if closed(state) {
         return Ok(());
     }
@@ -525,17 +566,19 @@ fn apply(context: &HostContext) {
     }
 }
 
-fn load_environment_function() -> Result<EnvironmentFn> {
-    let executable = std::env::current_exe().context("无法定位客户端程序")?;
-    let directory = executable.parent().context("无法定位客户端程序目录")?;
-    let candidates = [
-        directory.join("WebView2Loader.dll"),
-        directory.join("resources/tools/docs/WebView2Loader.dll"),
-    ];
-    for loader in &candidates {
-        if !loader.is_file() {
-            continue;
-        }
+/// Keeps WebView2Loader.dll mapped only while the environment is being created.
+struct Loader {
+    module: HMODULE,
+    function: EnvironmentFn,
+}
+
+impl Loader {
+    fn load(loader: &Path) -> Result<Self> {
+        ensure!(
+            loader.is_file(),
+            "缺少 WebView2Loader.dll（{}）",
+            loader.display()
+        );
         let path = wide_path(loader);
         // SAFETY: The path is absolute and NUL-terminated. Dependency searches are restricted
         // to the loader's directory and System32.
@@ -558,24 +601,26 @@ fn load_environment_function() -> Result<EnvironmentFn> {
         };
         let Some(function) = function else {
             let error = io::Error::last_os_error();
-            // SAFETY: This releases the sole reference acquired above before any async use.
+            // SAFETY: This releases the sole reference acquired above.
             unsafe { FreeLibrary(module) };
             return Err(error).context("WebView2Loader.dll 缺少环境入口。");
         };
-        // SAFETY: This is the official loader export's ABI. The module stays loaded for the
-        // lifetime of the client process, including after a failed startup.
-        return Ok(unsafe {
-            std::mem::transmute::<unsafe extern "system" fn() -> isize, EnvironmentFn>(function)
-        });
+        // SAFETY: This is the official loader export's ABI.
+        Ok(Self {
+            module,
+            function: unsafe {
+                std::mem::transmute::<unsafe extern "system" fn() -> isize, EnvironmentFn>(function)
+            },
+        })
     }
-    bail!(
-        "缺少 WebView2Loader.dll（已查找 {}）",
-        candidates
-            .iter()
-            .map(|path| path.display().to_string())
-            .collect::<Vec<_>>()
-            .join(", ")
-    )
+}
+
+impl Drop for Loader {
+    fn drop(&mut self) {
+        // SAFETY: This releases the module loaded by `Loader::load`. Environment creation has
+        // completed and no call through `function` remains.
+        unsafe { FreeLibrary(self.module) };
+    }
 }
 
 fn wide_path(path: &std::path::Path) -> Vec<u16> {
@@ -626,7 +671,8 @@ unsafe extern "system" fn window_proc(
                 if let Some(context) = context {
                     close_controller(context);
                 }
-                DestroyWindow(window);
+                // Do not destroy the window while the client thread is waiting in join.
+                PostQuitMessage(0);
                 return 0;
             }
             WM_DESTROY => {

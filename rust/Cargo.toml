@@ -43,9 +43,11 @@ encoding_rs = "0.8"
 getrandom = "0.4"
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "gzip", "json", "native-tls"] }
 rfd = { version = "0.17", optional = true }
+tar = "0.4"
 webview2-com = { version = "=0.39.1", optional = true }
 windows = { version = "0.62", optional = true, features = ["Win32_Foundation", "Win32_System_Com", "Win32_System_Ole", "Win32_System_Variant", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 windows-sys = { version = "0.61", features = ["Win32_Devices_DeviceAndDriverInstallation", "Win32_Foundation", "Win32_Globalization", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_JobObjects", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_WindowsProgramming", "Win32_System_Threading"] }
+zstd = "0.13"
 
 [dev-dependencies]
 encoding_rs = "0.8"
@@ -54,3 +56,5 @@ i-slint-backend-testing = "=1.19.1"
 [build-dependencies]
 slint-build = { version = "=1.19.1", optional = true }
 embed-resource = { version = "3", optional = true }
+tar = "0.4"
+zstd = "0.13"
