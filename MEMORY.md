@@ -19,6 +19,13 @@
   `archive/electron-20261206` via `git show`; the legacy visual fixture takes
   `--source <archive checkout>`. `main` is Rust-only plus docs, resources and
   project instructions.
+- Cross-build verified on 2026-12-06 with WSL cargo 1.98.0:
+  `cargo build --locked --release --manifest-path rust/Cargo.toml
+  --target x86_64-pc-windows-gnu --no-default-features --features
+  winit-software`, with the mingw linker and `+crt-static`. Outputs are in
+  `out/rust-cross/`: `HotPE_Client.exe` 41 MB sha256 `6a82addb…ebb7` and
+  `HotPE_Docs.exe` 3.5 MB sha256 `aafef4d7…0baa`. This is the software-renderer
+  GNU build; the MSVC/Skia package is not built.
 - User data stays outside Git: `resources/config.json`, `resources/files/`,
   `resources/temp/` and `out/`. The shipped tools in `resources/tools/` are
   tracked and must stay architecture-compatible (the set mixes x64 and x86
