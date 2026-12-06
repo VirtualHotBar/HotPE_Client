@@ -13,7 +13,7 @@ pub use download::{DownloadProgress, DownloadRequest, download, download_client,
 pub use hpm_resume::{
     LegacyHpmPartial, discard_hpm_partial, publish_legacy_hpm_partial, seed_legacy_hpm_partial,
 };
-pub use update::{PreparedUpdate, apply_update, prepare_update};
+pub use update::{PreparedUpdate, apply_update, cleanup_update_stages, prepare_update};
 
 pub const DEFAULT_API: &str = "https://api.hotpe.top/";
 

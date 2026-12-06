@@ -148,7 +148,7 @@ python3 docs/check-rust-parity.py
 | Rust 构建与代码检查 | Debian 上构建 x86_64 原生可执行文件，通过命令入口验证、rustfmt 和 Clippy 全目标严格检查。在隔离的 Xvfb 中运行 `--fixture`，并用回环 API 打开实际更新弹窗。截图确认两次 Tab 后按 Enter 会关闭弹窗，点击原生关闭控件后进程正常退出。检查产物的动态库列表未发现 Chromium、Electron、WebView 或 WebKit。 |
 | Linux 夹具离线标题跳转 | 前一轮 `winit-software` 构建 `eeee115e…` 在隔离 Xvfb 以 `--fixture` 运行。搜索「审核结果」后用回车或鼠标打开标题，阅读区逐像素一致。加入全角引号后结果相同，无 IPv4 或 IPv6 连接，退出码为 0。 |
 | Rust 自动测试 | Debian 上的 `winit-software` 和 Skia CPU 分别通过 242 项测试。软件渲染版通过 `-D warnings` 的全目标 Clippy。覆盖原生鼠标和键盘、窗口角部命中、模块搜索和分类焦点、系统文档启动、浏览器回退与新窗口地址校验、文档夹具的排序和标题跳转、安装条件和结果提示、PE 卷标识及盘符复用、USB 最终布局与 UEFI 默认引导文件、OmniFs 清单解析和目标冲突、启动 API、当前与旧公告结构、gzip 解码、更新响应编码与续传保护、部分不可读的 ISO 缓存、PE 和 HPM 下载、同盘双卷同名任务、主动取消、关闭后续传、失败诊断、旧模块修改时间、便携配置兼容、客户端部署回退、系统卷设置、BCD 归属校验和卸载回退。 |
-| Windows MSVC 内嵌文档测试 | Windows 10.0.26300 x64、Rust 1.100.1 MSVC 的 `winit-software` 构建通过 173 项库测试和 19 项主程序测试；已知的 `chunks_exact_to_as_chunks` 样式告警单独排除后，全目标严格 Clippy 通过。文档嵌入使用系统 WebView2 158.0.4370.61 和随包加载器 1.0.4370.26。窗口内容区实际渲染官网首页，切换到设置后 WebView2 子窗口隐藏，返回文档后恢复同一页面。独立 `HotPE_Docs.exe`、内置文档页、离线文章和搜索索引均已移除。 [嵌入视图](../rust/src/docs/webview.rs) · [打包脚本](../rust/package.ps1) |
+| Windows MSVC 内嵌文档测试 | Windows 10.0.26300 x64、Rust 1.100.1 MSVC 的 `winit-software` 构建通过 173 项库测试和 25 项主程序测试；已知的 `chunks_exact_to_as_chunks` 样式告警单独排除后，全目标严格 Clippy 通过。文档嵌入使用系统 WebView2 158.0.4370.61 和随包加载器 1.0.4370.26。窗口内容区实际渲染官网首页，切换到设置后 WebView2 子窗口隐藏，返回文档后恢复同一页面。独立 `HotPE_Docs.exe`、内置文档页、离线文章和搜索索引均已移除。 [嵌入视图](../rust/src/docs/webview.rs) · [打包脚本](../rust/package.ps1) |
 | Windows 目标静态检查 | 含最新 OmniFs 卷核对和进程作业的源码通过 x64 MSVC 核心全目标检查。该目标的严格 Clippy 在既有磁盘接口字符解码处报告 `chunks_exact_to_as_chunks`，单独排除这条样式告警后通过。上一轮 i686 MSVC `winit-software` 通过全目标离线检查，i686 GNU 软件界面完成链接。32 位便携发行包待验收，随包外部工具混有 x86 和 x64。默认 Skia CPU 发行物的 MSVC 链接待可用的 Microsoft CRT 和 Windows SDK 导入库。 |
 | Windows 图标和清单 | 在 Linux 用 LLVM 19 把项目资源编译进 x64 GUI PE 夹具。GNU x64 候选客户端用 MinGW 资源编译器链接同一份资源。两种产物的 PE 资源表均包含 9 张原版图标和 `requireAdministrator`、`PerMonitorV2` 清单。 |
 | Windows PowerShell 语法与便携打包 | 用 PowerShell 解析磁盘清单及打包脚本。用 Linux 版 7-Zip 对含上述 PE 夹具和实际 Windows 工具的归档做完整性及解包检查，验证 SHA-256、目录结构、文件内容、数据排除及失败时保留旧包。正式客户端的归档和 Windows 打包待验证。 |
@@ -373,12 +373,12 @@ Windows 桌面和 WinPE 的运行条件各自验收。GNU 候选和随包 7-Zip 
 
 ### Windows MSVC 内嵌文档构建
 
-2026-12-06 在 Windows 10.0.26300 x64 用 Rust 1.100.1 MSVC 构建 `winit-software` 发布版，工具和加载器嵌入主程序。实际窗口在 900×640 逻辑尺寸、150% 缩放下把官网首页绘制在侧栏右侧的内容区；切换到设置页时 WebView2 子窗口隐藏，返回文档页后恢复同一页面。打开文档后出现 `%TEMP%\HotPE-docs-*`，正常关闭客户端后 `HotPE-tools-*` 与 `HotPE-docs-*` 均被删除，进程退出码为 0。便携归档通过 `rust/verify-release.py`，包含 400 个目录、708 个文件（绝大多数是 Rust 依赖许可证），不含 `resources/tools`、`WebView2Loader.dll`、`HotPE_Docs.exe`、内置文章或搜索索引。
+2026-12-06 在 Windows 10.0.26300 x64 用 Rust 1.100.1 MSVC 构建 `winit-software` 发布版，工具和加载器嵌入主程序。实际窗口在 900×640 逻辑尺寸、150% 缩放下把官网首页绘制在侧栏右侧的内容区；切换到设置页时 WebView2 子窗口隐藏，返回文档页后恢复同一页面。打开文档后出现 `%TEMP%\HotPE-docs-<pid>-*`，正常关闭客户端后 `HotPE-tools-<pid>-*` 与 `HotPE-docs-<pid>-*` 均被删除，进程退出码为 0。启动清理只删除记录进程已退出的目录，不会影响同时运行的另一个客户端；用一个伪造的已退出 PID 目录和两个并发实例分别验证。把 EXE 放在含父级 `resources/tools` 的目录中启动时，便携资源仍写入 EXE 旁的 `resources`，父目录未被使用。启动探针在窗口显示后写入 `ready`，构造不可写 `TEMP` 时探针模式以退出码 1 结束且不弹阻塞错误框；正常启动会清理遗留 `stage-*` 目录。便携归档通过 `rust/verify-release.py`，包含 415 个目录、716 个文件（绝大多数是 Rust 依赖许可证），不含 `resources/tools`、`WebView2Loader.dll`、`HotPE_Docs.exe`、内置文章或搜索索引。提权时会在支持安全描述符的临时卷上尝试给工具目录附加高完整性标签和 SYSTEM/Administrators 写、Users 读执行的 DACL；失败只记录并继续启动，以兼容 WinPE 或 FAT/网络临时卷。当前测试用户是过滤后的管理员令牌，该提权分支仍需在真实 UAC 提权进程中实测。
 
 | MSVC 软件渲染产物 | 字节 | SHA-256 |
 | --- | ---: | --- |
-| `HotPE_Client.exe` | 33,024,000 | `f36b21093d4a710610133e83a148c5e40542a04953648aadc73407fe2377b91b` |
-| `HotPE_Client.7z` | 17,017,497 | `62b9025941b335dd703d281db5c600528976debd145c5efa0601db2c143e40c1` |
+| `HotPE_Client.exe` | 33,045,504 | `7d75b24d7ecef32341a1669caf0dc7788991b42081c4f3405d60f32be7ba059d` |
+| `HotPE_Client.7z` | 17,025,820 | `85958f3bf224e2dd0d0ede44c2427b08c94068474de6b09db860ad5c94f830b6` |
 
 该 MSVC 构建动态链接 `VCRUNTIME140.dll` 和 Universal CRT；发布机器需要 Microsoft Visual C++ 运行库。嵌入式 WebView2 运行在客户端自身进程内，而当前客户端清单要求管理员权限。微软建议 WebView2 宿主使用标准用户完整性；本轮按嵌入式区域布局实现，禁用宿主对象、Web 消息和开发者工具，但提权宿主仍是剩余安全风险。 [WebView2 安全建议](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security#recommended-privilege-level-for-webview2-host-applications)
 

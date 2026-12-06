@@ -57,20 +57,20 @@ fn open_default_browser(url: &Url) -> Result<()> {
 }
 
 fn browser_url(raw: &str) -> Result<Url> {
-    let (scheme, _) = raw.split_once("://").context("文档链接地址无效")?;
+    let (scheme, _) = raw.split_once("://").context("链接地址无效")?;
     ensure!(
         scheme.eq_ignore_ascii_case("http") || scheme.eq_ignore_ascii_case("https"),
-        "文档链接必须是 HTTP 或 HTTPS 网址"
+        "链接必须是 HTTP 或 HTTPS 网址"
     );
     ensure!(
         !raw.chars()
             .any(|character| character.is_control() || character.is_whitespace()),
-        "文档链接地址无效"
+        "链接地址无效"
     );
-    let url = Url::parse(raw).context("文档链接地址无效")?;
+    let url = Url::parse(raw).context("链接地址无效")?;
     ensure!(
         url.has_host() && url.username().is_empty() && url.password().is_none(),
-        "文档链接地址无效"
+        "链接地址无效"
     );
     Ok(url)
 }

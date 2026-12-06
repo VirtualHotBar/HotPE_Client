@@ -4,6 +4,7 @@ use std::{
     io::{self, Read, Seek, SeekFrom},
     path::{Path, PathBuf},
     process::{Command, Stdio},
+    time::{Duration, Instant},
 };
 
 use anyhow::{Context, Result, bail, ensure};
@@ -447,19 +448,36 @@ pub fn apply_update(root: &Path, stage: &Path, old_pid: u32) -> Result<()> {
                 .context("无法创建更新完成标记")?;
             created_marker = true;
         }
+        let probe = stage.join("started");
+        let _ = fs::remove_file(&probe);
         let mut child = Command::new(&app)
             .current_dir(&root)
+            .env("HOTPE_STARTUP_PROBE", &probe)
             .spawn()
             .context("启动更新后的客户端失败")?;
-        std::thread::sleep(std::time::Duration::from_millis(1000));
-        match child.try_wait() {
-            Ok(Some(status)) => ensure!(status.success(), "更新后的客户端启动失败：{status}"),
-            Ok(None) => {}
-            Err(error) => {
+        let deadline = Instant::now() + Duration::from_secs(30);
+        loop {
+            if probe.is_file() {
+                break;
+            }
+            match child.try_wait() {
+                Ok(Some(status)) => {
+                    ensure!(status.success(), "更新后的客户端启动失败：{status}");
+                    bail!("更新后的客户端未完成启动握手");
+                }
+                Ok(None) => {}
+                Err(error) => {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return Err(error).context("无法检查更新后的客户端启动状态");
+                }
+            }
+            if Instant::now() >= deadline {
                 let _ = child.kill();
                 let _ = child.wait();
-                return Err(error).context("无法检查更新后的客户端启动状态");
+                bail!("更新后的客户端启动超时");
             }
+            std::thread::sleep(Duration::from_millis(100));
         }
         Ok(())
     });
@@ -475,6 +493,56 @@ pub fn apply_update(root: &Path, stage: &Path, old_pid: u32) -> Result<()> {
         }
     }
     result
+}
+
+/// Removes staging directories left by a completed self-update. Running the client proves the
+/// new version started; the apply lock avoids touching a concurrently running updater.
+pub fn cleanup_update_stages(root: &Path) {
+    let directory = root.join(UPDATE_DIRECTORY);
+    let Ok(entries) = fs::read_dir(&directory) else {
+        return;
+    };
+    let Ok(lock) = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(directory.join("apply.lock"))
+    else {
+        return;
+    };
+    if lock.try_lock().is_err() {
+        return;
+    }
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        if !name.to_string_lossy().starts_with("stage-") {
+            continue;
+        }
+        let path = entry.path();
+        let Ok(metadata) = fs::symlink_metadata(&path) else {
+            continue;
+        };
+        if metadata.is_dir()
+            && !metadata.file_type().is_symlink()
+            && !is_reparse_point(&metadata)
+            && let Err(error) = fs::remove_dir_all(&path)
+        {
+            eprintln!("无法清理更新暂存目录 {}: {error}", path.display());
+        }
+    }
+}
+
+#[cfg(windows)]
+fn is_reparse_point(metadata: &fs::Metadata) -> bool {
+    use std::os::windows::fs::MetadataExt;
+    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+    metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+}
+
+#[cfg(not(windows))]
+fn is_reparse_point(_: &fs::Metadata) -> bool {
+    false
 }
 
 #[derive(Debug)]

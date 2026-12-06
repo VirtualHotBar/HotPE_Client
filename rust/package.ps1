@@ -78,6 +78,7 @@ function Export-WebView2Files {
     }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $DestinationRoot = [IO.Path]::GetFullPath($Destination)
     $Zip = [IO.Compression.ZipFile]::OpenRead($SdkArchive)
     try {
         foreach ($File in $Sdk.files) {
@@ -85,7 +86,16 @@ function Export-WebView2Files {
             if (-not $Entry) {
                 throw "The WebView2 SDK is missing $($File.source)."
             }
-            $OutputFile = Join-Path $Destination $File.destination
+            if (
+                [IO.Path]::IsPathRooted($File.destination) -or
+                @($File.destination -split '[\\/]') -contains '..'
+            ) {
+                throw "The WebView2 destination is not a safe relative path: $($File.destination)"
+            }
+            $OutputFile = [IO.Path]::GetFullPath((Join-Path $Destination $File.destination))
+            if (-not $OutputFile.StartsWith($DestinationRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+                throw "The WebView2 destination escapes the staging directory: $($File.destination)"
+            }
             $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($OutputFile))
             [IO.Compression.ZipFileExtensions]::ExtractToFile($Entry, $OutputFile)
             if ((Get-FileHash -LiteralPath $OutputFile -Algorithm SHA256).Hash -ine $File.sha256) {
@@ -100,11 +110,23 @@ function Export-WebView2Files {
 
 Push-Location -LiteralPath $Repository
 $SdkStage = $null
+$PreviousLoader = [Environment]::GetEnvironmentVariable('HOTPE_WEBVIEW2_LOADER')
 try {
     $SdkStage = Join-Path $OutputDirectory ('.hotpe-webview2-' + [Guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($SdkStage)
-    Export-WebView2Files (Join-Path $PSScriptRoot 'webview2-loader.json') $WebView2SdkPackage $SdkStage $SdkStage
-    $env:HOTPE_WEBVIEW2_LOADER = Join-Path $SdkStage 'WebView2Loader.dll'
+    $SdkManifestPath = Join-Path $PSScriptRoot 'webview2-loader.json'
+    Export-WebView2Files $SdkManifestPath $WebView2SdkPackage $SdkStage $SdkStage
+    $SdkManifest = Get-Content -LiteralPath $SdkManifestPath -Raw | ConvertFrom-Json
+    foreach ($File in $SdkManifest.files) {
+        if (-not $File.PSObject.Properties['embed']) {
+            throw "webview2-loader.json entry $($File.destination) has no embed flag."
+        }
+    }
+    $Embedded = @($SdkManifest.files | Where-Object { $_.embed })
+    if ($Embedded.Count -ne 1) {
+        throw 'webview2-loader.json must declare exactly one embedded loader.'
+    }
+    $env:HOTPE_WEBVIEW2_LOADER = Join-Path $SdkStage $Embedded[0].destination
 
     $BuildOutput = & cargo build --locked --release --manifest-path $Manifest --message-format=json-render-diagnostics --bin $Application @RendererArgs
     $BuildExitCode = $LASTEXITCODE
@@ -130,6 +152,19 @@ try {
         [IO.Path]::GetFileName($Executable) -cne $Program
     ) {
         throw "The Rust build did not produce $Program."
+    }
+    $Image = [IO.File]::ReadAllBytes($Executable)
+    $PeOffset = [BitConverter]::ToInt32($Image, 0x3C)
+    if (
+        $PeOffset -le 0 -or
+        $PeOffset + 6 -gt $Image.Length -or
+        $Image[$PeOffset] -ne 0x50 -or
+        $Image[$PeOffset + 1] -ne 0x45 -or
+        $Image[$PeOffset + 2] -ne 0 -or
+        $Image[$PeOffset + 3] -ne 0 -or
+        [BitConverter]::ToUInt16($Image, $PeOffset + 4) -ne 0x8664
+    ) {
+        throw "The produced executable is not an AMD64 PE image: $Executable"
     }
 
     $Compiler = & rustc -vV
@@ -180,22 +215,26 @@ try {
                 continue
             }
             $LicenseDirectory = Join-Path $Payload ("licenses/rust/{0}-{1}" -f $Package.name, $Package.version)
-            $Notices = @(Get-ChildItem -LiteralPath $PackageDirectory -File | Where-Object {
-                $_.Name -like 'LICENSE*' -or $_.Name -like 'COPYING*' -or $_.Name -like 'NOTICE*'
+            $Notices = @(Get-ChildItem -LiteralPath $PackageDirectory -Recurse -File | Where-Object {
+                $Relative = [IO.Path]::GetRelativePath($PackageDirectory, $_.FullName)
+                $ParentParts = @($Relative -split '[\\/]' | Select-Object -SkipLast 1)
+                $_.Name -like 'LICENSE*' -or $_.Name -like 'COPYING*' -or $_.Name -like 'NOTICE*' -or
+                @($ParentParts | Where-Object { $_ -ieq 'LICENSES' }).Count -ne 0
             })
+            $Copied = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+            foreach ($Notice in $Notices) {
+                $Relative = [IO.Path]::GetRelativePath($PackageDirectory, $Notice.FullName)
+                if ($Copied.Add($Relative)) {
+                    Copy-PackageFile $Notice.FullName (Join-Path $LicenseDirectory $Relative)
+                }
+            }
             if ($Package.license_file) {
                 $Declared = Join-Path $PackageDirectory $Package.license_file
                 if (Test-Path -LiteralPath $Declared -PathType Leaf) {
-                    $Notices += Get-Item -LiteralPath $Declared
-                }
-            }
-            foreach ($Notice in $Notices) {
-                Copy-PackageFile $Notice.FullName (Join-Path $LicenseDirectory $Notice.Name)
-            }
-            $LicenseSet = Join-Path $PackageDirectory 'LICENSES'
-            if (Test-Path -LiteralPath $LicenseSet -PathType Container) {
-                foreach ($Notice in Get-ChildItem -LiteralPath $LicenseSet -File) {
-                    Copy-PackageFile $Notice.FullName (Join-Path (Join-Path $LicenseDirectory 'LICENSES') $Notice.Name)
+                    $Relative = [IO.Path]::GetRelativePath($PackageDirectory, $Declared)
+                    if ($Copied.Add($Relative)) {
+                        Copy-PackageFile $Declared (Join-Path $LicenseDirectory $Relative)
+                    }
                 }
             }
         }
@@ -240,15 +279,18 @@ are under licenses/.
             $Paths = @($Listing | Where-Object { $_ -like 'Path = *' } | ForEach-Object {
                 $_.Substring('Path = '.Length).Replace('\', '/')
             })
+            $Unexpected = @($Paths | Where-Object {
+                ($_ -cne $Application -and -not $_.StartsWith("$Application/")) -or
+                $_ -ceq "$Application/resources" -or
+                $_.StartsWith("$Application/resources/") -or
+                $_ -ceq "$Application/WebView2Loader.dll"
+            })
             if (
                 $Paths -cnotcontains "$Application/$Program" -or
                 $Paths -cnotcontains "$Application/licenses/Semi-Icons.txt" -or
-                @($Paths | Where-Object {
-                    ($_ -cne $Application -and -not $_.StartsWith("$Application/")) -or
-                    $_.StartsWith("$Application/resources/tools/")
-                }).Count -ne 0
+                $Unexpected.Count -ne 0
             ) {
-                throw 'The archive does not match the expected portable layout.'
+                throw "The archive does not match the expected portable layout: $($Unexpected -join ', ')"
             }
         }
         finally {
@@ -289,9 +331,18 @@ are under licenses/.
     }
 }
 finally {
-    Remove-Item Env:HOTPE_WEBVIEW2_LOADER -ErrorAction SilentlyContinue
-    if ($SdkStage -and (Test-Path -LiteralPath $SdkStage -PathType Container)) {
-        Remove-Item -LiteralPath $SdkStage -Recurse -Force
+    try {
+        if ($null -eq $PreviousLoader) {
+            Remove-Item Env:HOTPE_WEBVIEW2_LOADER -ErrorAction SilentlyContinue
+        }
+        else {
+            $env:HOTPE_WEBVIEW2_LOADER = $PreviousLoader
+        }
+        if ($SdkStage -and (Test-Path -LiteralPath $SdkStage -PathType Container)) {
+            Remove-Item -LiteralPath $SdkStage -Recurse -Force -ErrorAction SilentlyContinue
+        }
     }
-    Pop-Location
+    finally {
+        Pop-Location
+    }
 }

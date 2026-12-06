@@ -385,9 +385,7 @@ impl Controller {
                 open::that_detached(&self.paths.config)?;
             }
             "open-link" if !self.fixture => {
-                let url = reqwest::Url::parse(value).context("链接地址无效")?;
-                ensure!(matches!(url.scheme(), "https" | "http"), "链接协议无效");
-                open::that_detached(url.as_str()).context("无法打开链接")?;
+                crate::docs::open_browser(value).context("无法打开链接")?;
             }
             _ => {}
         }

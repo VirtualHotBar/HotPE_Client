@@ -27,9 +27,10 @@ function Read-Observation {
     }
 }
 
+# The tools and WebView2 loader are embedded in the executable and only exist below %TEMP%
+# while the client runs, so the portable directory has no stable loader path to hash.
 $files = @(
-    'HotPE_Client.exe',
-    'resources/tools/docs/WebView2Loader.dll'
+    'HotPE_Client.exe'
 )
 $candidate = foreach ($relativePath in $files) {
     $path = Join-Path $root.FullName $relativePath

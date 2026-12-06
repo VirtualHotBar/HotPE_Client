@@ -20,19 +20,24 @@ use slint::{ComponentHandle, Image, SharedPixelBuffer};
 slint::include_modules!();
 
 fn main() {
-    if let Err(error) = run() {
+    // The updater sets this to a marker path and suppresses the blocking error dialog so a
+    // failed startup exits promptly with a non-zero status instead of looking alive.
+    let probe = std::env::var_os("HOTPE_STARTUP_PROBE").map(PathBuf::from);
+    if let Err(error) = run(probe.as_deref()) {
         eprintln!("{error:#}");
         #[cfg(windows)]
-        rfd::MessageDialog::new()
-            .set_title("HotPE Client")
-            .set_description(format!("{error:#}"))
-            .set_level(rfd::MessageLevel::Error)
-            .show();
+        if probe.is_none() {
+            rfd::MessageDialog::new()
+                .set_title("HotPE Client")
+                .set_description(format!("{error:#}"))
+                .set_level(rfd::MessageLevel::Error)
+                .show();
+        }
         std::process::exit(1);
     }
 }
 
-fn run() -> Result<()> {
+fn run(probe: Option<&Path>) -> Result<()> {
     let mut args = std::env::args_os().skip(1);
     let mut root = None;
     let mut fixture = false;
@@ -65,10 +70,25 @@ fn run() -> Result<()> {
     let root = root.map_or_else(default_root, Ok)?;
     let root = root.canonicalize().context("无法打开客户端目录")?;
     #[cfg(windows)]
-    let tools_dir = (!fixture)
-        .then(tools::ToolsDir::extract)
-        .transpose()
-        .context("无法准备内置工具")?;
+    let cleanup_root = root.clone();
+    #[cfg(windows)]
+    let tools_dir = if fixture {
+        None
+    } else {
+        tools::cleanup_stale();
+        match tools::ToolsDir::extract() {
+            Ok(tools) => Some(tools),
+            Err(error) => {
+                let legacy = root.join("resources/tools");
+                if tools::is_toolset(&legacy) {
+                    eprintln!("无法释放内置工具，继续使用旧版工具目录: {error:#}");
+                    None
+                } else {
+                    return Err(error).context("无法准备内置工具");
+                }
+            }
+        }
+    };
     #[cfg(windows)]
     let tools_path = tools_dir.as_ref().map_or_else(
         || root.join("resources/tools"),
@@ -134,6 +154,19 @@ fn run() -> Result<()> {
     );
 
     controller.borrow_mut().start(&window);
+    #[cfg(windows)]
+    if !fixture {
+        if tools_dir.is_some() {
+            let root = cleanup_root.clone();
+            std::thread::spawn(move || tools::cleanup_legacy_tools(&root));
+        }
+        let root = cleanup_root;
+        std::thread::spawn(move || online::cleanup_update_stages(&root));
+    }
+    if let Some(probe) = probe {
+        window.show().context("无法显示 HotPE Client 窗口")?;
+        std::fs::write(probe, b"ready").context("无法写入启动完成标记")?;
+    }
     let result = window.run().context("HotPE Client 界面运行失败");
     #[cfg(windows)]
     {
@@ -221,23 +254,79 @@ fn rotate_pixels_left<Pixel: Copy + Default>(
 
 fn default_root() -> Result<PathBuf> {
     let executable = std::env::current_exe()?;
-    let portable = executable.parent().context("无法定位客户端目录")?;
-    if portable.join("resources").is_dir() {
-        return Ok(portable.to_owned());
-    }
     let current = std::env::current_dir()?;
-    for candidate in current.ancestors() {
-        if candidate.join(Path::new("resources/tools")).is_dir() {
-            return Ok(candidate.to_owned());
+    Ok(root_for(&executable, &current))
+}
+
+fn root_for(executable: &Path, current: &Path) -> PathBuf {
+    let portable = executable.parent().unwrap_or(Path::new("."));
+    if portable.join("resources").is_dir() {
+        return portable.to_owned();
+    }
+    // Ancestor discovery exists only for `cargo run` under rust/target/{debug,release}. Installed
+    // clients must not inherit a parent directory that happens to contain resources/tools.
+    let development_build = executable
+        .parent()
+        .and_then(Path::parent)
+        .and_then(Path::file_name)
+        .is_some_and(|name| name.to_string_lossy().eq_ignore_ascii_case("target"));
+    if development_build {
+        for candidate in current.ancestors() {
+            if executable.starts_with(candidate.join("rust/target"))
+                && candidate.join(Path::new("rust/Cargo.toml")).is_file()
+                && candidate.join(Path::new("resources/tools")).is_dir()
+            {
+                return candidate.to_owned();
+            }
         }
     }
-    Ok(portable.to_owned())
+    portable.to_owned()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use slint::{Rgb8Pixel, Rgba8Pixel};
+
+    #[test]
+    fn installed_root_does_not_inherit_a_parent_tools_directory() -> Result<()> {
+        let temporary = tempfile::tempdir()?;
+        let install = temporary.path().join("install");
+        let executable = install.join("HotPE_Client.exe");
+        std::fs::create_dir_all(&install)?;
+        std::fs::create_dir_all(temporary.path().join("resources/tools"))?;
+        assert_eq!(root_for(&executable, &install), install);
+        Ok(())
+    }
+
+    #[test]
+    fn development_root_uses_the_repository_ancestor() -> Result<()> {
+        let temporary = tempfile::tempdir()?;
+        let repository = temporary.path().join("repository");
+        let build = repository.join("rust/target/release");
+        let executable = build.join("HotPE_Client.exe");
+        std::fs::create_dir_all(&build)?;
+        std::fs::create_dir_all(repository.join("rust"))?;
+        std::fs::write(repository.join("rust/Cargo.toml"), b"[package]\n")?;
+        std::fs::create_dir_all(repository.join("resources/tools"))?;
+        assert_eq!(root_for(&executable, &repository.join("rust")), repository);
+        Ok(())
+    }
+
+    #[test]
+    fn installed_target_named_directory_does_not_inherit_a_parent_tools_directory() -> Result<()> {
+        let temporary = tempfile::tempdir()?;
+        let executable = temporary.path().join("target/release/HotPE_Client.exe");
+        std::fs::create_dir_all(executable.parent().unwrap())?;
+        std::fs::create_dir_all(temporary.path().join("rust"))?;
+        std::fs::write(temporary.path().join("rust/Cargo.toml"), b"[package]\n")?;
+        std::fs::create_dir_all(temporary.path().join("resources/tools"))?;
+        assert_eq!(
+            root_for(&executable, temporary.path()),
+            executable.parent().unwrap()
+        );
+        Ok(())
+    }
 
     #[test]
     fn wallpaper_rotation_preserves_pixels_alpha_and_original_orientation() {

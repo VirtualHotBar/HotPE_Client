@@ -35,7 +35,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     GetWindowLongPtrW, IDC_ARROW, IsWindow, KillTimer, LoadCursorW, MSG, PostMessageW,
     PostQuitMessage, RegisterClassW, SW_HIDE, SW_SHOW, SWP_NOACTIVATE, SWP_NOZORDER, SetTimer,
     SetWindowLongPtrW, SetWindowPos, ShowWindow, TranslateMessage, WM_APP, WM_CLOSE, WM_DESTROY,
-    WM_NCCREATE, WM_NCDESTROY, WM_TIMER, WNDCLASSW, WS_CHILD,
+    WM_NCCREATE, WM_NCDESTROY, WM_TIMER, WNDCLASSW, WS_CHILD, WS_EX_NOPARENTNOTIFY,
 };
 
 type EnvironmentFn =
@@ -58,6 +58,7 @@ pub struct DocsWebView {
     browser_opened: bool,
     fixture: bool,
     loader: PathBuf,
+    active: bool,
     shutting_down: bool,
 }
 
@@ -70,6 +71,7 @@ impl DocsWebView {
             browser_opened: false,
             fixture,
             loader,
+            active: false,
             shutting_down: false,
         }
     }
@@ -78,12 +80,18 @@ impl DocsWebView {
         if self.fixture || self.shutting_down {
             return;
         }
+        let active = ui.get_active_page() == "Docs";
+        if active && !self.active {
+            // Give a transient WebView2 failure another chance when the user re-enters Docs.
+            self.failed = false;
+            self.browser_opened = false;
+        }
+        self.active = active;
         self.poll();
         if self.failed {
             return;
         }
 
-        let active = ui.get_active_page() == "Docs";
         let visible = active && !ui.get_docs_view_obscured();
         let bounds = view_bounds(ui);
 
@@ -142,16 +150,22 @@ impl DocsWebView {
             }
         }
         if let Some(error) = failure {
-            self.host = None;
+            self.stop_host();
             self.failed = true;
             self.open_browser_fallback(&error);
         }
     }
 
     fn fail(&mut self, error: &anyhow::Error) {
-        self.host = None;
+        self.stop_host();
         self.failed = true;
         self.open_browser_fallback(&format!("{error:#}"));
+    }
+
+    fn stop_host(&mut self) {
+        if let Some(mut host) = self.host.take() {
+            host.shutdown();
+        }
     }
 
     fn open_browser_fallback(&mut self, reason: &str) {
@@ -183,6 +197,7 @@ impl Drop for DocsWebView {
 struct Host {
     state: Arc<Mutex<ViewState>>,
     status: Receiver<Status>,
+    done: Receiver<()>,
     thread: Option<std::thread::JoinHandle<()>>,
     profile: tempfile::TempDir,
     ready: bool,
@@ -191,8 +206,9 @@ struct Host {
 
 impl Host {
     fn start(parent: isize, bounds: ViewBounds, visible: bool, loader: PathBuf) -> Result<Self> {
+        let prefix = format!("HotPE-docs-{}-", std::process::id());
         let profile = tempfile::Builder::new()
-            .prefix("HotPE-docs-")
+            .prefix(&prefix)
             .tempdir()
             .context("无法准备文档视图的临时目录。")?;
         let profile_path = profile.path().to_owned();
@@ -203,6 +219,7 @@ impl Host {
             hwnd: 0,
         }));
         let (sender, status) = channel();
+        let (done_sender, done) = channel();
         let thread_state = Arc::clone(&state);
         let thread = std::thread::Builder::new()
             .name("HotPE docs WebView2".into())
@@ -211,11 +228,13 @@ impl Host {
                 if let Err(error) = run_host(parent, &thread_state, loader, profile_path, sender) {
                     let _ = reporter.send(Status::Failed(format!("{error:#}")));
                 }
+                let _ = done_sender.send(());
             })
             .context("无法启动文档 WebView 线程")?;
         Ok(Self {
             state,
             status,
+            done,
             thread: Some(thread),
             profile,
             ready: false,
@@ -240,11 +259,19 @@ impl Host {
             // SAFETY: Posting to a destroyed window fails harmlessly.
             unsafe { PostMessageW(hwnd as HWND, WM_CLOSE, 0, 0) };
         }
-        if let Some(thread) = self.thread.take() {
-            // The WebView thread owns the loaded loader. Wait for it to finish so the caller can
-            // delete the extracted tool directory afterwards.
-            if thread.join().is_err() {
-                eprintln!("文档 WebView 线程异常结束");
+        match self.done.recv_timeout(Duration::from_secs(5)) {
+            Ok(()) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => {
+                if let Some(thread) = self.thread.take()
+                    && thread.join().is_err()
+                {
+                    eprintln!("文档 WebView 线程异常结束");
+                }
+            }
+            Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
+                // Do not stall the client exit forever if WebView2 or a COM call is stuck.
+                // The detached thread and its loader directory are reclaimed at process exit.
+                eprintln!("文档 WebView 线程在 5 秒内未结束，跳过清理");
+                return;
             }
         }
         // The browser process releases its profile files shortly after the controller closes.
@@ -329,8 +356,10 @@ impl HostWindow {
                     return Err(error).context("无法注册文档 WebView 窗口。");
                 }
             }
+            // Suppress WM_PARENTNOTIFY: the Slint thread may already be joining this thread on
+            // shutdown, and CreateWindowExW would otherwise block on the parent message loop.
             window.handle = CreateWindowExW(
-                0,
+                WS_EX_NOPARENTNOTIFY,
                 class.0,
                 w!("HotPE Docs").0,
                 WS_CHILD,
@@ -366,6 +395,10 @@ impl Drop for HostWindow {
         // SAFETY: A live window handle belongs to this thread.
         unsafe {
             if IsWindow(self.handle) != 0 {
+                KillTimer(self.handle, APPLY_TIMER);
+                // The window outlives HostContext until thread exit; drop the raw context pointer
+                // first so no later window message can dereference freed memory.
+                SetWindowLongPtrW(self.handle, GWLP_USERDATA, 0);
                 ShowWindow(self.handle, SW_HIDE);
             }
         }
@@ -387,6 +420,9 @@ fn run_host(
         controller: RefCell::new(None),
         applied: RefCell::new(None),
     });
+    if closed(state) {
+        return Ok(());
+    }
     let window = HostWindow::new(parent as HWND, Rc::clone(&context))?;
     if closed(state) {
         return Ok(());
@@ -422,9 +458,6 @@ fn run_host(
     }
     .context("无法初始化系统 WebView2。")?;
     let environment = timer.wait(environment)?;
-    // The loader only creates the environment. Release it before the client removes the
-    // temporary tools directory on exit.
-    drop(loader);
     if closed(state) {
         return Ok(());
     }
@@ -466,19 +499,25 @@ fn run_host(
     }
     apply(&context);
     // SAFETY: The timer belongs to the live host window. Its callback only updates bounds.
-    unsafe {
+    if unsafe {
         SetTimer(
             window.handle,
             APPLY_TIMER,
             APPLY_INTERVAL_MILLISECONDS,
             None,
         )
-    };
+    } == 0
+    {
+        return Err(io::Error::last_os_error()).context("无法建立文档 WebView 的布局计时器。");
+    }
     let _ = status.send(Status::Ready);
 
     while let Some(message) = next_message()? {
         dispatch(&message);
     }
+    // Keep the loader mapped for the whole WebView session, then release it before the thread
+    // exits so the temporary tools directory can be removed.
+    drop(loader);
     Ok(())
 }
 
@@ -560,13 +599,16 @@ fn apply(context: &HostContext) {
             bottom: bounds.height.max(0),
         });
         let _ = controller.SetIsVisible(visible);
+        // The host HWND moved or resized; let WebView2 update its input and popup coordinates.
+        let _ = controller.NotifyParentWindowPositionChanged();
         if !window.is_null() {
             ShowWindow(window, if visible { SW_SHOW } else { SW_HIDE });
         }
     }
 }
 
-/// Keeps WebView2Loader.dll mapped only while the environment is being created.
+/// Keeps WebView2Loader.dll mapped for the whole WebView session. WebView2 creates objects
+/// through loader exports after environment creation, so unloading early is unsafe.
 struct Loader {
     module: HMODULE,
     function: EnvironmentFn,

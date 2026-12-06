@@ -6,9 +6,12 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+import posixpath
 import re
 import struct
 import subprocess
+import tarfile
+import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = "HotPE_Client"
@@ -213,24 +216,18 @@ def read_archive_listing(seven_zip: Path, archive: Path) -> dict[str, bool]:
     return entries
 
 
-def archived_digest(seven_zip: Path, archive: Path, name: str) -> str:
+def archived_bytes(seven_zip: Path, archive: Path, name: str) -> bytes:
     # Read the exact listed member to stdout. The checker never extracts to a destination path.
-    process = subprocess.Popen(
+    result = subprocess.run(
         [str(seven_zip), "x", "-so", "-sccUTF-8", "--", str(archive), name],
-        stdout=subprocess.PIPE,
+        capture_output=True,
     )
-    digest = sha256()
-    assert process.stdout is not None
-    try:
-        with process.stdout as stream:
-            for block in iter(lambda: stream.read(1024 * 1024), b""):
-                digest.update(block)
-        require(process.wait() == 0, f"cannot read archive member: {name}")
-    finally:
-        if process.poll() is None:
-            process.kill()
-            process.wait()
-    return digest.hexdigest()
+    require(result.returncode == 0, f"cannot read archive member: {name}")
+    return result.stdout
+
+
+def archived_digest(seven_zip: Path, archive: Path, name: str) -> str:
+    return sha256(archived_bytes(seven_zip, archive, name)).hexdigest()
 
 
 def verify_imports(program: str, image: PeImage) -> None:
@@ -242,21 +239,162 @@ def verify_imports(program: str, image: PeImage) -> None:
         print(f"{program} {mode} DLL imports: {', '.join(names) if names else '(none)'}")
 
 
+EMBEDDED_MANIFEST_PREFIX = b"HOTPE-TOOLS-MANIFEST-V1\n"
+ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
+REQUIRED_TOOLS = {
+    "7z/7z.dll",
+    "7z/7z.exe",
+    "aria2c.exe",
+    "BOOTICE.exe",
+    "BootMode.exe",
+    "fbplus.exe",
+    "OmniFs.exe",
+    "PACMDforUSB/PartAssist.exe",
+    "PECMD.EXE",
+}
+
+
+def verify_embedded_tools(exe_bytes: bytes, repo: Path, seven_zip: Path, sdk: dict) -> int:
+    start = exe_bytes.find(EMBEDDED_MANIFEST_PREFIX)
+    require(start >= 0, "executable lacks the embedded tools manifest")
+    start += len(EMBEDDED_MANIFEST_PREFIX)
+    end = exe_bytes.find(b"\n", start)
+    require(end > start, "embedded tools manifest is truncated")
+    try:
+        manifest = json.loads(exe_bytes[start:end])
+    except json.JSONDecodeError as error:
+        raise ValueError(f"embedded tools manifest is invalid: {error}") from error
+
+    require(manifest.get("format") == 1, "unsupported embedded tools manifest format")
+    archive_size = manifest.get("archive_size")
+    require(isinstance(archive_size, int) and archive_size > 0, "embedded archive size is invalid")
+    archive_digest = manifest.get("archive_sha256")
+    require(isinstance(archive_digest, str), "embedded archive digest is missing")
+    records = manifest.get("files")
+    require(isinstance(records, list) and records, "embedded tools manifest has no files")
+
+    archive_offset = None
+    offset = 0
+    while True:
+        offset = exe_bytes.find(ZSTD_MAGIC, offset)
+        if offset < 0:
+            break
+        if offset + archive_size <= len(exe_bytes):
+            candidate = exe_bytes[offset:offset + archive_size]
+            if sha256(candidate).hexdigest() == archive_digest:
+                archive_offset = offset
+                break
+        offset += 1
+    require(archive_offset is not None, "embedded tools archive does not match its manifest")
+    archive_bytes = exe_bytes[archive_offset:archive_offset + archive_size]
+
+    expected = {}
+    for record in records:
+        path = record.get("path")
+        size = record.get("size")
+        digest = record.get("sha256")
+        require(
+            isinstance(path, str) and isinstance(size, int) and isinstance(digest, str),
+            "embedded tools manifest contains an invalid record",
+        )
+        require(
+            path == posixpath.normpath(path)
+            and not path.startswith(("/", "\\"))
+            and ".." not in path.split("/")
+            and "\\" not in path
+            and ":" not in path,
+            f"embedded tools manifest contains an unsafe path: {path!r}",
+        )
+        require(path not in expected, f"duplicate embedded tool path: {path!r}")
+        expected[path] = (size, digest)
+
+    require(REQUIRED_TOOLS <= set(expected), "embedded tools archive is missing required tools")
+    loader = next(
+        (entry for entry in sdk["files"] if entry.get("embed")),
+        None,
+    )
+    require(loader is not None, "the pinned WebView2 loader entry is missing")
+    loader_path = f"docs/{loader['destination']}"
+    require(loader_path in expected, "embedded tools archive is missing the WebView2 loader")
+    require(
+        expected[loader_path][1].casefold() == loader["sha256"].casefold(),
+        "embedded WebView2 loader hash differs from the pinned manifest",
+    )
+    require(
+        str(manifest.get("loader_sha256") or "").casefold()
+        == loader["sha256"].casefold(),
+        "embedded tools manifest loader hash differs from the pinned manifest",
+    )
+
+    with tempfile.TemporaryDirectory(prefix="hotpe-verify-") as temporary:
+        archive = Path(temporary) / "tools.tar.zst"
+        archive.write_bytes(archive_bytes)
+        result = subprocess.run(
+            [str(seven_zip), "x", "-y", f"-o{temporary}", str(archive)],
+            capture_output=True,
+            encoding="utf-8",
+        )
+        require(result.returncode == 0, f"cannot decompress embedded tools: {result.stderr.strip()}")
+        tar_path = Path(temporary) / "tools.tar"
+        require(tar_path.is_file(), "embedded archive did not contain tools.tar")
+        actual = {}
+        with tarfile.open(tar_path) as tar:
+            for member in tar.getmembers():
+                if member.isdir():
+                    continue
+                require(member.isfile(), f"embedded tool is not a regular file: {member.name!r}")
+                data = tar.extractfile(member)
+                require(data is not None, f"cannot read embedded tool: {member.name!r}")
+                content = data.read()
+                name = member.name.replace("\\", "/")
+                require(name not in actual, f"duplicate embedded tool: {name!r}")
+                actual[name] = (len(content), sha256(content).hexdigest())
+        require(actual.keys() == expected.keys(), "embedded tools differ from their manifest")
+        for path, value in expected.items():
+            require(actual[path] == value, f"embedded tool content differs: {path}")
+
+    tracked = subprocess.run(
+        ["git", "-C", str(repo), "ls-files", "-z", "--", "resources/tools"],
+        check=True,
+        capture_output=True,
+    ).stdout.decode("utf-8").split("\0")
+    tracked = {path for path in tracked if path}
+    require(bool(tracked), "no tracked resources/tools files were found")
+    tracked_relative = {path.removeprefix("resources/tools/") for path in tracked}
+    manifest_tools = set(expected) - {loader_path}
+    require(
+        manifest_tools == tracked_relative,
+        "embedded tools do not match tracked resources/tools inputs",
+    )
+    for path in tracked:
+        body = (repo / path).read_bytes()
+        relative = path.removeprefix("resources/tools/")
+        require(
+            expected[relative] == (len(body), sha256(body).hexdigest()),
+            f"embedded tool differs from the repository input: {path}",
+        )
+    return len(expected)
+
+
 def verify_release(repo: Path, exe: Path, archive: Path, seven_zip: Path) -> None:
-    image = PeImage(exe.read_bytes())
+    exe_bytes = exe.read_bytes()
+    image = PeImage(exe_bytes)
     image.verify_manifest()
     icons = image.verify_icon((repo / "logo.ico").read_bytes())
     print(f"{PROGRAM} PE32+ AMD64 GUI, expected manifest and {icons} project icon images")
     verify_imports(PROGRAM, image)
+    sdk = json.loads((repo / "rust/webview2-loader.json").read_text(encoding="utf-8"))
+    embedded = verify_embedded_tools(exe_bytes, repo, seven_zip, sdk)
+    print(f"Embedded tool payload verified: {embedded} files including the pinned WebView2 loader")
 
     with archive.open("rb") as stream:
         require(stream.read(len(ARCHIVE_MAGIC)) == ARCHIVE_MAGIC, "archive is not a 7-Zip file")
     entries = read_archive_listing(seven_zip, archive)
-    sources = {f"{ROOT}/{PROGRAM}": exe}
-    for relative, source in NOTICE_SOURCES.items():
-        sources[f"{ROOT}/{relative}"] = repo / source
-    expected = {name: digest_file(source) for name, source in sources.items()}
-    sdk = json.loads((repo / "rust/webview2-loader.json").read_text(encoding="utf-8"))
+    expected = {
+        f"{ROOT}/{relative}": digest_file(repo / source)
+        for relative, source in NOTICE_SOURCES.items()
+    }
+    expected[f"{ROOT}/{PROGRAM}"] = sha256(exe_bytes).hexdigest()
     require(
         any(
             entry.get("embed") and entry["destination"] == "WebView2Loader.dll"
@@ -272,6 +410,9 @@ def verify_release(repo: Path, exe: Path, archive: Path, seven_zip: Path) -> Non
         "the archive must not ship the embedded resources/tools tree",
     )
     readme = f"{ROOT}/README.md"
+    readme_text = archived_bytes(seven_zip, archive, readme)
+    for required in (b"HotPE_Client.exe", b"resources/config.json", b"licenses/"):
+        require(required in readme_text, f"packaged README is missing {required.decode()}")
     regular = expected.keys() | {readme}
     allowed_dirs = {ROOT}
     for file in regular:

@@ -135,12 +135,13 @@ export component AppWindow inherits Window {
     in-out property <bool> modules-expanded: true;
 
     // Physical WebView2 hosts are placed over this rectangle by the Windows client.
-    out property <length> docs-view-x: root.sidebar-width;
-    out property <length> docs-view-y: 40px;
-    out property <length> docs-view-width: root.width - root.sidebar-width;
-    out property <length> docs-view-height: root.height - 40px;
+    out property <length> docs-view-x: root.sidebar-width + 1px;
+    out property <length> docs-view-y: 41px;
+    out property <length> docs-view-width: root.width - root.sidebar-width - 6px;
+    out property <length> docs-view-height: root.height - 46px;
     out property <bool> docs-view-obscured: root.loading || root.dialog-visible
-        || root.notification-visible || root.choose-pe-drive;
+        || root.notification-visible || root.choose-pe-drive
+        || root.sidebar-hint-text != "";
 
     callback action(string, string);
     callback rotate-wallpaper-left(image) -> image;

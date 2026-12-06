@@ -682,14 +682,15 @@ pub(super) fn selected_usb_with_inputs(
         machine.paths.root.as_path(),
         machine.paths.temp.as_path(),
     ];
+    let mut protected = paths.to_vec();
+    // The embedded tools live under %TEMP% and may not share the portable temp directory.
+    protected.push(machine.paths.tools.as_path());
+    protected.extend_from_slice(inputs);
     if drive.source == InventorySource::Native {
         #[cfg(windows)]
         {
             let ram_volume = winpe_system_ram_volume(&machine.system_root)
                 .context("无法独立确认 Windows PE 系统卷位于 RAM 中。")?;
-            let mut protected = paths.to_vec();
-            protected.push(machine.paths.tools.as_path());
-            protected.extend_from_slice(inputs);
             ensure_client_is_off_disk(&drive, &protected, |path| {
                 let (mount, volume) = resolve_windows_volume(path)?;
                 ensure!(
@@ -701,11 +702,10 @@ pub(super) fn selected_usb_with_inputs(
         }
         #[cfg(not(windows))]
         {
-            let _ = inputs;
             anyhow::bail!("Windows 卷信息不可用。");
         }
     } else {
-        ensure_client_is_off_disk(&drive, &paths, resolve_windows_volume)?;
+        ensure_client_is_off_disk(&drive, &protected, resolve_windows_volume)?;
     }
     Ok(drive)
 }

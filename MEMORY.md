@@ -27,10 +27,10 @@
 - Native Windows build verified on 2026-12-06 with Rust 1.100.1 MSVC:
   `cargo build --release --manifest-path rust/Cargo.toml
   --no-default-features --features winit-software`. The software-renderer
-  executable is 33,024,000 bytes sha256 `f36b2109…b91b`; the packaged archive
-  is `HotPE_Client.7z` 17,017,497 bytes sha256 `62b90259…40c1` with 7 verified
-  files (the package no longer ships tools or the WebView2 loader). The MSVC
-  build dynamically links the Visual C++ runtime.
+  executable is 33,045,504 bytes sha256 `7d75b24d…59d`; the packaged archive
+  is `HotPE_Client.7z` 17,025,820 bytes sha256 `85958f3b…30b6` with 7
+  verified content members (the package no longer ships tools or the WebView2
+  loader). The MSVC build dynamically links the Visual C++ runtime.
 - Docs on Windows embed the system WebView2 as a child window over the client
   content area (`rust/src/docs/webview.rs`). Leaving the Docs page or showing a
   dialog/notification hides the child; returning restores the same page.
@@ -41,12 +41,32 @@
   WebView2 runs inside the elevated client, which Microsoft advises against for
   a WebView2 host; this remains a documented security limitation.
 - Tools are embedded: `rust/build.rs` packs `resources/tools` plus the pinned
-  `WebView2Loader.dll` into a deterministic `tools.tar.zst`, and `include_bytes!`
-  embeds it. `rust/src/tools.rs` extracts it to `%TEMP%\HotPE-tools-*` at
-  startup and removes it on normal exit. The WebView2 loader is freed after the
-  environment is created, and the WebView thread is joined before cleanup.
-  `%TEMP%\HotPE-docs-*` (the WebView2 profile) is removed with retries after the
-  controller closes. Do not restore the loader or tools to the portable package.
+  `WebView2Loader.dll` into a deterministic `tools.tar.zst` and a SHA-256
+  manifest, and `include_bytes!` embeds both. `rust/src/tools.rs` verifies the
+  archive, extracts it to a PID-named `%TEMP%\HotPE-tools-<pid>-*`, and removes
+  it on normal exit. On an elevated token it tries to enable `SeSecurityPrivilege`
+  and apply a high-integrity label plus a SYSTEM/Administrators-write,
+  Users-read/execute DACL so medium-integrity same-user processes cannot
+  replace the bundled executables. Hardening is best effort: unsupported temp
+  volumes (FAT/network) or a restricted WinPE token log a warning and extraction
+  continues instead of blocking startup. The loader stays mapped for the whole
+  WebView session (WebView2 may call its exports later), then the WebView
+  thread is joined before cleanup. `%TEMP%\HotPE-docs-<pid>-*` (the WebView2
+  profile) is removed with retries after the controller closes. Startup removes
+  only temp directories whose recorded PID has exited, so a second running
+  client is not disturbed. Do not restore the loader or tools to the portable
+  package.
+- Portable root resolution prefers an executable-adjacent `resources` directory.
+  Development ancestor lookup is limited to an executable under
+  `<repo>/rust/target` with a real `<repo>/rust/Cargo.toml`; an installed client
+  never inherits a parent tools directory. If embedded extraction fails, a
+  complete legacy `resources/tools` tree is used and is not deleted.
+- Self-update starts the new client with `HOTPE_STARTUP_PROBE=<stage>/started`
+  and waits up to 30 seconds for that marker (the marker is written after the
+  window is shown). A late-starting but healthy client is no longer killed
+  after the old fixed one-second sleep. The next startup removes `stage-*`
+  directories while holding `native-updates/apply.lock`, so an in-flight
+  updater is never disturbed.
 - User data stays outside Git: `resources/config.json`, `resources/files/`,
   `resources/temp/` and `out/`. The source tools in `resources/tools/` are
   tracked and must stay architecture-compatible (the set mixes x64 and x86
@@ -54,3 +74,9 @@
 - Windows acceptance covers embedded WebView2, startup, writes, BCD and
   self-update. Final validation still needs a disposable Windows VM or test
   disk; no production signing key or credentials live in this repository.
+- Runtime checks on 2026-12-06 covered the packaged exe without elevation:
+  Docs rendering, temp cleanup, root resolution with a parent `resources/tools`,
+  update probe success/failure, stale/legacy/stage cleanup, and two concurrent
+  clients. The elevated `protect_directory` branch is still unverified because
+  this session runs with a filtered (medium-integrity) administrator token; the
+  SDDL conversion itself has a unit test.
