@@ -3,5 +3,9 @@ mod browser;
 mod webview;
 
 pub use browser::DOCS_URL;
+#[cfg(not(windows))]
+pub fn open_external() -> anyhow::Result<()> {
+    browser::open_browser(DOCS_URL)
+}
 #[cfg(windows)]
 pub use webview::DocsWebView;

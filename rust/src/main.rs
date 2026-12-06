@@ -5,7 +5,7 @@ mod controller;
 mod docs;
 mod window_frame;
 
-use hotpe_client::{help, local, online, platform};
+use hotpe_client::{local, online, platform};
 
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};

@@ -51,7 +51,6 @@ git fetch origin archive/electron-20261206:refs/remotes/origin/archive/electron-
 |---|---|
 | `rust/src/` | Rust 控制器、下载、配置和 Windows 平台操作 |
 | `rust/ui/` | Slint 原生界面 |
-| `rust/help/` | 内置离线帮助和搜索索引 |
 | `rust/visual/` | 固定状态渲染和旧版截图对照 |
 | `docs/` | 迁移验收规范和静态对照脚本 |
 | `resources/tools/` | 随客户端分发的便携工具 |

@@ -23,8 +23,6 @@ NOTICE_SOURCES = {
     "LICENSE": "LICENSE",
     "licenses/Semi-Icons.txt": "rust/ui/SEMI-ICONS-LICENSE.txt",
     "licenses/IconPark.txt": "rust/ui/ICON-PARK-LICENSE.txt",
-    "licenses/HotPE-Docs-MIT.txt": "rust/help/LICENSE-MIT",
-    "licenses/MiniSearch-MIT.txt": "rust/help/LICENSE-MINISEARCH",
     "licenses/Noto-Emoji-OFL.txt": "rust/ui/fonts/Noto-Emoji-OFL.txt",
 }
 

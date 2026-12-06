@@ -80,27 +80,9 @@ impl Controller {
                     .map(|(id, task)| task_row(id, task))
                     .collect()
             }
-            "Docs" => {
-                if ui.get_docs_search_query().as_str() != self.help_query.as_str() {
-                    ui.set_docs_search_query(self.help_query.as_str().into());
-                }
-                ui.set_categories(model(help_neighbors(&self.help_topic)));
-                ui.set_selected_category(self.help_topic.as_str().into());
-                let markdown = crate::help::display_markdown(&self.help_topic)
-                    .unwrap_or_else(|| DEFAULT_HELP.to_owned());
-                let text = help_text(&markdown);
-                if ui.get_docs_text() != text {
-                    ui.set_docs_text(text);
-                }
-                ui.set_docs_anchor_prefix(help_text(&self.help_anchor_prefix));
-                help_rows(&self.help_query, &self.help_topic)
-            }
             _ => Vec::new(),
         };
         ui.set_items(model(items));
-        if self.page == "Docs" {
-            ui.set_docs_scroll_revision(self.help_scroll_revision);
-        }
     }
 
     fn catalog_rows(&self, ui: &AppWindow) -> Vec<UiRow> {
@@ -255,45 +237,6 @@ impl Controller {
     }
 }
 
-fn help_text(markdown: &str) -> slint::StyledText {
-    slint::StyledText::from_markdown(markdown)
-        .unwrap_or_else(|_| slint::StyledText::from_plain_text(markdown))
-}
-
-fn help_rows(search: &str, current: &str) -> Vec<UiRow> {
-    let search = search.trim();
-    if !search.is_empty() {
-        return crate::help::ranked_search(search)
-            .into_iter()
-            .filter_map(|(reference, titles)| {
-                let (heading, parents) = titles.split_last()?;
-                Some(UiRow {
-                    id: reference.into(),
-                    title: heading.as_str().into(),
-                    detail: parents.join(" › ").into(),
-                    action: "help-open".into(),
-                    progress: -1.0,
-                    ..Default::default()
-                })
-            })
-            .collect();
-    }
-
-    if current == crate::help::HOME_TOPIC {
-        return Vec::new();
-    }
-    crate::help::sidebar_topics()
-        .map(|topic| UiRow {
-            id: topic.id.into(),
-            title: topic.title.into(),
-            detail: topic.section.into(),
-            enabled: topic.id == current,
-            progress: -1.0,
-            ..Default::default()
-        })
-        .collect()
-}
-
 pub(super) fn model<T: Clone + 'static>(items: impl IntoIterator<Item = T>) -> ModelRc<T> {
     Rc::new(VecModel::from(items.into_iter().collect::<Vec<_>>())).into()
 }
@@ -304,15 +247,6 @@ fn catalog_module_file(file_name: &str) -> String {
         return file[..file.len() - ".off".len()].to_owned();
     }
     file
-}
-
-fn help_neighbors(current: &str) -> [UiOption; 2] {
-    crate::help::page_neighbors(current).map(|topic| {
-        topic.map_or_else(UiOption::default, |topic| UiOption {
-            id: topic.id.into(),
-            label: topic.title.into(),
-        })
-    })
 }
 
 fn drive_option(drive: &Drive) -> UiOption {
@@ -430,8 +364,6 @@ pub(super) fn format_size(size: u64) -> String {
     format!("{display:.2}{}", UNITS[unit])
 }
 
-const DEFAULT_HELP: &str = "HotPE 使用帮助\n\n首页：下载 HotPE 镜像，查看本机已安装状态。\n\n安装到 U 盘：插入 U 盘后，在“安装到U盘”页选择设备并确认操作。\n\n安装到系统：在启动菜单中添加 HotPE 启动项。\n\n生成 ISO 镜像：把已下载的 HotPE 镜像导出到所选位置。\n\n模块：下载、管理和启用 HPM 模块，查看下载任务。";
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -446,25 +378,5 @@ mod tests {
             catalog_module_file("模块.hpm.backup.hpm.off"),
             catalog_module_file("模块.hpm")
         );
-    }
-
-    #[test]
-    fn help_footer_uses_the_pinned_sidebar_order_and_unlisted_fallback() {
-        let [previous, next] = help_neighbors("started");
-        assert!(previous.id.is_empty());
-        assert_eq!(next.id.as_str(), "overview/state");
-
-        let [previous, next] = help_neighbors("course/install");
-        assert_eq!(previous.id.as_str(), "course/down");
-        assert_eq!(next.id.as_str(), "course/intohotpe");
-
-        let [previous, next] = help_neighbors("cooperation/GlowPE");
-        assert_eq!(previous.id.as_str(), "cooperation/PanDaPE");
-        assert!(next.id.is_empty());
-
-        let [previous, next] = help_neighbors("devdoc/API");
-        assert!(previous.id.is_empty());
-        assert_eq!(next.id.as_str(), "started");
-        assert_eq!(next.label.as_str(), "写在前面");
     }
 }

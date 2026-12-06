@@ -17,7 +17,7 @@ cargo run --locked --manifest-path rust/Cargo.toml -- --fixture
 
 从 `86bc29c` 的 Electron 便携版迁移时，退出旧版，将 Rust 便携包解压到新目录。把旧版的 `resources/config.json`、`resources/files/` 以及有未完成模块下载时的 `resources/temp/hpm/` 复制到新目录下相同的位置，再从新目录运行 `HotPE_Client.exe`。保留旧目录即可继续运行旧版。原生自更新要求同架构的原生包和当前可执行文件所在的便携目录。 [配置和缓存对照](../docs/RUST-MIGRATION.md#对照修复)
 
-侧栏和设置里的文档入口访问 `https://docs.hotpe.top/`，Windows 在内容区嵌入已安装的系统 WebView2。WebView2 不可用或初始化失败时，用默认浏览器打开原网址；文档内需要新窗口的 HTTP(S) 链接也交给默认浏览器。Linux 使用内置离线文档页。原生文档视图同时用于 `--fixture` 对照。客户端清单要求管理员权限，因此 WebView2 宿主也处于高完整性级别；微软建议 WebView2 宿主使用标准用户完整性，正式发布前应评估把提权操作拆到独立进程。 [文档嵌入](src/docs/webview.rs) · [浏览器回退](src/docs/browser.rs)
+侧栏和设置里的文档入口访问 `https://docs.hotpe.top/`，Windows 在内容区嵌入已安装的系统 WebView2。WebView2 不可用或初始化失败时，用默认浏览器打开原网址；文档内需要新窗口的 HTTP(S) 链接也交给默认浏览器。Linux 直接交给默认浏览器。客户端清单要求管理员权限，因此 WebView2 宿主也处于高完整性级别；微软建议 WebView2 宿主使用标准用户完整性，正式发布前应评估把提权操作拆到独立进程。 [文档嵌入](src/docs/webview.rs) · [浏览器回退](src/docs/browser.rs)
 
 默认构建使用 Skia CPU。要构建仅使用 Slint 软件渲染器的原生客户端，可运行：
 
@@ -61,8 +61,8 @@ cargo check --locked --manifest-path rust/Cargo.toml --no-default-features --tar
 cargo check --locked --manifest-path rust/Cargo.toml --no-default-features --features winit-software --target i686-pc-windows-msvc --all-targets
 ```
 
-截图命令用 Slint Viewer 1.19.1 逐项渲染固定状态，验证 PNG 在 100% 和 125% 缩放下的尺寸。静态对照脚本核对旧页面、原生事件、固定状态和内置帮助文件。Windows 磁盘及引导操作的最终验收在隔离的 Windows 环境中执行。
+截图命令用 Slint Viewer 1.19.1 逐项渲染固定状态，验证 PNG 在 100% 和 125% 缩放下的尺寸。静态对照脚本核对旧页面、原生事件和固定状态。Windows 磁盘及引导操作的最终验收在隔离的 Windows 环境中执行。
 
-帮助内容源自 [HotPE Docs](help/README.md)。本项目的原生 UI 使用 [Slint](https://slint.dev/)。
+本项目的原生 UI 使用 [Slint](https://slint.dev/)。
 
 Windows 缺少 Segoe UI Emoji 时，首页使用随程序嵌入的三个 Noto Color Emoji 2.051 字形。子集与原字体同为 SIL Open Font License 1.1。 [字体许可证](ui/fonts/Noto-Emoji-OFL.txt)

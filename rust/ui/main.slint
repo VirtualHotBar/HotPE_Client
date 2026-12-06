@@ -115,10 +115,6 @@ export component AppWindow inherits Window {
     in-out property <int> boot-wait: 3;
     in-out property <bool> boot-wait-visible: true;
     in-out property <image> wallpaper;
-    in-out property <styled-text> docs-text;
-    in-out property <styled-text> docs-anchor-prefix;
-    in-out property <int> docs-scroll-revision;
-    in-out property <string> docs-search-query;
     in-out property <string> log-text;
     in-out property <string> client-version;
     in-out property <int> task-count: 0;
@@ -698,10 +694,6 @@ export component AppWindow inherits Window {
             boot-wait: root.boot-wait;
             boot-wait-visible: root.boot-wait-visible;
             wallpaper: root.wallpaper;
-            docs-text: root.docs-text;
-            docs-anchor-prefix: root.docs-anchor-prefix;
-            docs-scroll-revision: root.docs-scroll-revision;
-            docs-search-query <=> root.docs-search-query;
             log-text: root.log-text;
             client-version: root.client-version;
             task-count: root.task-count;

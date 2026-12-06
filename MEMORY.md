@@ -26,23 +26,23 @@
   superseded by the native MSVC build below.
 - Native Windows build verified on 2026-12-06 with Rust 1.100.1 MSVC:
   `cargo build --release --manifest-path rust/Cargo.toml
-  --no-default-features --features winit-software`. Outputs are in
-  `rust/target/release/`; the packaged archive is
-  `HotPE_Client.7z` 15,209,453 bytes sha256 `50e572e6…6dfa` with 44 verified
+  --no-default-features --features winit-software`. The software-renderer
+  executable is 21,765,120 bytes sha256 `ef26f8ac…751c`; the packaged archive
+  is `HotPE_Client.7z` 15,079,390 bytes sha256 `85a24a8d…1b29` with 42 verified
   members. The MSVC build dynamically links the Visual C++ runtime.
-- Docs on Windows now embed the system WebView2 as a child window over the
-  client content area (`rust/src/docs/webview.rs`). Leaving the Docs page or
-  showing a dialog/notification hides the child; returning restores the same
-  page. WebView2 initialization failure opens the default browser through
-  `rust/src/docs/browser.rs`. The separate `HotPE_Docs.exe`, its launcher and
-  the Linux WebKitGTK helper were removed; Linux uses the built-in offline
-  docs page. WebView2 runs inside the elevated client, which Microsoft advises
-  against for a WebView2 host; this remains a documented security limitation.
+- Docs on Windows embed the system WebView2 as a child window over the client
+  content area (`rust/src/docs/webview.rs`). Leaving the Docs page or showing a
+  dialog/notification hides the child; returning restores the same page.
+  WebView2 initialization failure opens the default browser through
+  `rust/src/docs/browser.rs`; Linux opens the default browser on entering Docs.
+  The separate `HotPE_Docs.exe`, the Linux WebKitGTK helper and the built-in
+  offline docs page (articles, search index and native reader) were removed.
+  WebView2 runs inside the elevated client, which Microsoft advises against for
+  a WebView2 host; this remains a documented security limitation.
 - User data stays outside Git: `resources/config.json`, `resources/files/`,
   `resources/temp/` and `out/`. The shipped tools in `resources/tools/` are
   tracked and must stay architecture-compatible (the set mixes x64 and x86
   binaries; verify before replacing one).
-- Windows acceptance covers document window/WebView2 fallback, startup,
-  writes, BCD and self-update. Final validation still needs a disposable
-  Windows VM or test disk; no production signing key or credentials live in
-  this repository.
+- Windows acceptance covers embedded WebView2, startup, writes, BCD and
+  self-update. Final validation still needs a disposable Windows VM or test
+  disk; no production signing key or credentials live in this repository.

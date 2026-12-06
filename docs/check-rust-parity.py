@@ -7,7 +7,6 @@ main contains only the Rust implementation.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import subprocess
@@ -57,9 +56,6 @@ PAGE_ACTIONS = {
     "self-test",
     "edit-config",
     "open-link",
-    "help-search",
-    "help-open",
-    "help-link",
 }
 SHELL_ACTIONS = {
     "navigate",
@@ -160,56 +156,6 @@ def read_visual_fixtures(errors: list[str]) -> dict[str, dict]:
         return {}
 
 
-def check_help_corpus(errors: list[str]) -> int:
-    directory = ROOT / "rust/help/content"
-    published = {
-        path.relative_to(directory).with_suffix("").as_posix()
-        for path in directory.rglob("*.md")
-    }
-    help_source = source("rust/src/help.rs", errors)
-    bundled = set(re.findall(r'\btopic!\(\s*"([\w/-]+)"', help_source))
-    require_names(published, bundled, "Registered native help articles", errors)
-    require_names(bundled, published, "Bundled native help sources", errors)
-    source("rust/help/LICENSE-MIT", errors)
-    if not published:
-        errors.append("No bundled native help articles found")
-    return len(published)
-
-def check_help_search(errors: list[str]) -> tuple[int, int]:
-    index_path = "rust/help/search-index.json"
-    index_source = source(index_path, errors)
-    oracle_source = source("rust/help/search-oracle.json", errors)
-    anchors = source("rust/help/anchors.tsv", errors)
-    source("rust/help/LICENSE-MINISEARCH", errors)
-    if not index_source or not oracle_source or not anchors:
-        return 0, 0
-    try:
-        index = json.loads(index_source)
-        oracle = json.loads(oracle_source)
-        ids = list(index["documentIds"].values())
-        sections = {
-            f"/{topic}.html#{heading}"
-            for topic, _, heading, _ in (
-                line.split("\t", 3) for line in anchors.splitlines() if not line.startswith("#")
-            )
-        }
-        if index["documentCount"] != len(ids) or len(ids) != len(sections) or set(ids) != sections:
-            errors.append("Pinned search index headings differ from the native anchor inventory")
-        if oracle["indexSha256"] != hashlib.sha256(index_source.encode()).hexdigest():
-            errors.append(f"Oracle does not match the SHA-256 of {index_path}")
-        terms = {term for term, _ in index["index"]}
-        cases = oracle["cases"]
-        queries = {case["query"] for case in cases}
-        if oracle["indexTermCount"] != len(terms) or len(queries) != len(cases) or not terms <= queries:
-            errors.append("Search oracle must contain each indexed term and unique queries")
-        if any(len(case["ids"]) > 16 or not set(case["ids"]) <= sections for case in cases):
-            errors.append("Search oracle has an unknown heading or more than 16 results")
-        return len(ids), len(cases)
-    except (AttributeError, KeyError, TypeError, ValueError) as error:
-        errors.append(f"Cannot parse pinned help search data: {error}")
-        return 0, 0
-
-
 def check_actions(slint: str, shell: str, pages: str, errors: list[str]) -> int:
     # Forwarded callbacks preserve the name they receive from a child component.
     slint = re.sub(
@@ -306,8 +252,6 @@ def main() -> int:
     action_count = check_actions(slint_source, shell, page_source, errors)
 
     check_cargo_lock(errors)
-    help_count = check_help_corpus(errors)
-    search_headings, search_cases = check_help_search(errors)
     fixtures = read_visual_fixtures(errors)
     shell_properties = set(
         re.findall(r'\b(?:in|in-out)\s+property\s*<[^>]+>\s*([\w-]+)', shell)
@@ -331,8 +275,7 @@ def main() -> int:
 
     print(
         f"Checked {len(routes)} Electron routes, {action_count} explicitly handled Slint actions, "
-        f"{len(fixtures)} visual fixtures, {help_count} help articles, {search_headings} indexed "
-        f"headings, {search_cases} search queries, and the native Cargo lockfile."
+        f"{len(fixtures)} visual fixtures, and the native Cargo lockfile."
     )
     return 0
 

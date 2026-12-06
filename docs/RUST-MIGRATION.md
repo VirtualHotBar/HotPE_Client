@@ -19,12 +19,12 @@
 | 下载模块 | 目录页内约 120 px 分类栏，长列表用约 70 px 的可见行渲染。条目显示名称、版本、作者、容量、简介，过长内容省略并可查看全文。行内显示下载、已安装、进度或失败。标题栏回车跳到搜索分类，按名称、简介、作者作不区分大小写匹配，跳过推荐分类。 | 空目录、正常分类、多行滚动、无结果、输入法组合与回车、清空搜索、已装或已禁用模块、新任务、进行中和失败。 [下载模块页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/hpm/hpmDl.tsx) |
 | 模块管理 | 已启用和已禁用两组默认展开，标题显示数量。条目显示名称、版本、作者、容量和预装标记。启用条目可禁用和删除，禁用条目可启用和删除。 | 空列表、分组折叠、预装与用户模块、大小写不同后缀、文件被锁定、同名冲突、启用、禁用、删除、切换 PE 安装后刷新。 [模块管理页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/hpm/hpmMgr.tsx) · [文件操作](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/hpm/setHpm.ts) |
 | 任务管理 | 保留请求中、下载百分比、速度、预计时间、已下和总容量、失败详情。失败项可重试，任务可取消，成功后从任务列表移除并刷新模块列表及徽标。 | 至少两个并发任务、单条取消、失败重试、导航离开后返回、快速反复点击、任务期间切换目标 PE 或拔盘。 [任务管理页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/hpm/taskMgr.tsx) · [下载队列](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/hpm/hpmDl.ts) |
-| 文档 | 保留侧栏「文档」与设置「HotPE 文档」入口，在客户端内容区嵌入已安装的系统 WebView2 显示官方站点。 | 验证 WebView2 可用及初始化失败两条路径，并检查两个入口、相同 URL、页面切换和浏览器回退次数。固定的原生文档保留在视觉与离线回归夹具。 [旧文档页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/docs.tsx) · [嵌入视图](../rust/src/docs/webview.rs) |
+| 文档 | 保留侧栏「文档」与设置「HotPE 文档」入口，在客户端内容区嵌入已安装的系统 WebView2 显示官方站点。 | 验证 WebView2 可用及初始化失败两条路径，并检查两个入口、相同 URL、页面切换和浏览器回退次数。不再提供内置离线文档页。 [旧文档页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/docs.tsx) · [嵌入视图](../rust/src/docs/webview.rs) |
 | 设置 | 默认展开 PE 设置、客户端设置、关于。PE 设置有 JPG 选择和预览，系统安装可设置 3–600 秒引导等待。客户端设置有 16／32／64／128 下载线程、浅色／深色／跟随系统、当前目标 PE 和切换入口。保留两组保存动作、项目链接、版本和配置文件编辑入口。 | 路径无效与图片取消、壁纸预览与重启后持久化、系统与 U 盘设置差异、选择多个 PE 中任一项、自动主题和显式主题、分别保存两组配置、无 PE 时提示、日志与诊断入口。 [设置页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/setting.tsx) · [设置保存](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/setting/setting.ts) · [主题](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/setting/themeMode.ts) |
 
 ### 文档与外部链接
 
-两个入口统一在客户端内容区打开 `https://docs.hotpe.top/`。Windows 以 Slint 窗口为父窗口，在侧栏右侧的内容区嵌入系统 WebView2；文档页、弹窗和通知切换时同步隐藏或恢复该子窗口。WebView2 加载器缺失、运行时不可用或初始化超时时，调用默认浏览器打开同一地址，主窗口保留内置文档页。Windows 直接使用系统 Shell 的 `ShellExecuteExW`；Shell 拒绝请求时报告其错误。普通网页导航和网络错误留在 WebView2 内，需要新窗口的 HTTP(S) 链接交给默认浏览器。Linux 使用内置离线文档页。项目站点和其它外部链接沿用系统默认处理程序。随源码保留 34 篇固定文档及索引，用于 `--fixture` 的离线渲染和原生界面对照。 [嵌入视图](../rust/src/docs/webview.rs) · [浏览器回退](../rust/src/docs/browser.rs) · [夹具来源](../rust/help/README.md) · [官方文档](https://docs.hotpe.top/)
+两个入口统一在客户端内容区打开 `https://docs.hotpe.top/`。Windows 以 Slint 窗口为父窗口，在侧栏右侧的内容区嵌入系统 WebView2；文档页、弹窗和通知切换时同步隐藏或恢复该子窗口。WebView2 加载器缺失、运行时不可用或初始化超时时，调用默认浏览器打开同一地址。Windows 直接使用系统 Shell 的 `ShellExecuteExW`；Shell 拒绝请求时报告其错误。普通网页导航和网络错误留在 WebView2 内，需要新窗口的 HTTP(S) 链接交给默认浏览器。Linux 在进入文档页时交给默认浏览器。项目站点和其它外部链接沿用系统默认处理程序。客户端不再内置离线文章、搜索索引或原生文档阅读器。 [嵌入视图](../rust/src/docs/webview.rs) · [浏览器回退](../rust/src/docs/browser.rs) · [官方文档](https://docs.hotpe.top/)
 
 旧版开发工具依赖 Chromium。新版用原生日志、错误详情和诊断入口保留排查用途。旧版设置页的「测试」调用为空，迁移时按旧操作入口和实际行为核对。 [错误显示](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/log.ts) · [旧测试入口](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/test.ts)
 
@@ -51,7 +51,7 @@ Slint 的操作回调由 `main.rs` 绑定到 `Controller::dispatch`。下表列�
 
 | Slint 动作 | 界面到实现 | 验证证据 |
 | --- | --- | --- |
-| `navigate`、`search`、`query-changed` | 侧栏和首页使用 `navigate`，两个文档入口由同一个系统文档启动器分派。标题栏文字编辑和清除保留已展示的模块搜索结果，非空内容按 Enter 提交。清空后重新进入下载模块页时恢复默认分类。 | 旧版渲染夹具验证提交、清除和重新进入。原生输入、搜索模型和导航锁定均有回归证据。 [控制器测试](../rust/src/controller/integration_tests.rs) |
+| `navigate`、`search`、`query-changed` | 侧栏和首页使用 `navigate`，两个文档入口都切换到 Docs 页。标题栏文字编辑和清除保留已展示的模块搜索结果，非空内容按 Enter 提交。清空后重新进入下载模块页时恢复默认分类。 | 旧版渲染夹具验证提交、清除和重新进入。原生输入、搜索模型和导航锁定均有回归证据。 [控制器测试](../rust/src/controller/integration_tests.rs) |
 | `close`、`dismiss-notification` | 关闭窗口经 `close` 检查繁忙状态，结束活跃模块传输、保留续传状态并保存配置。任务管理里的主动取消会清理该任务自己的部分文件。通知关闭按钮和计时器清空提示。 | Linux 验证关闭时保留部分文件及分段记录，新控制器重新下载时读取同一记录。实际 aria2 回环验证续传请求和最终内容。繁忙及下载中的窗口关闭还有专门的 Windows 验收场景。 [窗口与控制器](../rust/src/controller.rs) · [界面回归测试](../rust/src/controller/integration_tests.rs) |
 | `dismiss-notice` | 关闭首页公告后更新 `notice.show` 并写回旧配置格式。 | 测试覆盖相同公告刷新、重启、内容变化和未知字段。 [界面集成测试](../rust/src/controller/integration_tests.rs) |
 | `download-pe` | 首页按钮根据 PE 元数据调用 `download_release`，经 aria2 下载、校验并刷新镜像缓存。 | Linux 使用受控的 aria2 替代进程验证进度、导航锁、缓存内容和首页更新。 [界面集成测试](../rust/src/controller/integration_tests.rs) |
@@ -67,7 +67,6 @@ Slint 的操作回调由 `main.rs` 绑定到 `Controller::dispatch`。下表列�
 | `choose-pe-drive`、`cancel-pe-drive-choice`、`select-pe-drive` | 打开或关闭目标 PE 对话框。确认目标后读取模块与壁纸并刷新设置。 | Linux 验证多个目标时可点击选择，单目标时入口隐藏，扫描失败关闭选择。 [界面集成测试](../rust/src/controller/integration_tests.rs) · [控制器测试](../rust/src/controller.rs) |
 | `show-log`、`self-test`、`edit-config` | 设置工具显示运行日志、客户端目录和镜像数量，或用系统编辑器打开配置。 | 入口及分派已静态核对。系统编辑器打开动作待 Windows。 [工具入口](../rust/ui/pages.slint) · [控制器](../rust/src/controller.rs) |
 | `open-link` | 项目链接、编辑文档和更新日志中的 HTTP(S) 链接交给系统处理。 | 已静态核对协议限制与系统调用，Windows 默认处理程序待实测。 [控制器](../rust/src/controller.rs) |
-| `help-search`、`help-open`、`help-link` | 原生文档夹具的搜索、目录和翻页更新文章，站内链接先查内置主题。正式入口由 `navigate` 打开系统文档窗口或浏览器。 | 原生回调和鼠标测试验证固定内容的搜索、内部跳转及翻页。 [界面集成测试](../rust/src/controller/integration_tests.rs) · [控制器测试](../rust/src/controller.rs) |
 
 窗口拖动、缩放、最小化和侧栏展开由原生组件直接处理。Linux 快照覆盖展开与折叠状态。原生鼠标操作测试覆盖折叠侧栏悬停提示和进入 U 盘安装页。Windows 窗口命中区和任务栏交互待实测。 [窗口组件](../rust/ui/main.slint)
 
@@ -123,7 +122,7 @@ python3 docs/check-rust-parity.py
 
 `--no-default-features --all-targets` 的交叉检查走 Windows 核心业务路径；默认功能检查包含 GUI。
 
-静态脚本要求 Python 3.11 或更新版本。脚本检查旧路由清单与 Slint 导航、内容及 JSON 夹具的对应，核对界面能提交的每个动作均有明确的 Rust 分派分支，确认帮助文章有对应源码和许可文件，并扫描锁文件中的常见浏览器运行时依赖。业务执行、视觉比对和 Windows 操作继续按上表验收。对动态任务分别检查请求、进度、终止、刷新与关闭窗口后的进程和文件状态。 [静态脚本](check-rust-parity.py)
+静态脚本要求 Python 3.11 或更新版本。脚本检查旧路由清单与 Slint 导航、内容及 JSON 夹具的对应，核对界面能提交的每个动作均有明确的 Rust 分派分支，并扫描锁文件中的常见浏览器运行时依赖。业务执行、视觉比对和 Windows 操作继续按上表验收。对动态任务分别检查请求、进度、终止、刷新与关闭窗口后的进程和文件状态。 [静态脚本](check-rust-parity.py)
 
 ### Windows 实机记录
 
@@ -142,15 +141,14 @@ python3 docs/check-rust-parity.py
 | --- | --- |
 | 旧版源码基准 | 已读取 `86bc29c` 的路由、动作、文件和升级协议，已与上表逐项对应。 |
 | Linux 原生渲染工具 | 已在 Debian 13 验证 Slint Viewer 1.19.1 在无显示服务器时生成可读中文 PNG，已确认 JSON 注入和 125% 缩放。该记录来自独立测试组件。 |
-| 原生文档语法 | 已用 Slint Viewer 1.19.1 语法检查全部 34 篇嵌入文档的原生显示内容，并运行 Rust 文档模块的 2 项测试。实际导航与外部媒体交互列入界面验收。 |
 | README 暗色首页对照 | 已在 800×600 逻辑像素和 125% 缩放下生成 1000×750 快照，与旧 README 截图比较。主栏位置、欢迎语位置、主要按钮行接近；Linux 表情样式和字体细节仍有可见差异。README 旧图未展示当前 Electron 源码中的搜索框。 |
-| 路由与动作静态检查 | 通过，覆盖 9 个旧路由、35 个原生动作的界面、分派和追踪表、壁纸旋转回调的三级转发、45 个快照夹具、34 篇帮助文章、93 个索引标题、824 条排序用例及 Cargo 锁文件。用缺失分派、缺失转发、无法追踪的动态回调、验收表差异、损坏的索引或不完整的查询夹具验证检查会报错。 |
+| 路由与动作静态检查 | 通过，覆盖 9 个旧路由、32 个原生动作的界面、分派和追踪表、壁纸旋转回调的三级转发、43 个快照夹具及 Cargo 锁文件。用缺失分派、缺失转发、无法追踪的动态回调、验收表差异或损坏的夹具验证检查会报错。 |
 | Linux U 盘安装失败通知 | 使用旧版 Semi 的圆形感叹号，验证深色 100% 和 125% 原生快照。100% 下错误图标的红色范围与旧版同组件一致。全量重渲染 43 个夹具共生成 86 张图。和上一轮共有的 84 张中，82 张逐像素一致，任务管理的两张截图只改变错误图标。新增两张覆盖安装失败回到空闲后的通知。 [错误通知组件](../rust/ui/notification-card.slint) · [视觉夹具](../rust/visual/fixtures.json) |
 | Linux 首页公告底色 | 首页根据公告类型使用旧版 Semi 2.88.3 的警告、成功和危险底色。用原版公告 DOM 的计算颜色对照原生截图。浅色三种对应色完全一致，深色合成后每个色道的差异最多为 1。普通信息和无公告截图逐像素一致。45 个夹具在 100% 和 125% 下生成 90 张截图，之前的 86 张全部逐像素一致，新增四张警告公告截图。 [首页组件](../rust/ui/pages.slint) · [视觉夹具](../rust/visual/fixtures.json) |
 | Rust 构建与代码检查 | Debian 上构建 x86_64 原生可执行文件，通过命令入口验证、rustfmt 和 Clippy 全目标严格检查。在隔离的 Xvfb 中运行 `--fixture`，并用回环 API 打开实际更新弹窗。截图确认两次 Tab 后按 Enter 会关闭弹窗，点击原生关闭控件后进程正常退出。检查产物的动态库列表未发现 Chromium、Electron、WebView 或 WebKit。 |
 | Linux 夹具离线标题跳转 | 前一轮 `winit-software` 构建 `eeee115e…` 在隔离 Xvfb 以 `--fixture` 运行。搜索「审核结果」后用回车或鼠标打开标题，阅读区逐像素一致。加入全角引号后结果相同，无 IPv4 或 IPv6 连接，退出码为 0。 |
 | Rust 自动测试 | Debian 上的 `winit-software` 和 Skia CPU 分别通过 242 项测试。软件渲染版通过 `-D warnings` 的全目标 Clippy。覆盖原生鼠标和键盘、窗口角部命中、模块搜索和分类焦点、系统文档启动、浏览器回退与新窗口地址校验、文档夹具的排序和标题跳转、安装条件和结果提示、PE 卷标识及盘符复用、USB 最终布局与 UEFI 默认引导文件、OmniFs 清单解析和目标冲突、启动 API、当前与旧公告结构、gzip 解码、更新响应编码与续传保护、部分不可读的 ISO 缓存、PE 和 HPM 下载、同盘双卷同名任务、主动取消、关闭后续传、失败诊断、旧模块修改时间、便携配置兼容、客户端部署回退、系统卷设置、BCD 归属校验和卸载回退。 |
-| Windows MSVC 内嵌文档测试 | Windows 10.0.26300 x64、Rust 1.100.1 MSVC 的 `winit-software` 构建通过 182 项库测试和 20 项主程序测试；已知的 `chunks_exact_to_as_chunks` 样式告警单独排除后，全目标严格 Clippy 通过。文档嵌入使用系统 WebView2 158.0.4370.61 和随包加载器 1.0.4370.26。窗口内容区实际渲染官网首页，切换到设置后 WebView2 子窗口隐藏，返回文档后恢复同一页面。独立 `HotPE_Docs.exe` 不再构建。 [嵌入视图](../rust/src/docs/webview.rs) · [打包脚本](../rust/package.ps1) |
+| Windows MSVC 内嵌文档测试 | Windows 10.0.26300 x64、Rust 1.100.1 MSVC 的 `winit-software` 构建通过 173 项库测试和 19 项主程序测试；已知的 `chunks_exact_to_as_chunks` 样式告警单独排除后，全目标严格 Clippy 通过。文档嵌入使用系统 WebView2 158.0.4370.61 和随包加载器 1.0.4370.26。窗口内容区实际渲染官网首页，切换到设置后 WebView2 子窗口隐藏，返回文档后恢复同一页面。独立 `HotPE_Docs.exe`、内置文档页、离线文章和搜索索引均已移除。 [嵌入视图](../rust/src/docs/webview.rs) · [打包脚本](../rust/package.ps1) |
 | Windows 目标静态检查 | 含最新 OmniFs 卷核对和进程作业的源码通过 x64 MSVC 核心全目标检查。该目标的严格 Clippy 在既有磁盘接口字符解码处报告 `chunks_exact_to_as_chunks`，单独排除这条样式告警后通过。上一轮 i686 MSVC `winit-software` 通过全目标离线检查，i686 GNU 软件界面完成链接。32 位便携发行包待验收，随包外部工具混有 x86 和 x64。默认 Skia CPU 发行物的 MSVC 链接待可用的 Microsoft CRT 和 Windows SDK 导入库。 |
 | Windows 图标和清单 | 在 Linux 用 LLVM 19 把项目资源编译进 x64 GUI PE 夹具。GNU x64 候选客户端用 MinGW 资源编译器链接同一份资源。两种产物的 PE 资源表均包含 9 张原版图标和 `requireAdministrator`、`PerMonitorV2` 清单。 |
 | Windows PowerShell 语法与便携打包 | 用 PowerShell 解析磁盘清单及打包脚本。用 Linux 版 7-Zip 对含上述 PE 夹具和实际 Windows 工具的归档做完整性及解包检查，验证 SHA-256、目录结构、文件内容、数据排除及失败时保留旧包。正式客户端的归档和 Windows 打包待验证。 |
@@ -176,7 +174,7 @@ python3 docs/check-rust-parity.py
 | 实际 BCDEdit 的离线副本 | 在官方 WinPE 中把只读启动 USB 上原版 EFI BCD 复制到 RAM 盘，`fc /b` 核对相同。BCDEdit 每次显式指定该 RAM 盘副本，读取默认项及启动菜单，随后把等待时间从 3 秒改为 14 秒再恢复到 3 秒，两次均读回预期值。此证据覆盖真实工具和本地化输出。客户端对桌面 Windows 默认 BCD 存储的事务及重启继续分开验收。 [超时写入与回归](../rust/src/platform/windows/system.rs) |
 | WinPE 离线 BCD 的完整条目事务 | 官方 AMD64 WinPE 的系统 `bcdedit.exe` 在明确指定的 X: RAM 副本中创建 HotPE UEFI 加载器与 SDI 选项，逐项读回指向 C: 的 WIM `device`、`osdevice`、加载器路径及 SDI 分区。原默认项保留，HotPE 加在显示顺序末尾。验证超时 3 秒和 9 秒后删除新条目并恢复原超时。最终全量清单及启动管理器清单均与变更前逐字节一致，启动盘和输入盘零写入。此项验收实际 BCDEdit 的离线事务，桌面默认存储和固件启动另行验收。 [系统 BCD 操作](../rust/src/platform/windows/system.rs) |
 | 真实 WinPE 的 DiskPart 分区子流程 | 另接仅供分区实验的 3 GiB QEMU 磁盘，用原生存储查询独立确认 Windows 磁盘号 3、USB 总线和序列号 `HPQASCRIPT03`。独立调用客户端使用的分区命令序列，DiskPart 返回 0。离线检查 QCOW2 无错误，MBR 第 1 分区为 2,045 MiB、`0x07` exFAT、非活动，第 2 分区为 1,024 MiB、`0x0C` FAT32、活动。写入前后核对原 3 GiB 测试盘仍为零写入。在 USB 启动的独立 WinPE 客体继承该盘的副本，重新核对相同设备序列号及分区范围，通过 DiskPart 移除 EFI 临时盘符、切换到 `0xEF`，并在另一覆盖层上还原。两次调用均退出 0。离线读回确认封闭后的 FAT32 分区仍为活动，还原后的磁盘只有一个非活动 `0x07` exFAT 主分区。启动盘、原测试 U 盘和工作盘的 QEMU 写入计数均为 0，只读启动盘的 SHA-256 相同。以上为 DiskPart 子流程，客户端完整制作、免格更新、还原、BOOTICE 引导仍继续验收。 [分区脚本生成](../rust/src/platform/windows/usb.rs#L1396) |
-| Windows x64 GUI 兼容测试 | 在隔离的 Debian Wine 10.0 中，以 `--fixture` 启动 GNU 候选版。软件渲染器实际显示 900×640 首页，缺少系统表情字体时仍显示彩色字形，能点击进入原生文档并正常关闭，进程退出码为 0。真实 Windows 的启动、系统对话框、权限提升和磁盘流程待实测。 |
+| Windows x64 GUI 兼容测试 | 在隔离的 Debian Wine 10.0 中，以 `--fixture` 启动 GNU 候选版。软件渲染器实际显示 900×640 首页，缺少系统表情字体时仍显示彩色字形，能点击进入文档页并正常关闭，进程退出码为 0。真实 Windows 的启动、系统对话框、权限提升和磁盘流程待实测。 |
 | Windows 独立文档窗口（已移除） | 旧实现通过桌面 Shell 启动 `asInvoker` 的 `HotPE_Docs.exe`，并为它维护独立的清单、加载器和 Wine/WinPE 回退证据。内嵌 WebView2 取代该方案后，独立程序、启动器和测试夹具已从 `main` 删除，上述旧证据不再代表当前构建。当前 Windows 验证见「Windows MSVC 内嵌文档测试」。 |
 | Windows x64 JPG 对话框兼容测试 | 隔离 Wine 10.0 中使用 GNU 候选 `096cb0ed…` 的 `--fixture` 打开生成的双色 JPG。在实际打开对话框测试 Tab 和 Esc，重新打开后选择文件，确认左右色块随左转变为上下排列。在实际保存对话框确认 Esc 不生成文件，再另存到测试目录，导出与源图逐字节一致。Wine 文件类型筛选标签的中文显示为方框，真实 Windows 的对话框与字体待实测。 |
 | Windows x64 ISO 导出兼容测试 | 在隔离 Wine 10.0 正常启动 GNU 候选 `f0d57163…`，识别缓存中的 ISO9660 镜像。实际保存对话框的两次 Esc 均保留缓存并退出保存。输入相对文件名后导出到隔离桌面，45,056 字节与源 ISO 完全一致。导出完成首次截图后，通知在 8.8 秒时仍可见，10.6 秒时已消失。应用正常退出。真实 Windows 的文件对话框仍待实测。 |
@@ -208,7 +206,7 @@ python3 docs/check-rust-parity.py
 
 | 旧版路径 | 修复及证据 |
 | --- | --- |
-| 首页启动和 PE 镜像下载 | 磁盘和缓存扫描完成后显示「检查更新」，等到首次在线检查返回才进入首页。初次请求发生连接错误或超时时显示提示，用户可直接使用本地功能。Linux 回环 API 测试延迟更新响应，验证首页不会提前开放，再通过无服务的回环端口验证离线提示、旧 ISO 字节保留和原生文档导航。磁盘刷新失败时清空旧介质选择。Linux 集成测试通过受控的 aria2 替代进程验证导航锁、进度、有效 ISO 入库和首页状态更新。 [界面控制器](../rust/src/controller.rs) · [启动与下载测试](../rust/src/controller/integration_tests.rs) |
+| 首页启动和 PE 镜像下载 | 磁盘和缓存扫描完成后显示「检查更新」，等到首次在线检查返回才进入首页。初次请求发生连接错误或超时时显示提示，用户可直接使用本地功能。Linux 回环 API 测试延迟更新响应，验证首页不会提前开放，再通过无服务的回环端口验证离线提示、旧 ISO 字节保留和文档导航。磁盘刷新失败时清空旧介质选择。Linux 集成测试通过受控的 aria2 替代进程验证导航锁、进度、有效 ISO 入库和首页状态更新。 [界面控制器](../rust/src/controller.rs) · [启动与下载测试](../rust/src/controller/integration_tests.rs) |
 | 客户端更新 | 确认弹窗恢复版本与 ID、原生 Markdown 日志、发布日期及大小。客户端包按版本隔离，更新会等待前台模块下载结束。解包前复制并检查同一份归档，先备份、最后替换主程序，失败时恢复旧程序。首次进入首页时消费升级标记并显示 30 秒完成提示，Linux 回环 API 测试已覆盖。真实 Windows 更新和重启仍需验证。 [旧版弹窗](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/home.tsx) · [更新实现](../rust/src/online/update.rs) |
 | 更新弹窗的鼠标取消 | 恢复旧版 Semi 更新确认框的遮罩取消行为。Slint 指针回归验证点击弹窗内留白时保持打开，点击遮罩只提交一次取消。弹窗内键盘焦点顺序与取消路径一同覆盖。隔离 Wine 中用候选 `ce1ac10b…` 打开真实更新确认框，复测两种点击，服务器未收到归档请求。 [弹窗实现](../rust/ui/main.slint) · [原生交互测试](../rust/src/controller/integration_tests.rs) |
 | Electron 便携版迁移 | 旧版更新脚本会删除 `resources/config.json`。迁移到 Rust 时解压到新目录，复制旧便携目录的配置、`resources/files/` 及未完成模块下载所在的 `resources/temp/hpm/`，并保留旧目录。原生自更新校验架构，遇到旧 Electron 包时报告需要原生更新包。 [迁移步骤](../rust/README.md#构建与运行) · [旧版更新脚本](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/resources/tools/update/update.bat) |
@@ -223,12 +221,7 @@ python3 docs/check-rust-parity.py
 | 免格更新清理提示 | 首次制作和免格更新均在校验成功后、关闭各自临时目录前发出一次「正在清理退出」。 [旧版清理阶段](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/Install/toUDisk.ts#L328) · [U 盘流程](../rust/src/platform/windows/usb.rs) |
 | U 盘和系统升级 | Legacy 引导写入已验证且活动的 FAT32 卷，MBR 免格更新及回退会恢复 PBR，格式化前核对 HotPE 标记。按旧版规则清理仍启用的 HotPE 基础包，并纳入回退；以物理盘身份挡住同盘模块下载与写盘的竞争。使用 Rust 测试验证命令生成、分区识别、回退及盘身份，实际启动和写盘待 Windows 验收。 [U 盘实现](../rust/src/platform/windows/usb.rs) · [磁盘识别](../rust/src/platform/windows/inventory.rs) |
 | U 盘还原归属与读回 | 还原使用同一次复核选定的物理盘和分区卷 GUID，先读该卷的 HotPE 标记，再生成 DiskPart 脚本。卷 GUID 缺失或冲突时停止。Linux 模拟盘符重新分配和仅有 AccessPaths 的旧清单，验证归属校验。完成后要求读回单个已挂载、未激活的 MBR `0x07` exFAT 主分区。夹具验证 EFI 类型、激活状态、错误分区号和文件系统均被拒绝。正常界面还原和离线读回已在独立 WinPE 测试盘覆盖，Windows 桌面换盘仍待实测。 [U 盘还原与测试](../rust/src/platform/windows/usb.rs) |
-| 文档 | 原生帮助恢复上一篇、下一篇及编辑入口。短文档和翻页布局已截图对照，原生鼠标操作验证了双向翻页，旧网站的远程媒体和表单仍通过外部链接访问。 [文档视图](../rust/ui/pages.slint) · [文档数据](../rust/src/help.rs) |
-| 文档入口 | 侧栏和关于页按旧版打开文档主页，离开后重新进入时重置到主页。站内根链接返回主页，主页默认隐藏文章侧栏，打开文章或使用帮助搜索后显示相应目录。固定版本 VitePress 对照覆盖标题、按钮和特性卡片。900×640 时两个按钮的绘制范围与旧版一致，800×600 在 125% 时按钮和卡片边缘相差 0–2 个物理像素，1024 宽度时均显示三列。Linux 在 100% 和 125% 下验证了鼠标、Enter、反向 Tab 和 Space。页头搜索、字体细节及正文排版仍有差异。 [旧版入口](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/docs.tsx) · [原生主页](../rust/ui/pages.slint) · [界面测试](../rust/src/controller/integration_tests.rs) |
-| 文档文章内锚点 | 原生阅读器按固定版 VitePress 的 93 个标题 ID 定位，保留完整文章及链接。Linux 在 100% 与 125% 下实际点击模块投稿的「感谢名单」，把「模块」标题滚动到视野内；Rust 测试覆盖重复链接、百分号解码、旧 API 标题别名和已缺失的 `#思路` 回到文章顶部。「在线查询审核结果」继续打开原站。 [标题表](../rust/help/anchors.tsv) · [站内链接](../rust/src/controller.rs) · [旧文档实例](../rust/help/content/devdoc/hpm_con.md) |
-| 文档搜索与导航 | 输入新查询会高亮首项。上、下方向键可循环选择并滚动到高亮项，鼠标或 Enter 打开选中标题的锚点并清空查询。结果在原生侧栏显示标题和所属章节，清空后恢复普通目录。Linux 原生窗口在 100% 和 125% 下验证了鼠标和键盘。旧版在文档内用 Ctrl+K、Meta+K 或 `/` 打开搜索，用 Esc 关闭并保留草稿。原生侧栏的快捷键、弹层和词项高亮仍有差异。 [原生文档组件](../rust/ui/pages.slint) · [界面回归测试](../rust/src/controller/integration_tests.rs) |
-| 离线文档搜索排序 | 使用固定版 VitePress 的 93 个标题与 750 个词项索引。Rust 按原字段权重执行前缀、模糊和多词匹配，按原顺序返回前 16 项。824 个固定查询逐条核对有序结果，另用 6,321 个开发对照查询覆盖词项前缀、错拼、重复词和标点。搜索命中「审核结果」时定位到离线标题。文章内审核表单链接仍打开原站。 [索引与生成方法](../rust/help/README.md) · [Rust 排序和测试](../rust/src/help/search.rs) |
-| 文档目录和翻页 | 常驻目录与固定版 VitePress 的 29 项一致。全部 34 篇内置文章的上一篇和下一篇链接均逐项核对，GlowPE 是目录末页，四篇未列入目录的开发文档仍可搜索及通过链接打开。 [内置文档](../rust/src/help.rs) · [界面模型](../rust/src/controller/view.rs) |
+| 文档入口 | 侧栏和关于页都切换到 Docs 页；Windows 内容区由系统 WebView2 显示官网，离开文档页、出现弹窗或通知时隐藏子窗口。WebView2 初始化失败时打开默认浏览器，内容区不显示内置文章。Linux 在进入文档页时打开默认浏览器。客户端不再包含原生文档阅读器、离线文章或搜索索引。 [嵌入视图](../rust/src/docs/webview.rs) · [浏览器回退](../rust/src/docs/browser.rs) |
 | 首页公告 | 使用旧配置的 `notice.content`、`notice.type` 和 `notice.show` 保存公告状态。Linux 回归测试验证旧配置读取、离线启动显示、关闭后刷新及重启仍保持隐藏、内容变化时重新显示，以及额外字段保留。 [旧版公告](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/online/online.ts#L9) · [Rust 回归测试](../rust/src/controller/integration_tests.rs) |
 | 首页长公告 | 新版按文字高度扩展公告并下移首页内容。Linux 在 100% 和 125% 核对长公告展开及关闭，短公告的前后截图逐像素一致。紧凑尺寸下同一段文字在旧版为四行、原生版为三行，均显示完整正文。 [视图](../rust/ui/pages.slint) · [视觉夹具](../rust/visual/fixtures.json) |
 | 缺少 PE 更新日志 | 含 `body: null` 的 PE 发布项现在按空文本读取日志，首页可继续读取 PE 文件名和下载地址。Rust 回归验证同一份清单中的客户端 Markdown 日志仍正常读取。 [版本清单解析及回归](../rust/src/online.rs) |
@@ -353,13 +346,12 @@ python3 docs/check-rust-parity.py
 
 在 Linux 原生窗口中，两者均显示首页、原生 Markdown、长模块名和弹窗。首页的 900×640 逻辑窗口在 125% 下均实测为 1125×800 像素。Slint 1.19.1 的软件渲染器无法执行先前壁纸和加载环使用的控件旋转。改成 Rust 像素旋转后，用双色测试 JPG 在两个后端和两档缩放下实际点击工具栏左转按钮，逐张检查截图中的色块位置。加载环改用路径坐标后，在两个后端运行同一原生组件，相隔约 290 ms 的帧均显示亮弧向前移动。构建默认值仍为 Skia CPU。 [壁纸旋转](../rust/ui/wallpaper-preview.slint) · [加载动效](../rust/ui/page-controls.slint)
 
-以下测量来自包含旋转修复的同源 Linux release。两个构建均剥离符号，在 Xvfb 的 900×640 原生窗口使用固定数据交替运行三次，取中位数。页面切换测试让首页和帮助页交替出现 80 次，记录客户端进程的 CPU 时间。
+以下测量来自仍包含原生帮助页的 Linux 构建。内置帮助页移除后，帮助页常驻内存和基于该页的切换数据仅作历史参考。
 
 | 指标 | Skia CPU | `winit-software` |
 | --- | ---: | ---: |
 | 可执行文件 | 29.80 MiB | 26.94 MiB |
 | 首页常驻内存（RSS） | 34.30 MiB | 28.55 MiB |
-| 帮助页常驻内存（RSS） | 36.88 MiB | 30.80 MiB |
 | 80 次切换的 CPU 时间 | 310 ms | 360 ms |
 
 两者的页面切换样本区间重叠，Skia CPU 为 300–370 ms，软件版为 310–520 ms。软件版的可执行文件小约 2.86 MiB，首页 RSS 低约 5.75 MiB。Windows 和 WinPE 的运行时占用仍待实测。
@@ -381,12 +373,12 @@ Windows 桌面和 WinPE 的运行条件各自验收。GNU 候选和随包 7-Zip 
 
 ### Windows MSVC 内嵌文档构建
 
-2026-12-06 在 Windows 10.0.26300 x64 用 Rust 1.100.1 MSVC 构建 `winit-software` 发布版，并以固定版本的 Microsoft WebView2 SDK 加载器打包。实际窗口在 900×640 逻辑尺寸、150% 缩放下把官网首页绘制在侧栏右侧的内容区；切换到设置页时 WebView2 子窗口隐藏，返回文档页后恢复同一页面。便携归档通过 `rust/verify-release.py`，共 44 个成员，不含 `HotPE_Docs.exe`。
+2026-12-06 在 Windows 10.0.26300 x64 用 Rust 1.100.1 MSVC 构建 `winit-software` 发布版，并以固定版本的 Microsoft WebView2 SDK 加载器打包。实际窗口在 900×640 逻辑尺寸、150% 缩放下把官网首页绘制在侧栏右侧的内容区；切换到设置页时 WebView2 子窗口隐藏，返回文档页后恢复同一页面。便携归档通过 `rust/verify-release.py`，共 42 个成员，不含 `HotPE_Docs.exe`、内置文章或搜索索引。
 
 | MSVC 软件渲染产物 | 字节 | SHA-256 |
 | --- | ---: | --- |
-| `HotPE_Client.exe` | 22,551,552 | `d793ea384f7bb82ae33a1e55a31f2c5b1e62f96d90661795487f600a76baaf05` |
-| `HotPE_Client.7z` | 15,209,453 | `50e572e6f066cd0513c80098b6479f79edb15b56d968078eed9645ac15026dfa` |
+| `HotPE_Client.exe` | 21,765,120 | `ef26f8ac8967a45ac09a739cbfdc8087fce167a416625bbfd4c250093fe5751c` |
+| `HotPE_Client.7z` | 15,079,390 | `85a24a8debdc54c84a6a35c1f1a1884f38ef885fcf55136d03d72029e24f1b29` |
 
 该 MSVC 构建动态链接 `VCRUNTIME140.dll` 和 Universal CRT；发布机器需要 Microsoft Visual C++ 运行库。嵌入式 WebView2 运行在客户端自身进程内，而当前客户端清单要求管理员权限。微软建议 WebView2 宿主使用标准用户完整性；本轮按嵌入式区域布局实现，禁用宿主对象、Web 消息和开发者工具，但提权宿主仍是剩余安全风险。 [WebView2 安全建议](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security#recommended-privilege-level-for-webview2-host-applications)
 

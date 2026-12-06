@@ -165,8 +165,6 @@ try {
         Copy-PackageFile (Join-Path $Repository 'LICENSE') (Join-Path $Payload 'LICENSE')
         Copy-PackageFile (Join-Path $PSScriptRoot 'ui/SEMI-ICONS-LICENSE.txt') (Join-Path $Payload 'licenses/Semi-Icons.txt')
         Copy-PackageFile (Join-Path $PSScriptRoot 'ui/ICON-PARK-LICENSE.txt') (Join-Path $Payload 'licenses/IconPark.txt')
-        Copy-PackageFile (Join-Path $PSScriptRoot 'help/LICENSE-MIT') (Join-Path $Payload 'licenses/HotPE-Docs-MIT.txt')
-        Copy-PackageFile (Join-Path $PSScriptRoot 'help/LICENSE-MINISEARCH') (Join-Path $Payload 'licenses/MiniSearch-MIT.txt')
         Copy-PackageFile (Join-Path $PSScriptRoot 'ui/fonts/Noto-Emoji-OFL.txt') (Join-Path $Payload 'licenses/Noto-Emoji-OFL.txt')
         foreach ($Tool in $Tools) {
             Copy-PackageFile (Join-Path $Repository $Tool) (Join-Path $Payload $Tool)
@@ -241,7 +239,7 @@ are under licenses/.
                 $Paths -cnotcontains "$Application/$Program" -or
                 $Paths -cnotcontains "$Application/resources/tools/7z/7z.exe" -or
                 $Paths -cnotcontains "$Application/$DocsTools/WebView2Loader.dll" -or
-                $Paths -cnotcontains "$Application/licenses/MiniSearch-MIT.txt" -or
+                $Paths -cnotcontains "$Application/licenses/Semi-Icons.txt" -or
                 @($Paths | Where-Object { $_ -cne $Application -and -not $_.StartsWith("$Application/") }).Count -ne 0
             ) {
                 throw 'The archive does not match the legacy portable layout.'

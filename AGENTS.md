@@ -51,7 +51,6 @@ python rust/visual/legacy/prepare.py \
 |---|---|
 | `rust/src/` | Rust controller, local state, online updates, Windows platform operations |
 | `rust/ui/` | Slint native UI |
-| `rust/help/` | Embedded offline help content and search index |
 | `rust/visual/` | Fixture rendering and legacy screenshot comparison |
 | `docs/` | Rust migration acceptance spec and parity checker |
 | `resources/tools/` | Shipped portable tools; keep versions and architecture consistent |

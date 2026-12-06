@@ -115,10 +115,6 @@ pub struct Controller {
     log: Vec<String>,
     update_prompted: bool,
     closing: bool,
-    help_query: String,
-    help_topic: String,
-    help_anchor_prefix: String,
-    help_scroll_revision: i32,
 }
 
 impl Controller {
@@ -169,10 +165,6 @@ impl Controller {
             log,
             update_prompted: false,
             closing: false,
-            help_query: String::new(),
-            help_topic: crate::help::HOME_TOPIC.into(),
-            help_anchor_prefix: String::new(),
-            help_scroll_revision: 0,
         })
     }
 
@@ -348,22 +340,6 @@ impl Controller {
                 } else {
                     self.maybe_offer_update(ui);
                 }
-            }
-            "help-search" => {
-                self.help_query = value.to_owned();
-                self.sync_rows(ui);
-            }
-            "help-open" => {
-                if let Some((topic, fragment)) = crate::help::search_result_target(value) {
-                    self.set_help_location(topic, Some(&fragment));
-                    self.sync_rows(ui);
-                } else if crate::help::body(value).is_some() {
-                    self.set_help_location(value, None);
-                    self.sync_rows(ui);
-                }
-            }
-            "help-link" => {
-                self.open_help_link(ui, value)?;
             }
             "dismiss-notice" => {
                 self.config.notice.show = false;
@@ -712,8 +688,11 @@ impl Controller {
             if page == PAGE_HPM && (page != self.page || catalog_category.is_some()) {
                 self.refresh_catalog_filter(catalog_category);
             }
-            if page != self.page && (page == "Docs" || self.page == "Docs") {
-                self.set_help_location(crate::help::HOME_TOPIC, None);
+            #[cfg(all(not(windows), not(test)))]
+            if page == "Docs" && page != self.page && !self.fixture {
+                self.spawn(|_| {
+                    let _ = crate::docs::open_external();
+                });
             }
             self.page = page.to_owned();
             self.sync_page(ui);
@@ -854,7 +833,7 @@ impl Controller {
                 ("发布日期", release.push_time.clone()),
                 ("更新大小", size),
             ];
-            let notes = crate::help::normalize_markdown(&release.body);
+            let notes = normalize_markdown(&release.body);
             let notes = slint::StyledText::from_markdown(&notes)
                 .unwrap_or_else(|_| slint::StyledText::from_plain_text(&release.body));
             self.dialog(ui, title, "", Some(Pending::DownloadUpdate(kind, release)));
@@ -1373,43 +1352,6 @@ impl Controller {
         self.sync_wallpaper(ui);
     }
 
-    fn set_help_location(&mut self, topic: &str, fragment: Option<&str>) {
-        self.help_query.clear();
-        self.help_topic = topic.to_owned();
-        self.help_anchor_prefix = fragment
-            .and_then(|id| crate::help::anchor_prefix(topic, id))
-            .unwrap_or_default();
-        self.help_scroll_revision = self.help_scroll_revision.wrapping_add(1);
-    }
-
-    fn open_help_link(&mut self, ui: &AppWindow, reference: &str) -> Result<()> {
-        let base = reqwest::Url::parse(crate::docs::DOCS_URL)?
-            .join(&format!("{}.html", self.help_topic))?;
-        let link = base.join(reference).context("文档链接无效")?;
-        let internal_id = link
-            .path()
-            .trim_start_matches('/')
-            .trim_end_matches(".html")
-            .trim_end_matches(".md");
-        let internal_id = if internal_id.is_empty() {
-            crate::help::HOME_TOPIC
-        } else {
-            internal_id
-        };
-        let fragment = link.fragment().and_then(crate::help::decode_fragment);
-        let web_form = internal_id == "devdoc/hpm_con" && fragment.as_deref() == Some("审核结果");
-        if link.host_str() == Some("docs.hotpe.top")
-            && !web_form
-            && crate::help::body(internal_id).is_some()
-        {
-            self.set_help_location(internal_id, fragment.as_deref());
-            self.sync_rows(ui);
-        } else if matches!(link.scheme(), "https" | "http") && !self.fixture {
-            open::that_detached(link.as_str()).context("无法打开文档链接")?;
-        }
-        Ok(())
-    }
-
     fn sync_notice(&self, ui: &AppWindow) {
         let notice = &self.config.notice;
         ui.set_notice(if notice.show {
@@ -1822,9 +1764,78 @@ fn save_wallpaper_path(source: &Path) -> Result<Option<PathBuf>> {
     }
 }
 
+fn normalize_markdown(markdown: &str) -> String {
+    let mut rendered = String::new();
+    let mut in_comment = false;
+    let mut in_code = false;
+    for line in markdown.lines() {
+        let trimmed = line.trim();
+        if in_comment || trimmed.starts_with("<!--") {
+            in_comment = !trimmed.contains("-->");
+            continue;
+        }
+        if trimmed.starts_with("```") {
+            in_code = !in_code;
+            rendered.push('\n');
+            continue;
+        }
+        if in_code {
+            if !trimmed.is_empty() {
+                // Keep each line in a separate inline code span. Slint's text widget
+                // interprets inline code and plain paragraphs in the same document.
+                rendered.push_str("`` ");
+                rendered.push_str(line.trim_end());
+                rendered.push_str(" ``");
+            }
+            rendered.push('\n');
+            continue;
+        }
+
+        let unquoted = line.trim_start_matches(['>', ' ']);
+        let heading = unquoted.trim_start_matches('#');
+        if heading != unquoted && heading.starts_with(' ') {
+            rendered.push_str("\n**");
+            rendered.push_str(heading.trim());
+            rendered.push_str("**\n\n");
+            continue;
+        }
+        if let Some(directive) = trimmed.strip_prefix(":::") {
+            if let Some((_, title)) = directive.split_once(' ') {
+                rendered.push_str("\n**");
+                rendered.push_str(title);
+                rendered.push_str("**\n\n");
+            }
+            continue;
+        }
+        if trimmed.len() >= 3 && trimmed.chars().all(|letter| letter == '-') {
+            rendered.push('\n');
+            continue;
+        }
+        let normalized = match trimmed {
+            "<HpmUpload />" => "[在线投稿](https://api.hotpe.top/API/HotPE/ToLink/?id=hpm-con)",
+            "<HpmAuditQuery />" => {
+                "[在线查询审核结果](https://docs.hotpe.top/devdoc/hpm_con.html#审核结果)"
+            }
+            _ if trimmed.starts_with("<iframe ") => {
+                "[观看介绍视频](https://www.bilibili.com/video/BV14q4y1V7dW/)"
+            }
+            _ => line.strip_prefix('>').map_or(line, str::trim_start),
+        };
+        let normalized = normalized
+            .replace("![](/", "[查看图片](https://docs.hotpe.top/")
+            .replace("![](", "[查看图片](")
+            .replace(
+                "<a href=\"https://www.hotpe.top/API/HotPE/ToLink?id=hpm-down-site\" target=\"_blank\" rel=\"noopener\">HPM模块</a>",
+                "[HPM模块](https://www.hotpe.top/API/HotPE/ToLink?id=hpm-down-site)",
+            );
+        rendered.push_str(&normalized);
+        rendered.push('\n');
+    }
+    rendered
+}
+
 #[cfg(all(test, unix))]
 mod integration_tests;
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2251,28 +2262,11 @@ mod tests {
         assert!(!temporary.path().join("resources/config.json").exists());
 
         window.invoke_action("navigate".into(), "Docs".into());
-        assert_eq!(window.get_items().row_count(), 0);
-        window.invoke_action("help-open".into(), "course/install".into());
-        assert_eq!(state.borrow().help_topic, "course/install");
-        assert_eq!(
-            window.get_categories().row_data(0).unwrap().id,
-            "course/down"
-        );
-        assert_eq!(
-            window.get_categories().row_data(1).unwrap().id,
-            "course/intohotpe"
-        );
-        let markdown = crate::help::display_markdown("course/install").unwrap();
-        assert_eq!(
-            window.get_docs_text(),
-            slint::StyledText::from_markdown(&markdown)?
-        );
-        window.invoke_action("help-link".into(), "/course/intohotpe.html".into());
-        assert_eq!(state.borrow().help_topic, "course/intohotpe");
-        window.invoke_action("help-search".into(), "zzzz-search-example".into());
+        assert_eq!(window.get_active_page().as_str(), "Docs");
         assert_eq!(window.get_items().row_count(), 0);
         window.invoke_action("navigate".into(), "Home".into());
         window.invoke_action("navigate".into(), "Docs".into());
+        assert_eq!(window.get_active_page().as_str(), "Docs");
         assert_eq!(window.get_items().row_count(), 0);
 
         state.borrow_mut().busy = Some("写入");
