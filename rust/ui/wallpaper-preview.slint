@@ -1,0 +1,291 @@
+import { Icon } from "shell-icons.slint";
+import { WallpaperGlyphs } from "wallpaper-glyphs.slint";
+
+component WallpaperTool inherits Rectangle {
+    in property <string> glyph;
+    in property <string> label;
+    in property <bool> enabled: true;
+    callback clicked();
+
+    width: 22px;
+    height: 30px;
+    border-radius: 4px;
+    background: keyboard.has-focus ? #ffffff29 : transparent;
+    accessible-role: AccessibleRole.button;
+    accessible-label: root.label;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { if root.enabled { root.clicked(); } }
+
+    if root.glyph == "Close" || root.glyph == "Minus" : Icon {
+        kind: root.glyph;
+        color: root.enabled ? white : #ffffff59;
+    }
+    if root.glyph != "Close" && root.glyph != "Minus" : Path {
+        width: 20px;
+        height: 20px;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: WallpaperGlyphs.commands(root.glyph);
+        fill: root.enabled ? white : #ffffff59;
+        fill-rule: evenodd;
+    }
+    keyboard := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+        TouchArea {
+            enabled: root.enabled;
+            mouse-cursor: MouseCursor.pointer;
+            clicked => { keyboard.focus(); root.clicked(); }
+        }
+    }
+}
+
+component PreviewZoom inherits Rectangle {
+    in property <float> percent;
+    callback chosen(float);
+
+    width: 132px;
+    height: 30px;
+    accessible-role: AccessibleRole.slider;
+    accessible-label: "缩放比例";
+    accessible-value: "\{round(root.percent)}%";
+    accessible-value-minimum: 10;
+    accessible-value-maximum: 500;
+    accessible-value-step: 10;
+    accessible-action-increment => { root.chosen(min(500, root.percent + 10)); }
+    accessible-action-decrement => { root.chosen(max(10, root.percent - 10)); }
+
+    private property <float> fraction: clamp((root.percent - 10) / 490, 0, 1);
+    pure function percent-at(x: length) -> float {
+        return 10 + 10 * round(clamp((x - 16px) / (root.width - 32px), 0, 1) * 49);
+    }
+
+    Rectangle {
+        x: 16px; y: (parent.height - 2px) / 2;
+        width: parent.width - 32px; height: 2px; background: #ffffff80;
+        Rectangle { x: 0px; y: 0px; width: parent.width * root.fraction; height: 2px; background: #54a9ff; }
+    }
+    Rectangle {
+        x: 8px + (parent.width - 32px) * root.fraction; y: (parent.height - 16px) / 2;
+        width: 16px; height: 16px; border-radius: 8px;
+        border-width: keyboard.has-focus ? 2px : 1px; border-color: #54a9ff; background: white;
+    }
+    keyboard := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.LeftArrow || event.text == Key.RightArrow {
+                let offset = event.text == Key.LeftArrow ? -10 : 10;
+                root.chosen(clamp(root.percent + offset, 10, 500));
+                return accept;
+            }
+            reject
+        }
+        TouchArea {
+            mouse-cursor: MouseCursor.pointer;
+            pointer-event(event) => {
+                if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                    keyboard.focus();
+                    root.chosen(root.percent-at(self.mouse-x));
+                }
+            }
+            moved => { if self.pressed { root.chosen(root.percent-at(self.mouse-x)); } }
+        }
+    }
+}
+
+export component WallpaperPreview inherits Rectangle {
+    in property <image> picture;
+    callback dismissed();
+    callback download();
+    callback rotate-wallpaper-left(image) -> image;
+
+    private property <image> displayed-picture: root.picture;
+    private property <bool> fit-mode: true;
+    private property <float> manual-scale: 0;
+    private property <length> native-width: max(1, root.displayed-picture.width) * 1px;
+    private property <length> native-height: max(1, root.displayed-picture.height) * 1px;
+    private property <float> fitted-scale: clamp(min(
+        max(1px, root.width - 80px) / root.native-width,
+        max(1px, root.height - 80px) / root.native-height
+    ), 0.1, 5);
+    private property <float> displayed-scale: root.manual-scale > 0
+        ? root.manual-scale : (root.fit-mode ? root.fitted-scale : 1);
+    private property <length> horizontal-pan-limit: max(0px, (root.native-width * root.displayed-scale - root.width) / 2);
+    private property <length> vertical-pan-limit: max(0px, (root.native-height * root.displayed-scale - root.height) / 2);
+
+    private property <length> offset-x;
+    private property <length> offset-y;
+    private property <length> previous-pointer-x;
+    private property <length> previous-pointer-y;
+    private property <bool> drag-image;
+
+    function zoom(value: float) {
+        root.manual-scale = clamp(value, 0.1, 5);
+    }
+
+    function zoom-at-pointer(value: float, x: length, y: length) {
+        let previous-scale = root.displayed-scale;
+        let previous-x = root.offset-x;
+        let previous-y = root.offset-y;
+        let over-image = root.hit-image(x, y);
+        let anchor-x = over-image ? x - root.width / 2 : 0px;
+        let anchor-y = over-image ? y - root.height / 2 : 0px;
+        root.zoom(value);
+        let factor = root.displayed-scale / previous-scale;
+        root.pan-image(anchor-x + (previous-x - anchor-x) * factor,
+            anchor-y + (previous-y - anchor-y) * factor);
+    }
+
+    function pan-image(x: length, y: length) {
+        root.offset-x = clamp(x, -root.horizontal-pan-limit, root.horizontal-pan-limit);
+        root.offset-y = clamp(y, -root.vertical-pan-limit, root.vertical-pan-limit);
+    }
+
+    changed horizontal-pan-limit => { root.pan-image(root.offset-x, root.offset-y); }
+    changed vertical-pan-limit => { root.pan-image(root.offset-x, root.offset-y); }
+
+    function center-image() {
+        root.offset-x = 0px;
+        root.offset-y = 0px;
+        root.drag-image = false;
+    }
+
+    function reset-preview() {
+        root.displayed-picture = root.picture;
+        root.fit-mode = true;
+        root.manual-scale = 0;
+        root.center-image();
+    }
+
+    function dismiss() {
+        root.reset-preview();
+        root.dismissed();
+    }
+
+    changed picture => { root.reset-preview(); }
+
+    function rotate-left() {
+        let rotated = root.rotate-wallpaper-left(root.displayed-picture);
+        if rotated.width > 0 && rotated.height > 0 {
+            root.displayed-picture = rotated;
+            root.manual-scale = 0;
+            root.center-image();
+        }
+    }
+
+    function toggle-fit() {
+        root.fit-mode = !root.fit-mode;
+        root.manual-scale = 0;
+        root.center-image();
+    }
+
+    pure function hit-image(x: length, y: length) -> bool {
+        return root.displayed-picture.width > 0 && root.displayed-picture.height > 0
+            && x >= preview-image.x && x <= preview-image.x + preview-image.width
+            && y >= preview-image.y && y <= preview-image.y + preview-image.height;
+    }
+
+    background: #000000bf;
+    clip: true;
+    forward-focus: keys;
+    accessible-role: AccessibleRole.region;
+    accessible-label: "壁纸预览";
+    init => { keys.focus(); }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Escape { root.dismiss(); return accept; }
+            if event.text == "+" || event.text == "=" { root.zoom(root.displayed-scale + 0.1); return accept; }
+            if event.text == "-" { root.zoom(root.displayed-scale - 0.1); return accept; }
+            if event.text == "0" { root.toggle-fit(); return accept; }
+            reject
+        }
+        preview-image := Image {
+            x: (root.width - self.width) / 2 + root.offset-x;
+            y: (root.height - self.height) / 2 + root.offset-y;
+            width: root.native-width * root.displayed-scale;
+            height: root.native-height * root.displayed-scale;
+            source: root.displayed-picture;
+            image-fit: contain;
+        }
+        pane := TouchArea {
+            mouse-cursor: (root.horizontal-pan-limit > 0px || root.vertical-pan-limit > 0px)
+                && root.hit-image(self.mouse-x, self.mouse-y) ? MouseCursor.grab : MouseCursor.default;
+            pointer-event(event) => {
+                if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                    root.drag-image = root.hit-image(self.mouse-x, self.mouse-y);
+                    root.previous-pointer-x = self.mouse-x;
+                    root.previous-pointer-y = self.mouse-y;
+                }
+            }
+            moved => {
+                if self.pressed && root.drag-image {
+                    root.pan-image(root.offset-x + self.mouse-x - root.previous-pointer-x,
+                        root.offset-y + self.mouse-y - root.previous-pointer-y);
+                    root.previous-pointer-x = self.mouse-x;
+                    root.previous-pointer-y = self.mouse-y;
+                }
+            }
+            clicked => {
+                if !root.drag-image && abs(self.mouse-x - self.pressed-x) < 4px
+                    && abs(self.mouse-y - self.pressed-y) < 4px {
+                    root.dismiss();
+                }
+            }
+            scroll-event(event) => {
+                if event.delta-y != 0px {
+                    root.zoom-at-pointer(root.displayed-scale + (event.delta-y > 0px ? 0.1 : -0.1),
+                        self.mouse-x, self.mouse-y);
+                }
+                accept
+            }
+        }
+        WallpaperTool {
+            x: root.width - 54px; y: 15px; width: 30px;
+            glyph: "Close"; label: "关闭预览";
+            clicked => { root.dismiss(); }
+        }
+        Rectangle {
+            x: (root.width - self.width) / 2;
+            y: root.height - 64px;
+            width: 404px; height: 48px;
+            border-radius: 6px; background: #000000bf;
+            HorizontalLayout {
+                alignment: center;
+                spacing: 8px;
+                WallpaperTool { glyph: "Left"; label: "上一张"; enabled: false; }
+                Text {
+                    text: "1/1"; color: white; font-size: 16px;
+                    horizontal-alignment: center; vertical-alignment: center;
+                }
+                WallpaperTool { glyph: "Right"; label: "下一张"; enabled: false; }
+                Rectangle { width: 1px; height: 20px; background: #ffffff80; cross-axis-self-alignment: center; }
+                WallpaperTool {
+                    glyph: "Minus"; label: "缩小"; enabled: root.displayed-scale > 0.1;
+                    clicked => { root.zoom(root.displayed-scale - 0.1); }
+                }
+                PreviewZoom {
+                    percent: root.displayed-scale * 100;
+                    chosen(value) => { root.zoom(value / 100); }
+                    Tooltip { text: @markdown("\{round(root.displayed-scale * 100)}%"); }
+                }
+                WallpaperTool {
+                    glyph: "Plus"; label: "放大"; enabled: root.displayed-scale < 5;
+                    clicked => { root.zoom(root.displayed-scale + 0.1); }
+                }
+                Rectangle { width: 1px; height: 20px; background: #ffffff80; cross-axis-self-alignment: center; }
+                WallpaperTool {
+                    glyph: root.fit-mode ? "Actual" : "Fit"; label: root.fit-mode ? "实际大小" : "适应窗口";
+                    clicked => { root.toggle-fit(); }
+                }
+                WallpaperTool { glyph: "Rotate"; label: "向左旋转"; clicked => { root.rotate-left(); } }
+                WallpaperTool { glyph: "Download"; label: "下载"; clicked => { root.download(); } }
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+export component PageIllustration inherits Image {
+    in property <string> kind;
+    in property <color> ink;
+
+    width: 90px;
+    height: 90px;
+    colorize: root.ink;
+    source: root.kind == "windows" ? @image-url("icon-park/windows.svg")
+        : root.kind == "usb" ? @image-url("icon-park/usb.svg")
+        : root.kind == "installed" ? @image-url("icon-park/installed.svg")
+        : root.kind == "download" ? @image-url("icon-park/download.svg")
+        : @image-url("icon-park/disc.svg");
+}

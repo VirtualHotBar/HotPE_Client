@@ -1,0 +1,523 @@
+import { ListView } from "std-widgets.slint";
+import { Icon } from "shell-icons.slint";
+
+export struct UiOption {
+    id: string,
+    label: string,
+}
+
+export struct UiRow {
+    id: string,
+    title: string,
+    detail: string,
+    description: string,
+    status: string,
+    action: string,
+    auxiliary: string,
+    progress: float,
+    enabled: bool,
+}
+
+export struct PageColors {
+    canvas: color,
+    panel: color,
+    card: color,
+    text: color,
+    secondary: color,
+    border: color,
+    button: color,
+    raised: color,
+    raised-button: color,
+    illustration: color,
+    hover: color,
+    accent: color,
+    selected: color,
+    danger: color,
+    warning: color,
+    banner: color,
+}
+
+export component PageButton inherits Rectangle {
+    in property <string> label;
+    in property <PageColors> colors;
+    in property <string> tone: "primary";
+    in property <bool> enabled: true;
+    in property <color> control-fill: root.colors.button;
+    in property <color> disabled-ink: root.colors.secondary.with-alpha(0.65);
+    in property <length> horizontal-padding: 12px;
+    in property <bool> confirmation-open;
+    callback clicked();
+
+    public function focus-control() {
+        keys.focus();
+    }
+
+    private property <bool> return-focus;
+    private property <bool> space-held;
+    function activate() {
+        root.clicked();
+        root.return-focus = root.confirmation-open;
+    }
+    changed confirmation-open => {
+        if !root.confirmation-open && root.return-focus {
+            root.return-focus = false;
+            if root.enabled { keys.focus(); }
+        }
+    }
+
+    height: 32px;
+    width: caption.preferred-width + 2 * root.horizontal-padding;
+    border-radius: 3px;
+    border-width: keys.has-focus ? 1px : 0px;
+    border-color: root.colors.accent;
+    background: !root.enabled ? root.control-fill : root.tone == "solid"
+        ? (mouse.has-hover || root.space-held ? root.colors.accent.darker(12%) : root.colors.accent)
+        : root.tone == "link" ? transparent
+        : mouse.has-hover || root.space-held ? root.colors.hover : root.control-fill;
+    accessible-role: AccessibleRole.button;
+    accessible-label: root.label;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { if root.enabled { root.activate(); } }
+
+    caption := Text {
+        width: 100%;
+        height: 100%;
+        text: root.label;
+        color: !root.enabled ? root.disabled-ink
+            : root.tone == "solid" ? white
+            : root.tone == "danger" ? root.colors.danger
+            : root.tone == "warning" ? root.colors.warning
+            : root.tone == "normal" ? root.colors.text : root.colors.accent;
+        font-size: 14px;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    keys := FocusScope {
+        enabled: root.enabled;
+        focus-lost(reason) => { root.space-held = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return {
+                root.activate();
+                return accept;
+            }
+            if event.text == " " {
+                root.space-held = true;
+                return accept;
+            }
+            reject
+        }
+        key-released(event) => {
+            if event.text == " " && root.space-held {
+                root.space-held = false;
+                root.activate();
+                return accept;
+            }
+            reject
+        }
+        mouse := TouchArea {
+            enabled: root.enabled;
+            mouse-cursor: MouseCursor.pointer;
+            clicked => { keys.focus(); root.activate(); }
+        }
+    }
+}
+
+export component PageSection inherits Rectangle {
+    in property <PageColors> colors;
+    in property <string> title;
+    in property <string> detail;
+    in-out property <bool> expanded: true;
+
+    height: 45px;
+    background: root.colors.canvas;
+    if !root.expanded : Rectangle {
+        x: 0px; y: parent.height - 1px; width: 100%; height: 1px; background: root.colors.border;
+    }
+    Icon {
+        x: parent.width - 31px;
+        y: (parent.height - self.height) / 2;
+        width: 16px;
+        height: 16px;
+        kind: root.expanded ? "ChevronUp" : "ChevronDown";
+        color: root.colors.secondary;
+    }
+    Text {
+        x: 16px;
+        width: parent.width - 80px;
+        height: 100%;
+        text: root.title;
+        color: root.colors.text;
+        font-size: 14px;
+        font-weight: 600;
+        vertical-alignment: center;
+    }
+    Text {
+        x: parent.width - 75px;
+        width: 32px;
+        height: 100%;
+        text: root.detail;
+        color: root.colors.secondary;
+        font-size: 14px;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+    }
+    accessible-role: AccessibleRole.button;
+    accessible-label: root.title;
+    accessible-expanded: root.expanded;
+    accessible-action-default => { root.expanded = !root.expanded; }
+    keys := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " {
+                root.expanded = !root.expanded;
+                return accept;
+            }
+            reject
+        }
+        TouchArea {
+            mouse-cursor: MouseCursor.pointer;
+            clicked => { keys.focus(); root.expanded = !root.expanded; }
+        }
+    }
+}
+
+export component PageSelect inherits Rectangle {
+    in property <PageColors> colors;
+    in property <string> placeholder;
+    in property <[UiOption]> options;
+    in property <string> value;
+    in property <bool> enabled: true;
+    in property <length> viewport-bottom;
+    in property <color> disabled-fill: root.colors.button;
+    in property <bool> shorten-drive-roots: false;
+    out property <bool> has-focus: focus.has-focus;
+    callback popup-tab() -> bool;
+    callback selected(string);
+
+    public function focus-control() {
+        focus.focus();
+    }
+
+    private property <int> highlighted: 0;
+    private property <int> selected-index: -1;
+    private property <color> disabled-ink: root.colors.text.with-alpha(0.35);
+
+    pure function option-label(label: string) -> string {
+        return root.shorten-drive-roots && label.character-count == 3 && label.ends-with(":\\")
+            ? label.replace-all("\\", "") : label;
+    }
+
+    function open-choices() {
+        root.highlighted = clamp(root.selected-index, 0, max(0, root.options.length - 1));
+        choices.show();
+    }
+
+    height: 32px;
+    border-radius: 3px;
+    border-width: focus.has-focus ? 1px : 0px;
+    border-color: root.colors.accent;
+    background: root.enabled ? root.colors.button : root.disabled-fill;
+    accessible-role: AccessibleRole.combobox;
+    accessible-label: root.placeholder;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { if root.enabled { root.open-choices(); } }
+
+    if root.value == "" : Text {
+        x: 11px;
+        width: root.width - 32px;
+        height: root.height;
+        text: root.placeholder;
+        color: root.enabled ? root.colors.secondary : root.disabled-ink;
+        font-size: 14px;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    for option[index] in root.options : Text {
+        visible: option.id == root.value;
+        x: 11px;
+        width: root.width - 32px;
+        height: root.height;
+        text: root.option-label(option.label);
+        color: root.enabled ? root.colors.text : root.disabled-ink;
+        font-size: 14px;
+        vertical-alignment: center;
+        overflow: elide;
+        init => { if self.visible { root.selected-index = index; } }
+        changed visible => {
+            if self.visible { root.selected-index = index; }
+            else if root.selected-index == index { root.selected-index = -1; }
+        }
+    }
+    Text {
+        x: parent.width - 23px;
+        width: 16px;
+        height: 100%;
+        text: "⌄";
+        color: root.enabled ? root.colors.secondary : root.disabled-ink;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+    }
+    focus := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " || event.text == Key.DownArrow {
+                root.open-choices();
+                return accept;
+            }
+            reject
+        }
+        TouchArea {
+            enabled: root.enabled;
+            mouse-cursor: MouseCursor.pointer;
+            clicked => { focus.focus(); root.open-choices(); }
+        }
+    }
+    choices := PopupWindow {
+        x: 0px;
+        y: root.absolute-position.y + root.height + 3px + self.height > root.viewport-bottom
+            && root.absolute-position.y >= self.height + 3px ? -self.height - 3px : root.height + 3px;
+        width: root.width;
+        height: max(34px, min(root.options.length * 34px, 238px));
+        close-policy: close-on-click-outside;
+        forward-focus: popup-keys;
+        popup-keys := FocusScope {
+            key-pressed(event) => {
+                if (event.text == Key.Tab || event.text == Key.Backtab)
+                        && !event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta {
+                    // Resume normal focus traversal from the trigger without selecting a row.
+                    choices.close();
+                    focus.focus();
+                    return root.popup-tab() ? accept : reject;
+                }
+                if event.text == Key.Escape {
+                    choices.close();
+                    return accept;
+                }
+                if root.options.length == 0 {
+                    return reject;
+                }
+                if event.text == Key.Return || event.text == " " {
+                    let index = clamp(root.highlighted, 0, root.options.length - 1);
+                    root.selected(root.options[index].id);
+                    choices.close();
+                    return accept;
+                }
+                if event.text == Key.UpArrow || event.text == Key.DownArrow {
+                    let offset = event.text == Key.UpArrow ? -1 : 1;
+                    root.highlighted = clamp(root.highlighted + offset, 0, root.options.length - 1);
+                    option-list.ensure-row-visible(root.highlighted, ScrollBehavior.instant);
+                    return accept;
+                }
+                reject
+            }
+            Rectangle {
+                background: root.colors.card;
+                border-width: 1px;
+                border-color: root.colors.border;
+                border-radius: 3px;
+                if root.options.length == 0 : Text {
+                    text: "暂无数据";
+                    color: root.colors.secondary;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                option-list := ListView {
+                    for option[index] in root.options : Rectangle {
+                        height: 34px;
+                        background: option.id == root.value || index == root.highlighted || area.has-hover
+                            ? root.colors.selected : root.colors.card;
+                        accessible-role: AccessibleRole.button;
+                        accessible-label: root.option-label(option.label);
+                        accessible-action-default => { root.selected(option.id); choices.close(); }
+                        Text {
+                            x: 11px;
+                            width: parent.width - 22px;
+                            height: 100%;
+                            text: root.option-label(option.label);
+                            color: root.colors.text;
+                            font-size: 14px;
+                            overflow: elide;
+                            vertical-alignment: center;
+                        }
+                        area := TouchArea {
+                            mouse-cursor: MouseCursor.pointer;
+                            clicked => { root.selected(option.id); choices.close(); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component PageNumberInput inherits Rectangle {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <bool> enabled: true;
+    in property <string> label;
+    in property <int> initial-value;
+    in property <int> minimum;
+    in property <int> maximum;
+    out property <int> value: clamp(field.text.is-float() ? field.text.to-float() : root.last-value,
+        root.minimum, root.maximum);
+
+    private property <int> last-value: clamp(root.initial-value, root.minimum, root.maximum);
+
+    function commit(value: int) {
+        root.last-value = clamp(value, root.minimum, root.maximum);
+        field.text = root.last-value;
+        field.set-selection-offsets(field.text.character-count, field.text.character-count);
+    }
+
+    function step-value(direction: int, accelerated: bool) {
+        let next-value = root.value + direction * (accelerated ? 10 : 1);
+        if !accelerated || (next-value >= root.minimum && next-value <= root.maximum) {
+            root.commit(next-value);
+        }
+    }
+
+    changed initial-value => { root.commit(root.initial-value); }
+    changed visible => { if root.visible { root.commit(root.initial-value); } }
+
+    width: 100px;
+    height: 32px;
+    forward-focus: field;
+    accessible-role: AccessibleRole.spinbox;
+    accessible-label: root.label;
+    accessible-enabled: root.enabled;
+    accessible-value: root.value;
+    accessible-value-minimum: root.minimum;
+    accessible-value-maximum: root.maximum;
+    accessible-value-step: 1;
+    accessible-action-set-value(value) => {
+        if root.enabled && value.is-float() { root.commit(value.to-float()); }
+    }
+    accessible-action-increment => { if root.enabled { root.commit(root.value + 1); } }
+    accessible-action-decrement => { if root.enabled { root.commit(root.value - 1); } }
+    accessible-action-set-selection-offsets(anchor, focus) => { field.set-selection-offsets(anchor, focus); }
+
+    Rectangle {
+        x: 0px; y: 0px; width: parent.width - 20px; height: parent.height;
+        border-radius: 3px;
+        border-width: field.has-focus ? 1px : 0px;
+        border-color: root.colors.accent;
+        background: hover.has-hover && !field.has-focus
+            ? (root.dark ? #3b3b3f : #eceded) : (root.dark ? root.colors.button : #f4f5f5);
+
+        hover := TouchArea {
+            enabled: root.enabled;
+            mouse-cursor: MouseCursor.text;
+            clicked => { field.focus(); }
+        }
+        field := TextInput {
+            x: 12px; y: 0px; width: parent.width - 24px; height: parent.height;
+            text: root.last-value;
+            color: root.enabled ? root.colors.text : root.colors.secondary.with-alpha(0.65);
+            font-size: 14px;
+            input-type: number;
+            enabled: root.enabled;
+            vertical-alignment: center;
+            selection-background-color: root.colors.accent;
+            selection-foreground-color: root.colors.canvas;
+            accessible-role: AccessibleRole.none;
+
+            key-pressed(event) => {
+                if event.text == Key.UpArrow || event.text == Key.DownArrow {
+                    root.step-value(event.text == Key.UpArrow ? 1 : -1, event.modifiers.shift);
+                    return accept;
+                }
+                reject
+            }
+            edited => {
+                let number = self.text.to-float();
+                if self.text.is-float() && number >= root.minimum && number <= root.maximum {
+                    root.last-value = number;
+                }
+            }
+            accepted => { root.commit(root.value); }
+            changed has-focus => { if !self.has-focus { root.commit(root.value); } }
+        }
+    }
+
+    Rectangle {
+        x: parent.width - 16px; y: 0px; width: 16px; height: parent.height;
+        border-radius: 3px;
+        border-width: 1px;
+        border-color: root.dark ? #44454b : #ededee;
+        background: root.dark ? root.colors.raised : root.colors.canvas;
+        clip: true;
+
+        for step in [1, -1] : Rectangle {
+            private property <bool> can-step: root.enabled && root.value + step >= root.minimum
+                && root.value + step <= root.maximum;
+            private property <bool> repeat-ready;
+            private property <bool> accelerated-press;
+
+            x: 1px; y: step == 1 ? 1px : 16px;
+            width: parent.width - 2px; height: 15px;
+            background: can-step && mouse.has-hover ? root.colors.hover : transparent;
+            Icon {
+                width: 8px; height: 8px;
+                x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2;
+                kind: step == 1 ? "ChevronUp" : "ChevronDown";
+                color: root.enabled ? root.colors.secondary : root.colors.secondary.with-alpha(0.65);
+            }
+            mouse := TouchArea {
+                enabled: can-step;
+                mouse-cursor: MouseCursor.pointer;
+                pointer-event(event) => {
+                    if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                        repeat-ready = false;
+                        accelerated-press = event.modifiers.shift;
+                        root.step-value(step, accelerated-press);
+                    }
+                }
+            }
+            Timer {
+                running: can-step && mouse.pressed;
+                interval: 250ms;
+                triggered => {
+                    if repeat-ready { root.step-value(step, accelerated-press); }
+                    repeat-ready = true;
+                }
+            }
+        }
+    }
+}
+
+export component BusySpinner inherits Rectangle {
+    in property <color> ink;
+    private property <angle> start-angle: mod(animation-tick(), 1s) / 1s * 360deg;
+    width: 30px;
+    height: 30px;
+
+    Path {
+        width: 100%;
+        height: 100%;
+        stroke-width: root.width / 10;
+        stroke: root.ink.with-alpha(0.16);
+        viewbox-width: 32;
+        viewbox-height: 32;
+        commands: "M16 3a13 13 0 1 0 0 26a13 13 0 1 0 0-26Z";
+    }
+    Path {
+        width: 100%;
+        height: 100%;
+        stroke-width: root.width / 10;
+        stroke: root.ink;
+        viewbox-width: 32;
+        viewbox-height: 32;
+        MoveTo {
+            x: 16 + 13 * sin(root.start-angle);
+            y: 16 - 13 * cos(root.start-angle);
+        }
+        ArcTo {
+            radius-x: 13;
+            radius-y: 13;
+            sweep: true;
+            x: 16 + 13 * sin(root.start-angle + 90deg);
+            y: 16 - 13 * cos(root.start-angle + 90deg);
+        }
+    }
+}

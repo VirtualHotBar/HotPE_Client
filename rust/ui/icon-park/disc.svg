@@ -1,0 +1,6 @@
+<!-- Adapted from @icon-park/react 1.4.2, Copyright 2019-present Bytedance Inc. Apache-2.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <circle cx="24" cy="24" r="18" stroke="#000000" stroke-width="4"/>
+  <path d="M13 24C13 17.9249 17.9249 13 24 13" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="5" fill="none" stroke="#000000" stroke-width="4"/>
+</svg>

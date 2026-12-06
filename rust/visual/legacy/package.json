@@ -1,0 +1,20 @@
+{
+  "name": "old-hotpe-visual-fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@douyinfe/semi-icons": "2.88.3",
+    "@douyinfe/semi-ui": "2.88.3",
+    "@icon-park/react": "1.4.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-markdown": "9.1.0",
+    "react-virtualized": "9.22.6",
+    "react-window": "1.8.11",
+    "vite": "6.0.1"
+  },
+  "scripts": {
+    "build": "vite build --config vite.config.mjs"
+  }
+}

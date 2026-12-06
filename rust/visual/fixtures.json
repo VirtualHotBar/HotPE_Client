@@ -1,0 +1,828 @@
+{
+  "defaults": {
+    "dark": true,
+    "client-version": "V0.4.251209",
+    "theme-mode": "dark",
+    "home-state": "ready"
+  },
+  "cases": [
+    {
+      "id": "startup",
+      "state": {
+        "active-page": "Home",
+        "loading": true,
+        "startup-text": "检查环境"
+      }
+    },
+    {
+      "id": "startup-checking-updates",
+      "state": {
+        "active-page": "Home",
+        "loading": true,
+        "startup-text": "检查更新"
+      }
+    },
+    {
+      "id": "home-ready-dark",
+      "state": {
+        "active-page": "Home",
+        "home-state": "ready",
+        "dark": true
+      }
+    },
+    {
+      "id": "home-ready-light",
+      "state": {
+        "active-page": "Home",
+        "home-state": "ready",
+        "dark": false
+      }
+    },
+    {
+      "id": "home-no-download",
+      "state": {
+        "active-page": "Home",
+        "home-state": "noDown"
+      }
+    },
+    {
+      "id": "home-no-install",
+      "state": {
+        "active-page": "Home",
+        "home-state": "noSetup",
+        "notice": "HotPE 客户端公告",
+        "notice-kind": "info"
+      }
+    },
+    {
+      "id": "home-notice-wrapped",
+      "size": [800, 600],
+      "state": {
+        "active-page": "Home",
+        "home-state": "noSetup",
+        "notice": "维护公告：服务器将于今日 23:30 进行维护。维护期间可能中断镜像与模块下载。已开始的任务请等待完成，或稍后在任务管理中重试。如果需要制作启动 U 盘，请先确认选中的设备，并备份盘内重要文件。维护完成后将恢复下载服务。",
+        "notice-kind": "info"
+      }
+    },
+    {
+      "id": "home-notice-warning-light",
+      "state": {
+        "active-page": "Home",
+        "home-state": "noSetup",
+        "dark": false,
+        "theme-mode": "light",
+        "notice": "维护公告：镜像与模块下载服务可能短时中断。",
+        "notice-kind": "warning"
+      }
+    },
+    {
+      "id": "home-notice-warning-dark",
+      "state": {
+        "active-page": "Home",
+        "home-state": "noSetup",
+        "dark": true,
+        "theme-mode": "dark",
+        "notice": "维护公告：镜像与模块下载服务可能短时中断。",
+        "notice-kind": "warning"
+      }
+    },
+    {
+      "id": "home-download",
+      "state": {
+        "active-page": "Home",
+        "home-state": "noDown",
+        "progress": 38,
+        "status-text": "2.1MB/s (160.00MB\\420.00MB,2m4s)",
+        "locked": true
+      }
+    },
+    {
+      "id": "home-collapsed",
+      "state": {
+        "active-page": "Home",
+        "home-state": "ready",
+        "sidebar-collapsed": true
+      },
+      "size": [
+        800,
+        600
+      ]
+    },
+    {
+      "id": "system-idle",
+      "state": {
+        "active-page": "SetupToSys",
+        "installed": false
+      }
+    },
+    {
+      "id": "system-installed",
+      "state": {
+        "active-page": "SetupToSys",
+        "installed": true,
+        "has-update": true
+      }
+    },
+    {
+      "id": "system-installing",
+      "state": {
+        "active-page": "SetupToSys",
+        "flow-step": 2,
+        "flow-message": "正在添加HotPE引导",
+        "locked": true
+      }
+    },
+    {
+      "id": "system-uninstalling",
+      "state": {
+        "active-page": "SetupToSys",
+        "installed": true,
+        "flow-step": -2,
+        "locked": true
+      }
+    },
+    {
+      "id": "usb-empty",
+      "state": {
+        "active-page": "SetupToUDisk"
+      }
+    },
+    {
+      "id": "usb-selected",
+      "state": {
+        "active-page": "SetupToUDisk",
+        "drives": [
+          {
+            "id": "sample-usb-1",
+            "label": "1:SanDisk Ultra USB 3.0(57.30 GB,E:)"
+          },
+          {
+            "id": "sample-usb-2",
+            "label": "2:Kingston DataTraveler(28.90 GB,F:)"
+          }
+        ],
+        "selected-drive": "sample-usb-1",
+        "installed": true,
+        "has-update": true
+      }
+    },
+    {
+      "id": "usb-refreshing",
+      "state": {
+        "active-page": "SetupToUDisk",
+        "drives": [
+          {
+            "id": "sample-usb-1",
+            "label": "1:SanDisk Ultra USB 3.0(57.30 GB,E:)"
+          },
+          {
+            "id": "sample-usb-2",
+            "label": "2:Kingston DataTraveler(28.90 GB,F:)"
+          }
+        ],
+        "selected-drive": "sample-usb-1",
+        "locked": true
+      }
+    },
+    {
+      "id": "usb-confirm",
+      "state": {
+        "active-page": "SetupToUDisk",
+        "task-count": 2,
+        "drives": [
+          {
+            "id": "sample-usb-1",
+            "label": "1:Kingston DataTraveler(32 GB,E:)"
+          }
+        ],
+        "selected-drive": "sample-usb-1",
+        "dialog-title": "请确认",
+        "dialog-text": "由于制作启动U盘会格式化U盘，请备份好数据后再操作！\n继续写入请点[确定]，点[取消]取消写入。\n1:Kingston DataTraveler(32 GB,E:)",
+        "dialog-confirm": true
+      }
+    },
+    {
+      "id": "usb-restore-confirm",
+      "state": {
+        "active-page": "SetupToUDisk",
+        "dark": false,
+        "theme-mode": "light",
+        "task-count": 2,
+        "drives": [
+          {
+            "id": "sample-usb-1",
+            "label": "1:Kingston DataTraveler(32 GB,E:)"
+          }
+        ],
+        "selected-drive": "sample-usb-1",
+        "installed": true,
+        "has-update": true,
+        "dialog-title": "请确认",
+        "dialog-text": "还原U盘将进行格式化，请备份好数据后再操作！\n继续还原请点[确定]，点[取消]取消还原。\n1:Kingston DataTraveler(32 GB,E:)",
+        "dialog-confirm": true
+      }
+    },
+    {
+      "id": "usb-writing",
+      "state": {
+        "active-page": "SetupToUDisk",
+        "flow-step": 1,
+        "flow-message": "正在写入文件",
+        "locked": true
+      }
+    },
+    {
+      "id": "usb-updating",
+      "state": {
+        "active-page": "SetupToUDisk",
+        "installed": true,
+        "has-update": true,
+        "flow-step": 1,
+        "flow-message": "正在更新EFI分区",
+        "locked": true
+      }
+    },
+    {
+      "id": "usb-restoring",
+      "state": {
+        "active-page": "SetupToUDisk",
+        "flow-step": -2,
+        "flow-message": "正在创建分区",
+        "locked": true
+      }
+    },
+    {
+      "id": "usb-install-failure",
+      "state": {
+        "active-page": "SetupToUDisk",
+        "drives": [
+          {
+            "id": "sample-usb-1",
+            "label": "1:Kingston DataTraveler(32 GB,E:)"
+          }
+        ],
+        "selected-drive": "sample-usb-1",
+        "notifications": [
+          {
+            "id": "usb-install-failure",
+            "title": "安装到U盘失败！",
+            "text": "请更换U盘或插拔后重试。\nFAT32 主启动扇区与备份不一致。",
+            "kind": "error",
+            "duration": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "iso-idle",
+      "state": {
+        "active-page": "MakeISO"
+      }
+    },
+    {
+      "id": "iso-copying",
+      "state": {
+        "active-page": "MakeISO",
+        "flow-step": 0,
+        "flow-message": "正在生成镜像",
+        "locked": true
+      }
+    },
+    {
+      "id": "hpm-catalog",
+      "state": {
+        "active-page": "HPMDl",
+        "categories": [
+          {
+            "id": "0",
+            "label": "推荐"
+          },
+          {
+            "id": "1",
+            "label": "系统工具"
+          },
+          {
+            "id": "2",
+            "label": "常用工具"
+          }
+        ],
+        "selected-category": "0",
+        "items": [
+          {
+            "id": "1",
+            "title": "傲梅分区助手",
+            "detail": "10.9 | AOMEI | 25.75MB",
+            "description": "用于磁盘分区、迁移与管理",
+            "status": "已安装",
+            "action": "",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": false
+          },
+          {
+            "id": "2",
+            "title": "DiskGenius",
+            "detail": "6.0 | DiskGenius | 44.30MB",
+            "description": "磁盘分区及数据管理",
+            "status": "下载中",
+            "action": "",
+            "auxiliary": "",
+            "progress": 36,
+            "enabled": false
+          },
+          {
+            "id": "3",
+            "title": "7-Zip",
+            "detail": "24.09 | Igor Pavlov | 1.42MB",
+            "description": "开源压缩工具",
+            "status": "",
+            "action": "下载",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": true
+          },
+          {
+            "id": "4",
+            "title": "Notepad++",
+            "detail": "8.7 | Notepad++ | 5.17MB",
+            "description": "多语言文本编辑器",
+            "status": "出错",
+            "action": "",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": false
+          }
+        ],
+        "task-count": 2
+      }
+    },
+    {
+      "id": "hpm-search",
+      "state": {
+        "active-page": "HPMDl",
+        "categories": [
+          {
+            "id": "search",
+            "label": "搜索"
+          },
+          {
+            "id": "0",
+            "label": "推荐"
+          },
+          {
+            "id": "1",
+            "label": "系统工具"
+          },
+          {
+            "id": "2",
+            "label": "常用工具"
+          }
+        ],
+        "selected-category": "search",
+        "query": "Zip",
+        "items": [
+          {
+            "id": "3",
+            "title": "7-Zip",
+            "detail": "24.09 | Igor Pavlov | 1.42MB",
+            "description": "开源压缩工具",
+            "status": "",
+            "action": "下载",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": true
+          }
+        ],
+        "dark": false
+      }
+    },
+    {
+      "id": "hpm-manage",
+      "state": {
+        "active-page": "HPMMgr",
+        "items": [
+          {
+            "id": "1",
+            "title": "傲梅分区助手",
+            "detail": "10.9 | AOMEI | 25.75MB",
+            "description": "磁盘分区、迁移与管理",
+            "status": "",
+            "action": "禁用",
+            "auxiliary": "删除",
+            "progress": -1,
+            "enabled": true
+          },
+          {
+            "id": "4",
+            "title": "Notepad++",
+            "detail": "8.7 | Notepad++ | 5.17MB",
+            "description": "多语言文本编辑器",
+            "status": "",
+            "action": "启用",
+            "auxiliary": "删除",
+            "progress": -1,
+            "enabled": false
+          }
+        ],
+        "enabled-count": 1,
+        "disabled-count": 1,
+        "pe-drives": [
+          {
+            "id": "sample-system",
+            "label": "C:\\"
+          },
+          {
+            "id": "sample-usb-1",
+            "label": "E:\\"
+          }
+        ],
+        "selected-pe-drive": "sample-system"
+      }
+    },
+    {
+      "id": "hpm-manage-long-preinstall",
+      "state": {
+        "active-page": "HPMMgr",
+        "task-count": 2,
+        "enabled-count": 1,
+        "disabled-count": 1,
+        "items": [
+          {
+            "id": "DiskTool.HPM",
+            "title": "Windows 系统磁盘管理、引导修复、数据迁移与驱动诊断工具套件（专业维护版）",
+            "detail": "1.0 | HotPE | 1.00MB",
+            "description": "[PreInstall] 磁盘维护工具",
+            "status": "预装",
+            "action": "禁用",
+            "auxiliary": "删除",
+            "progress": -1,
+            "enabled": true
+          },
+          {
+            "id": "Archive.HPM.off",
+            "title": "文件归档",
+            "detail": "1.0 | HotPE | 1.00MB",
+            "description": "压缩文件解包工具",
+            "status": "",
+            "action": "启用",
+            "auxiliary": "删除",
+            "progress": -1,
+            "enabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "hpm-manage-empty",
+      "state": {
+        "active-page": "HPMMgr"
+      }
+    },
+    {
+      "id": "hpm-tasks",
+      "state": {
+        "active-page": "TaskMgr",
+        "items": [
+          {
+            "id": "a",
+            "title": "DiskGenius",
+            "detail": "6.0 | DiskGenius | 44.30MB",
+            "description": "",
+            "status": "下载中：36%(1.8MB/s)|剩余时间:16s | 15.90MB/44.30MB",
+            "action": "",
+            "auxiliary": "取消",
+            "progress": 36,
+            "enabled": true
+          },
+          {
+            "id": "b",
+            "title": "Notepad++",
+            "detail": "8.7 | Notepad++ | 5.17MB",
+            "description": "",
+            "status": "下载出错: 网络连接超时",
+            "action": "重试",
+            "auxiliary": "取消",
+            "progress": -1,
+            "enabled": true
+          }
+        ],
+        "task-count": 2,
+        "notification-title": "下载错误！",
+        "notification-text": "请到模块管理查看页面。",
+        "notification-kind": "error"
+      }
+    },
+    {
+      "id": "hpm-tasks-wrapped",
+      "size": [800, 600],
+      "state": {
+        "active-page": "TaskMgr",
+        "task-count": 2,
+        "items": [
+          {
+            "id": "progress",
+            "title": "Windows 系统磁盘管理、引导修复、数据迁移与驱动诊断工具套件（专业维护版）",
+            "status": "下载中：36%(24.15 KB/s)|剩余时间:99d12h34m56s | 114.23 GB/319.93 GB",
+            "auxiliary": "取消",
+            "progress": 36,
+            "enabled": true
+          },
+          {
+            "id": "error",
+            "title": "图像查看器",
+            "status": "下载出错:连接超时",
+            "action": "重试",
+            "auxiliary": "取消",
+            "progress": -1,
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hpm-tasks-empty",
+      "state": {
+        "active-page": "TaskMgr"
+      }
+    },
+    {
+      "id": "docs-landing",
+      "state": {
+        "active-page": "Docs",
+        "selected-category": "index"
+      }
+    },
+    {
+      "id": "docs",
+      "state": {
+        "active-page": "Docs",
+        "items": [
+          {
+            "id": "started",
+            "title": "开始使用",
+            "detail": "开始",
+            "description": "",
+            "status": "",
+            "action": "",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": true
+          },
+          {
+            "id": "course/install",
+            "title": "如何安装 HotPE 到 U 盘或系统",
+            "detail": "教程",
+            "description": "",
+            "status": "",
+            "action": "",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": false
+          },
+          {
+            "id": "course/intohotpe",
+            "title": "如何进入 HotPE",
+            "detail": "教程",
+            "description": "",
+            "status": "",
+            "action": "",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": false
+          }
+        ],
+        "selected-category": "started",
+        "categories": [
+          {
+            "id": "",
+            "label": ""
+          },
+          {
+            "id": "overview/state",
+            "label": "状态"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docs-article",
+      "state": {
+        "active-page": "Docs",
+        "items": [
+          {
+            "id": "started",
+            "title": "开始使用",
+            "detail": "开始",
+            "description": "",
+            "status": "",
+            "action": "",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": false
+          },
+          {
+            "id": "course/install",
+            "title": "如何安装 HotPE 到 U 盘或系统",
+            "detail": "教程",
+            "description": "",
+            "status": "",
+            "action": "",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": true
+          },
+          {
+            "id": "course/intohotpe",
+            "title": "如何进入 HotPE",
+            "detail": "教程",
+            "description": "",
+            "status": "",
+            "action": "",
+            "auxiliary": "",
+            "progress": -1,
+            "enabled": false
+          }
+        ],
+        "selected-category": "course/install",
+        "categories": [
+          {
+            "id": "course/down",
+            "label": "如何下载HotPE及模块"
+          },
+          {
+            "id": "course/intohotpe",
+            "label": "如何进入HotPE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "settings-system",
+      "state": {
+        "active-page": "Setting",
+        "pe-drives": [
+          {
+            "id": "sample-system",
+            "label": "C:\\"
+          },
+          {
+            "id": "sample-usb-1",
+            "label": "E:\\"
+          }
+        ],
+        "selected-pe-drive": "sample-system",
+        "boot-wait-visible": true
+      }
+    },
+    {
+      "id": "settings-system-light",
+      "state": {
+        "active-page": "Setting",
+        "dark": false,
+        "theme-mode": "light",
+        "pe-drives": [
+          {
+            "id": "sample-system",
+            "label": "C:\\"
+          },
+          {
+            "id": "sample-usb-1",
+            "label": "E:\\"
+          }
+        ],
+        "selected-pe-drive": "sample-system",
+        "boot-wait-visible": true
+      }
+    },
+    {
+      "id": "pe-drive-picker",
+      "state": {
+        "active-page": "Home",
+        "home-state": "ready",
+        "choose-pe-drive": true,
+        "pe-drives": [
+          {
+            "id": "sample-system",
+            "label": "C:\\"
+          },
+          {
+            "id": "sample-usb-1",
+            "label": "E:\\"
+          }
+        ],
+        "selected-pe-drive": "sample-system"
+      }
+    },
+    {
+      "id": "pe-drive-picker-settings-light",
+      "state": {
+        "active-page": "Setting",
+        "dark": false,
+        "theme-mode": "light",
+        "choose-pe-drive": true,
+        "boot-wait-visible": true,
+        "pe-drives": [
+          {
+            "id": "sample-system",
+            "label": "C:\\"
+          },
+          {
+            "id": "sample-usb-1",
+            "label": "E:\\"
+          }
+        ],
+        "selected-pe-drive": "sample-system"
+      }
+    },
+    {
+      "id": "settings-usb",
+      "state": {
+        "active-page": "Setting",
+        "pe-drives": [
+          {
+            "id": "sample-system",
+            "label": "C:\\"
+          },
+          {
+            "id": "sample-usb-1",
+            "label": "E:\\"
+          }
+        ],
+        "selected-pe-drive": "sample-usb-1",
+        "boot-wait-visible": false,
+        "dark": false,
+        "theme-mode": "light",
+        "download-threads": "32"
+      }
+    },
+    {
+      "id": "client-update-deploy",
+      "state": {
+        "active-page": "Home",
+        "progress": 100,
+        "status-text": "正在部署更新，请等待软件重启",
+        "locked": true
+      }
+    },
+    {
+      "id": "update-dialog",
+      "state": {
+        "active-page": "Home",
+        "task-count": 2,
+        "dialog-title": "🎉客户端有新版本发布，是否更新？",
+        "dialog-text": "",
+        "dialog-confirm": true,
+        "dialog-notes": "**本次更新**\n\n- 改进模块下载体验\n- 修复进度状态显示",
+        "dialog-details": [
+          {
+            "id": "更新版本",
+            "label": "HotPE Client V0.4.260304 (id260304)"
+          },
+          {
+            "id": "更新日志",
+            "label": "本次更新\n\n• 改进模块下载体验\n• 修复进度状态显示"
+          },
+          {
+            "id": "发布日期",
+            "label": "2026-03-04"
+          },
+          {
+            "id": "更新大小",
+            "label": "12.00MB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "update-dialog-light",
+      "state": {
+        "dark": false,
+        "theme-mode": "light",
+        "active-page": "Home",
+        "task-count": 2,
+        "dialog-title": "🎉客户端有新版本发布，是否更新？",
+        "dialog-text": "",
+        "dialog-confirm": true,
+        "dialog-notes": "**本次更新**\n\n- 改进模块下载体验\n- 修复进度状态显示",
+        "dialog-details": [
+          {
+            "id": "更新版本",
+            "label": "HotPE Client V0.4.260304 (id260304)"
+          },
+          {
+            "id": "更新日志",
+            "label": "本次更新\n\n• 改进模块下载体验\n• 修复进度状态显示"
+          },
+          {
+            "id": "发布日期",
+            "label": "2026-03-04"
+          },
+          {
+            "id": "更新大小",
+            "label": "12.00MB"
+          }
+        ]
+      }
+    }
+  ]
+}

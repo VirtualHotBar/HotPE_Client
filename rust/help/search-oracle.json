@@ -1,0 +1,5956 @@
+{
+  "miniSearchVersion": "7.2.0",
+  "indexSha256": "bae3defcdc03dac380ed4ae453343d18a409da61be8a534a4831d824b4e0b7b1",
+  "indexTermCount": 750,
+  "cases": [
+    {
+      "query": "目前hotpe处于入不敷出的状态",
+      "ids": [
+        "/overview/donate.html#说明"
+      ]
+    },
+    {
+      "query": "概况",
+      "ids": [
+        "/overview/donate.html#说明"
+      ]
+    },
+    {
+      "query": "关于捐赠",
+      "ids": [
+        "/overview/donate.html#关于捐赠",
+        "/overview/donate.html#说明"
+      ]
+    },
+    {
+      "query": "关于hotpe2",
+      "ids": [
+        "/started.html#介绍",
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "此时与开发者沟通也许是最有效的解决方案",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "此参数可选",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "依然没有解决你的问题",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "章节",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "章节或在左上角搜索关键词",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "教程",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "我将用于续费域名",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "我也将会一直更新完善下去",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "让我积极填坑",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "让hotpe成为您爱不释手的工具",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "优雅的理念而一直维护更新",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "优捷易",
+      "ids": [
+        "/overview/thanks.html#方案提供"
+      ]
+    },
+    {
+      "query": "正处于用爱发电的阶段",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "精力有限",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "精英",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "由于本人还是个高中生",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "由于制作启动u盘会格式化u盘",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "前言",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "前置要求",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "写在前面",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "添",
+      "ids": [
+        "/overview/thanks.html#帮助测试",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "添加自定义驱动",
+      "ids": [
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "群3",
+      "ids": [
+        "/overview/thanks.html#帮挂qq群"
+      ]
+    },
+    {
+      "query": "群2",
+      "ids": [
+        "/overview/thanks.html#帮挂qq群"
+      ]
+    },
+    {
+      "query": "帮挂qq群",
+      "ids": [
+        "/overview/thanks.html#帮挂qq群"
+      ]
+    },
+    {
+      "query": "帮助测试",
+      "ids": [
+        "/overview/thanks.html#帮助测试"
+      ]
+    },
+    {
+      "query": "帮助",
+      "ids": [
+        "/overview/thanks.html#帮助测试",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "介绍",
+      "ids": [
+        "/started.html#介绍",
+        "/overview/thanks.html#宣传",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "介绍与指南",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "宣传",
+      "ids": [
+        "/overview/thanks.html#宣传"
+      ]
+    },
+    {
+      "query": "孟轩网",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "潇然工作室",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "浪里个浪",
+      "ids": [
+        "/overview/thanks.html#帮助测试",
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "武噗",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "推广等",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "推荐hotpe等",
+      "ids": [
+        "/overview/thanks.html#宣传"
+      ]
+    },
+    {
+      "query": "推荐使用",
+      "ids": [
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "推荐",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/overview/thanks.html#宣传",
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "做出卓越贡献的人",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "对模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/course/driver_hpm.html#工具",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "对于第三方发布的模块商店的模块源必须为官方源或其镜像",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "捐赠页面",
+      "ids": [
+        "/overview/donate.html#说明"
+      ]
+    },
+    {
+      "query": "捐赠列表",
+      "ids": [
+        "/overview/thanks.html#捐赠hotpe的各位网友"
+      ]
+    },
+    {
+      "query": "捐赠hotpe的各位网友",
+      "ids": [
+        "/overview/thanks.html#捐赠hotpe的各位网友"
+      ]
+    },
+    {
+      "query": "51cxsoft",
+      "ids": [
+        "/overview/thanks.html#方案提供"
+      ]
+    },
+    {
+      "query": "5700",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "zdy",
+      "ids": [
+        "/overview/thanks.html#方案提供"
+      ]
+    },
+    {
+      "query": "ra小小特",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "ramos",
+      "ids": [
+        "/overview/thanks.html#方案提供"
+      ]
+    },
+    {
+      "query": "run",
+      "ids": [
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "水合",
+      "ids": [
+        "/overview/thanks.html#方案提供"
+      ]
+    },
+    {
+      "query": "方案提供",
+      "ids": [
+        "/overview/thanks.html#方案提供"
+      ]
+    },
+    {
+      "query": "方正",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "yukaidi",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "初欣瑾",
+      "ids": [
+        "/overview/thanks.html#帮挂qq群",
+        "/overview/thanks.html#帮助测试",
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "博客的服务器提供",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "主站的托管",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "主程序",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "云服务提供",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "openlist",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "options",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "资料",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "感谢捐赠hotpe的所有网友",
+      "ids": [
+        "/overview/donate.html#说明"
+      ]
+    },
+    {
+      "query": "感谢",
+      "ids": [
+        "/overview/thanks.html#感谢",
+        "/started.html#写在前面",
+        "/overview/donate.html#说明",
+        "/overview/thanks.html#资料",
+        "/overview/thanks.html#云服务提供",
+        "/overview/thanks.html#方案提供",
+        "/overview/thanks.html#捐赠hotpe的各位网友",
+        "/overview/thanks.html#模块",
+        "/overview/thanks.html#宣传",
+        "/overview/thanks.html#帮挂qq群",
+        "/overview/thanks.html#其它帮助",
+        "/overview/thanks.html#帮助测试"
+      ]
+    },
+    {
+      "query": "状态",
+      "ids": [
+        "/overview/state.html#状态",
+        "/overview/state.html#更新日志"
+      ]
+    },
+    {
+      "query": "声明",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "并同意自己为自己的行为负责",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "并且在",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "保证不会做出损害各方利益的行为",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "同意本声明表示您认可此声明",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "同软件允许投稿新版本",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "仅供技术交流使用",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "免费给广大用户使用",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "免安装软件",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "免安装",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "结合用户使用习惯而制作的",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "意味着使用hotpe时操作不当可能会导致电脑的软硬件受到损坏",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "用户协议",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "用dism++提取驱动",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "支持",
+      "ids": [
+        "/matter/wifi.html#hotpe支持wifi吗"
+      ]
+    },
+    {
+      "query": "提供部分文件存储服务",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "提供一个离线的紧急启动方式",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "提前备份数据",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "工作站",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "工具箱",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/driver_hpm.html#工具"
+      ]
+    },
+    {
+      "query": "工具hpmloadcli",
+      "ids": [
+        "/course/loadhpm.html#手动加载",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "工具",
+      "ids": [
+        "/course/driver_hpm.html#工具",
+        "/course/loadhpm.html#手动加载",
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "配置文件均开源",
+      "ids": [
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密"
+      ]
+    },
+    {
+      "query": "配置文件hpmmgr",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "配置是否加密",
+      "ids": [
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密"
+      ]
+    },
+    {
+      "query": "流氓行为",
+      "ids": [
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密"
+      ]
+    },
+    {
+      "query": "然后进行相关配置操作",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "然后下载iso文件复制进u盘",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "然后点",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包",
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "然后点开始制作",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "去官网下载旧版安装器进行安装",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "去官网重新下载程序重试",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "换质量较高的u盘重试",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "重启电脑后退出杀软重试",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "重要",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "逐个尝试",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "解决方法",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "报错截图",
+      "ids": [
+        "/matter/install_ud_error.html#报错截图"
+      ]
+    },
+    {
+      "query": "是小蓝鸭鸭",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "是为了给pc电脑",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "是否有后门",
+      "ids": [
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密"
+      ]
+    },
+    {
+      "query": "是最好的选择",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "是一种模块打包格式",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "更新日志",
+      "ids": [
+        "/overview/state.html#更新日志"
+      ]
+    },
+    {
+      "query": "更不能浪费这么多空间",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "更推荐",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "且精简版除了没有图标和一些拷机工具都正常",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "且可将此工具用于其他pe或桌面系统",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "而精简版只需10mb左右",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "而是提供一个有默认3秒等待时间的启动项选择界面",
+      "ids": [
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "因为完整的aida64近100mb",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "因为启动较快",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "按命名与规范提交",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "按需进行个性化设置后",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘"
+      ]
+    },
+    {
+      "query": "没问题后即可前往",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "卸载是否正常",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "卸载更直观",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "退出",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "功能",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "功能的",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "务必在",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "测试与投稿",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "单文件程序请确保目录中不包含无关文件",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "嵌入目录",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "下一步",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "下载站和api的服务器提供",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "下载站",
+      "ids": [
+        "/overview/thanks.html#云服务提供",
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "下载iso文件",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "下载",
+      "ids": [
+        "/course/down.html#下载模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/down.html#下载安装包",
+        "/overview/thanks.html#云服务提供",
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "下载模块",
+      "ids": [
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "下载安装包",
+      "ids": [
+        "/course/down.html#下载安装包"
+      ]
+    },
+    {
+      "query": "描述填写软件介绍",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "先定位到软件目录与主可执行文件",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "先补齐",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "环境能正常启动",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "环境中自测可正常运行",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "确认无误后点击",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "确认软件为绿色版",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "确保在",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "运行库等依赖",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "若无法运行",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "直接运行主程序",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "把软件目录拷到",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "把驱动打包成模块",
+      "ids": [
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "中加载并完整测试",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "中先跑通",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "中可搜索到",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "服务器续费",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "服务器提供一个配置环境",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "服务",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "尽量使用免安装版本",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "展开高级选项",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "展示一些优秀的与模块有关的项目",
+      "ids": [
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "客户端进入制作工具",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "独立版工具",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "获取制作工具",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "获取模块列表",
+      "ids": [
+        "/devdoc/API.html#获取模块列表"
+      ]
+    },
+    {
+      "query": "桌面系统",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "桌面添加",
+      "ids": [
+        "/cooperation/standard.html#快捷方式建议"
+      ]
+    },
+    {
+      "query": "供",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "绿色软件",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "程序模块",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "包制作工具",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "包",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/dve_env.html#前置要求",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "包管理器",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "所有参数区分大小写",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "注意",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "隐藏ui",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "隐私收集",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "其它帮助",
+      "ids": [
+        "/overview/thanks.html#其它帮助",
+        "/overview/thanks.html#帮助测试"
+      ]
+    },
+    {
+      "query": "其它参数",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "其他下载方式",
+      "ids": [
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "冒号和引号均为英文",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "说明",
+      "ids": [
+        "/overview/donate.html#说明",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "说明已审核通过",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "默认模式加载模块目录时先根据文件名排序",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "默认模式加载模块目录时等待完全加载完成",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "默认为",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "默认端口",
+      "ids": [
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "为追求强大",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "为hotpe的发展做出贡献的人",
+      "ids": [
+        "/overview/thanks.html#宣传"
+      ]
+    },
+    {
+      "query": "为什么aida64没有图标",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "为例",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "为系统盘盘符",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "为通过默认模式进行加载后的模块加载目录",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "为命令行工具",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "当method",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "当然你可以无视上面的条款",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "首先需要通过默认模式自定义模块加载目录进行加载",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "首页下载资源",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "必须存在引号",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "必须",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "必读",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "命令行帮助",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "命名要求",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "将弃用",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "将模块文件放到hotpe安装磁盘下的hotprogmods文件夹",
+      "ids": [
+        "/course/loadhpm.html#自动加载"
+      ]
+    },
+    {
+      "query": "旧版hpm加载工具",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "quick时",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "quick",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "quickly",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "quickload",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "quickpath>",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "quot",
+      "ids": [
+        "/cooperation/standard.html#快捷方式建议"
+      ]
+    },
+    {
+      "query": "q",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/standard.html#快捷方式建议",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "x",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "x3c",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "xyz",
+      "ids": [
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "mdyblog",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "method",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "manager",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "module",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "相关功能",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "无图形界面",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "无害",
+      "ids": [
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "仓库地址",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "新版hpm加载器实现",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "图标+文字",
+      "ids": [
+        "/devdoc/notice.html#图标-文字"
+      ]
+    },
+    {
+      "query": "图标",
+      "ids": [
+        "/devdoc/notice.html#图标",
+        "/devdoc/notice.html#图标-文字"
+      ]
+    },
+    {
+      "query": "头图",
+      "ids": [
+        "/devdoc/notice.html#头图"
+      ]
+    },
+    {
+      "query": "视频封面等场景",
+      "ids": [
+        "/devdoc/notice.html#logo-素材"
+      ]
+    },
+    {
+      "query": "转载",
+      "ids": [
+        "/devdoc/notice.html#logo-素材"
+      ]
+    },
+    {
+      "query": "以",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/notice.html#logo-素材",
+        "/cooperation/permit.html#须知"
+      ]
+    },
+    {
+      "query": "以快速模式进行加载",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "以默认模式进行加载",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "以下是hpmloadcli命令行的使用方法",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "以下素材可用于宣传",
+      "ids": [
+        "/devdoc/notice.html#logo-素材"
+      ]
+    },
+    {
+      "query": "以非盈利目的使用",
+      "ids": [
+        "/cooperation/permit.html#须知"
+      ]
+    },
+    {
+      "query": "素材",
+      "ids": [
+        "/devdoc/notice.html#logo-素材",
+        "/devdoc/notice.html#头图",
+        "/devdoc/notice.html#图标",
+        "/devdoc/notice.html#图标-文字"
+      ]
+    },
+    {
+      "query": "小白也能快速上手",
+      "ids": [
+        "/devdoc/notice.html#须知"
+      ]
+    },
+    {
+      "query": "已审核",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "则可去查看投稿链接",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "查询当前审核状态",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "文件直链解析",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "文件夹",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果",
+        "/cooperation/standard.html#快捷方式建议"
+      ]
+    },
+    {
+      "query": "文件夹添加",
+      "ids": [
+        "/cooperation/standard.html#快捷方式建议"
+      ]
+    },
+    {
+      "query": "文件名",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果",
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "审核结果",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "审核通过后会上架到模块商店",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "通过其他工具写入",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "通过下面这个工具上传进行投稿",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿途径"
+      ]
+    },
+    {
+      "query": "通常会在开机启动菜单中新增",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘"
+      ]
+    },
+    {
+      "query": "个以上模块",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "上传后会进入审核流程",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "上传文件名请严格使用以下格式",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "后门等内容",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "破解",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "捆绑",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "不以商业为目的",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "不用水货杂牌",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "不应存在此参数",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "不必再重新加载直接执行脚本",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "不能搜索到通常为未审核通过",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "不包含恶意行为",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "不希望有违反纯净的基本原则和收费的作品出现",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "完成打包与测试",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "避免依赖系统注册表",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "避免写死盘符与绝对路径",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "避免重复",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "脚本和快捷方式中使用相对路径或环境变量",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "路径规范",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "版本",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "作为资深互联网用户",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "作为一个pe",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "作为插件包加载",
+      "ids": [
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "作者对其中内容不负任何责任",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "作者",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "投稿途径",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿途径"
+      ]
+    },
+    {
+      "query": "投稿前检查清单",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "投稿模块",
+      "ids": [
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "全能的硬件检测工具",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "6",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "v",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "virtualhotbar",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "version",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "ver",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "示例",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿",
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "示例项目",
+      "ids": [
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "你应深知世界上最贵的就是免费",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "你",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/branch.html#修改hotpe成为分支",
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "你可以修改hotpe不以hotpe命名成为新的分支",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "软件购买等",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "软件版本号",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "软件名",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "软件分发",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "系统镜像",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "系统集成模块功能",
+      "ids": [
+        "/devdoc/shifthpm.html#系统集成模块功能",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "系统无需授权",
+      "ids": [
+        "/cooperation/permit.html#须知"
+      ]
+    },
+    {
+      "query": "面向开发者",
+      "ids": [
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "面向普通用户",
+      "ids": [
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "快速入口",
+      "ids": [
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "快捷方式建议",
+      "ids": [
+        "/cooperation/standard.html#快捷方式建议"
+      ]
+    },
+    {
+      "query": "残留更少",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "打包前准备",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "打包成",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "打包者",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "打包驱动模块",
+      "ids": [
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "打包软件模块",
+      "ids": [
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "打包",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "打开",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/makehpm.html#开始打包",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/down.html#下载安装包",
+        "/course/driver_hpm.html#步骤",
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "打开模块",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "打开方式",
+      "ids": [
+        "/cooperation/standard.html#加载模块文件"
+      ]
+    },
+    {
+      "query": "打开hotpe官网",
+      "ids": [
+        "/course/down.html#下载安装包",
+        "/course/down.html#下载模块",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "低入侵",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "或者当操作系统出现故障时",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "或许模块",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "或集成了",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "或桌面系统中的",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "或通过其他方式下载",
+      "ids": [
+        "/course/down.html#下载安装包"
+      ]
+    },
+    {
+      "query": "它适用于",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "的模块化与模块商店生态",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "最初用于",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南"
+      ]
+    },
+    {
+      "query": "构建静态站点",
+      "ids": [
+        "/devdoc/dve_env.html#构建与部署预览"
+      ]
+    },
+    {
+      "query": "构建与部署预览",
+      "ids": [
+        "/devdoc/dve_env.html#构建与部署预览"
+      ]
+    },
+    {
+      "query": "即可",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "luree",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "lightning",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "lp",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "loadpath",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "load",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "logo",
+      "ids": [
+        "/devdoc/notice.html#logo-素材",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/notice.html#头图",
+        "/devdoc/notice.html#图标",
+        "/devdoc/notice.html#图标-文字"
+      ]
+    },
+    {
+      "query": "lts",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "建议必做",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "建议参考",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "建议使用",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "建议以管理员身份运行",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "js",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "json",
+      "ids": [
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "npm",
+      "ids": [
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/dve_env.html#本地启动",
+        "/devdoc/dve_env.html#前置要求",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "node",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "name",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "预览环境搭建方式",
+      "ids": [
+        "/devdoc/dve_env.html#开发环境"
+      ]
+    },
+    {
+      "query": "但还在可承受范围内",
+      "ids": [
+        "/overview/donate.html#说明"
+      ]
+    },
+    {
+      "query": "但是如果你想获取长期稳定的更新",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "但我仍将坚守纯净的原则",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "但请先在",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "但请不要忘记你的道德操守",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "但必须遵守中华人民共和国相关法律",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "本文档排版参考edgeless",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "本文档用于将",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "本文档用于说明本仓库",
+      "ids": [
+        "/devdoc/dve_env.html#开发环境"
+      ]
+    },
+    {
+      "query": "本页面所有协议的最终解释权归virtualhotbar所有",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "本章节将实现把模块功能加入到你的系统",
+      "ids": [
+        "/devdoc/shifthpm.html#系统集成模块功能"
+      ]
+    },
+    {
+      "query": "本地预览构建产物",
+      "ids": [
+        "/devdoc/dve_env.html#构建与部署预览"
+      ]
+    },
+    {
+      "query": "本地启动",
+      "ids": [
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "本pe分支自hotpe",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "本工具用于管理和获取模块",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "右键edgeless插件文件选择",
+      "ids": [
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "授权页面",
+      "ids": [
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "插件下载器",
+      "ids": [
+        "/course/edgeless.html#在pe中下载插件",
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "插件下载站",
+      "ids": [
+        "/course/edgeless.html#使用edgeless插件",
+        "/course/edgeless.html#在pe中下载插件"
+      ]
+    },
+    {
+      "query": "插入",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "bash",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "bashhotpe安装包",
+      "ids": [
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "build",
+      "ids": [
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "build20220213开始支持edgeless插件",
+      "ids": [
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "使用ventoy制作u盘",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "使用",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求",
+        "/course/edgeless.html#使用edgeless插件",
+        "/course/loadhpm.html#手动加载",
+        "/matter/install_ud_error.html#解决方法",
+        "/course/edgeless.html#如何加载插件",
+        "/course/edgeless.html#在pe中下载插件"
+      ]
+    },
+    {
+      "query": "使用edgeless插件",
+      "ids": [
+        "/course/edgeless.html#使用edgeless插件",
+        "/course/edgeless.html#在pe中下载插件",
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "使用命令行加载",
+      "ids": [
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "检查更新",
+      "ids": [
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "返回格式",
+      "ids": [
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "接口地址",
+      "ids": [
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "4beta",
+      "ids": [
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "4",
+      "ids": [
+        "/devdoc/API.html#静默安装",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "例",
+      "ids": [
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "欲安装到的分区",
+      "ids": [
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "system",
+      "ids": [
+        "/overview/thanks.html#方案提供"
+      ]
+    },
+    {
+      "query": "slorelee",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "sort",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "set",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "sets",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "serve",
+      "ids": [
+        "/devdoc/dve_env.html#构建与部署预览"
+      ]
+    },
+    {
+      "query": "s",
+      "ids": [
+        "/devdoc/API.html#静默安装",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/overview/thanks.html#方案提供",
+        "/cooperation/GlowPE.html#内容",
+        "/overview/thanks.html#资料",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "studio",
+      "ids": [
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "静默安装",
+      "ids": [
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "加载使用",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "加载",
+      "ids": [
+        "/course/loadhpm.html#手动加载",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/cooperation/standard.html#加载模块文件",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "加载模块文件",
+      "ids": [
+        "/cooperation/standard.html#加载模块文件"
+      ]
+    },
+    {
+      "query": "手动加载",
+      "ids": [
+        "/course/loadhpm.html#手动加载",
+        "/course/loadhpm.html#自动加载",
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "实现进入pe时自动加载",
+      "ids": [
+        "/course/loadhpm.html#自动加载"
+      ]
+    },
+    {
+      "query": "您可以用方向键的上下键选择进入pe",
+      "ids": [
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "每次开机时您都可以选择进入pe",
+      "ids": [
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "宏基",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "宏碁",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "台式机",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "冠铭",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "冠盟",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "磐正",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "磐英",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "致铭",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "杰微",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "捷波",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "盈通",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "铭瑄",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "顶星",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "富士康",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "富士通",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "翔升",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "双敏",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "双击",
+      "ids": [
+        "/cooperation/standard.html#加载模块文件"
+      ]
+    },
+    {
+      "query": "昂达",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "斯巴达卡",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "华擎",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "华硕",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "七彩虹",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "梅捷",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "映泰",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "兼容机主板",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "索尼",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "edgeless团队",
+      "ids": [
+        "/overview/thanks.html#资料",
+        "/course/edgeless.html#在pe中下载插件",
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "edgeless",
+      "ids": [
+        "/overview/thanks.html#资料",
+        "/course/edgeless.html#在pe中下载插件",
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "edgeless插件",
+      "ids": [
+        "/course/edgeless.html#在pe中下载插件",
+        "/course/edgeless.html#如何加载插件",
+        "/course/edgeless.html#使用edgeless插件",
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "ept命令行加载",
+      "ids": [
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "exe",
+      "ids": [
+        "/devdoc/API.html#静默安装",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "emachines",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "esc或f8",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "esc或f11",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "esc或f12",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "esc",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "github",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "gt",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/edgeless.html#在pe中下载插件",
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "getupdate",
+      "ids": [
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "get",
+      "ids": [
+        "/devdoc/API.html#检查更新",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/edgeless.html#在pe中下载插件",
+        "/course/edgeless.html#如何加载插件",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "gethpmlist",
+      "ids": [
+        "/devdoc/API.html#获取模块列表"
+      ]
+    },
+    {
+      "query": "gateway",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "glowpe",
+      "ids": [
+        "/cooperation/GlowPE.html#glowpe",
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "glasspe",
+      "ids": [
+        "/cooperation/GlassPE.html#glasspe",
+        "/cooperation/GlassPE.html#内容"
+      ]
+    },
+    {
+      "query": "技嘉",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "明基",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "微星",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "清华同方",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "海尔",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "三星",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "东芝",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "神舟",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "戴尔",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "惠普",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "files",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "file",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "firpe",
+      "ids": [
+        "/cooperation/FirPE.html#firpe",
+        "/cooperation/FirPE.html#内容"
+      ]
+    },
+    {
+      "query": "f8",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "f10",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "f11或f12",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "f11",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "f12",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "f9",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "联想",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "笔记本电脑",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "请到github发布issues或到q群提问",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "请查看",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "请考虑捐赠我",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "请独立参考hpmloadcli命令行帮助完成",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "请参考以下命令行参数帮助实现",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "请优先核对上面的投稿要求",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "请使用备用上传链接",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿途径"
+      ]
+    },
+    {
+      "query": "请先在",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "请先确认目标设备并备份重要数据",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "请注明超链接",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "请求示例",
+      "ids": [
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "请求方式",
+      "ids": [
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "请备份好数据后再操作",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "设置bios从usb启动",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "有两种方式",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "启动",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/dve_env.html#本地启动",
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/course/install.html#安装到系统-硬盘"
+      ]
+    },
+    {
+      "query": "启动后会输出本地预览地址",
+      "ids": [
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "启动开发服务器",
+      "ids": [
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "启动快捷键",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "启动方法是在开机时让bios从usb或光盘启动",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "启动项",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "参考",
+      "ids": [
+        "/course/install.html#常见问题"
+      ]
+    },
+    {
+      "query": "常见问题",
+      "ids": [
+        "/course/install.html#常见问题",
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "壁纸等进行设置",
+      "ids": [
+        "/course/install.html#安装后的可选设置"
+      ]
+    },
+    {
+      "query": "硬盘",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘"
+      ]
+    },
+    {
+      "query": "从上到下",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "从安装包",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "从而实现模块加载功能",
+      "ids": [
+        "/devdoc/shifthpm.html#系统集成模块功能"
+      ]
+    },
+    {
+      "query": "从hotpe2",
+      "ids": [
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "从硬盘启动",
+      "ids": [
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "从usb或光盘启动",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "从",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/intohotpe.html#从硬盘启动",
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/devdoc/shifthpm.html#系统集成模块功能",
+        "/course/edgeless.html#使用edgeless插件",
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "等待完成",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "点击",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "点击侧边栏",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "点击安装时会有提示",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "格式化等操作",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "可以自动读取本地系统中的wifi密码并连接",
+      "ids": [
+        "/matter/wifi.html#hotpe支持wifi吗"
+      ]
+    },
+    {
+      "query": "可以放心食用",
+      "ids": [
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密"
+      ]
+    },
+    {
+      "query": "可以在线下载一些常用插件",
+      "ids": [
+        "/course/edgeless.html#在pe中下载插件"
+      ]
+    },
+    {
+      "query": "可在制作前编辑模块嵌入文件与脚本",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "可在重启后选择进入",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘"
+      ]
+    },
+    {
+      "query": "可选",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "可使用下面的工具根据你投稿时的",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "可加入感谢名单",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "可用性",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "可参考",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#常见问题"
+      ]
+    },
+    {
+      "query": "可能涉及分区",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "可通过hotpe",
+      "ids": [
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "移动硬盘写入启动环境时",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "盘时出错怎么办",
+      "ids": [
+        "/course/install.html#常见问题"
+      ]
+    },
+    {
+      "query": "盘时报错",
+      "ids": [
+        "/course/install.html#常见问题"
+      ]
+    },
+    {
+      "query": "盘启动即可进入",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "盘或移动硬盘",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "盘或系统",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#常见问题"
+      ]
+    },
+    {
+      "query": "盘",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#常见问题",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装后的可选设置"
+      ]
+    },
+    {
+      "query": "向",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "及模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "未安装客户端可先参考",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "如ultraiso",
+      "ids": [
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "如需自定义",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "如你投稿的模块被移动到",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "如投稿",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "如果你已认真浏览本文档",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "如果您想对hotpe进行diy请查看",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "如果您是winpe的新用户请查看",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "如果您在使用hotpe的过程中遇到了问题",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "如果aida64对你是必要的",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "如果上面工具不可用",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "如果工具无法使用",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿途径"
+      ]
+    },
+    {
+      "query": "如果要分发你制作的分支",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "如果不选择启动项就自动进入本地系统",
+      "ids": [
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "如果未下载",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "如何加载插件",
+      "ids": [
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "如何加载模块",
+      "ids": [
+        "/course/loadhpm.html#如何加载模块",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/course/driver_hpm.html#步骤",
+        "/course/loadhpm.html#自动加载",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "如何进入hotpe",
+      "ids": [
+        "/course/intohotpe.html#如何进入hotpe",
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "如何进入",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/intohotpe.html#如何进入hotpe",
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "如何下载",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/down.html#如何下载hotpe及模块",
+        "/course/down.html#下载安装包",
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "如何下载hotpe及模块",
+      "ids": [
+        "/course/down.html#如何下载hotpe及模块",
+        "/course/down.html#下载安装包",
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "如何安装",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#常见问题"
+      ]
+    },
+    {
+      "query": "安全合规",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "安全引导",
+      "ids": [
+        "/cooperation/DawnPE.html#内容"
+      ]
+    },
+    {
+      "query": "安装",
+      "ids": [
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#常见问题",
+        "/devdoc/dve_env.html#本地启动",
+        "/matter/install_ud_error.html#报错截图",
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "安装依赖",
+      "ids": [
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "安装后可以对模块",
+      "ids": [
+        "/course/install.html#安装后的可选设置"
+      ]
+    },
+    {
+      "query": "安装后的可选设置",
+      "ids": [
+        "/course/install.html#安装后的可选设置"
+      ]
+    },
+    {
+      "query": "安装完成后",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "安装到u盘时出错怎么办",
+      "ids": [
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/matter/install_ud_error.html#报错截图",
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "安装到u盘",
+      "ids": [
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/matter/install_ud_error.html#报错截图",
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "安装到系统",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "安装到",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#常见问题",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/matter/install_ud_error.html#报错截图",
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "安装前请先在",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "安装前先下载资源",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统"
+      ]
+    },
+    {
+      "query": "use",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "usage",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "u盘索引",
+      "ids": [
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "u",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#常见问题",
+        "/devdoc/API.html#静默安装",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装后的可选设置"
+      ]
+    },
+    {
+      "query": "到系统后",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "到",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#常见问题",
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "自带的其它工具完全可以胜任测试平台稳定性",
+      "ids": [
+        "/matter/aida64.html#为什么aida64没有图标"
+      ]
+    },
+    {
+      "query": "自动加载",
+      "ids": [
+        "/course/loadhpm.html#自动加载",
+        "/course/driver_hpm.html#步骤",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "自动加载模块",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "自2024年2月起",
+      "ids": [
+        "/cooperation/permit.html#须知"
+      ]
+    },
+    {
+      "query": "制作大量模块",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "制作完成后",
+      "ids": [
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "制作",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/course/driver_hpm.html#步骤",
+        "/course/driver_hpm.html#工具",
+        "/overview/thanks.html#模块",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "制作模块",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "制作好的模块就可以在hotpe中测试了",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "制作工具",
+      "ids": [
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "3的体验和特性介绍请观看视频内容",
+      "ids": [
+        "/started.html#介绍"
+      ]
+    },
+    {
+      "query": "33",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "3731",
+      "ids": [
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "3",
+      "ids": [
+        "/course/driver_hpm.html#步骤",
+        "/started.html#介绍",
+        "/devdoc/dve_env.html#本地启动",
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "填写修改信息",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "选择嵌入目录内的可执行文件",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "选择程序目录",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "选择插件加载",
+      "ids": [
+        "/course/edgeless.html#如何加载插件"
+      ]
+    },
+    {
+      "query": "选择需要启动的移动介质",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "选择要安装的设备",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "选择导出的驱动",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "选择驱动程序",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": "选择模块文件加载",
+      "ids": [
+        "/cooperation/standard.html#快捷方式建议"
+      ]
+    },
+    {
+      "query": "2022年10月到2023年01月",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "2022年4月3日到2022年10月10日",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "2021年10月10日到2023年01月20日",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "20+",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "2",
+      "ids": [
+        "/overview/thanks.html#云服务提供",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/FirPE.html#内容",
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "247",
+      "ids": [
+        "/cooperation/FirPE.html#内容"
+      ]
+    },
+    {
+      "query": "10",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "18+",
+      "ids": [
+        "/devdoc/dve_env.html#前置要求"
+      ]
+    },
+    {
+      "query": "1",
+      "ids": [
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#前置要求",
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "步骤",
+      "ids": [
+        "/course/driver_hpm.html#步骤"
+      ]
+    },
+    {
+      "query": ">https",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "dclnstx",
+      "ids": [
+        "/overview/thanks.html#帮助测试"
+      ]
+    },
+    {
+      "query": "drvindex",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "dll",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "desktop",
+      "ids": [
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "default时",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "default",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "default|quick",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "dev",
+      "ids": [
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "dism++",
+      "ids": [
+        "/course/driver_hpm.html#工具"
+      ]
+    },
+    {
+      "query": "docs",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "dawnpe",
+      "ids": [
+        "/cooperation/DawnPE.html#dawnpe",
+        "/cooperation/DawnPE.html#内容"
+      ]
+    },
+    {
+      "query": "详见",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "abyss",
+      "ids": [
+        "/overview/thanks.html#云服务提供"
+      ]
+    },
+    {
+      "query": "aboutlink",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "abouttext",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "arguments",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "aida64",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "api",
+      "ids": [
+        "/devdoc/API.html#api",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "amp",
+      "ids": [
+        "/cooperation/DawnPE.html#内容"
+      ]
+    },
+    {
+      "query": "i",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "input",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "installpath>",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "installpath",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "install",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "intel",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "ini",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "ibm",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "ico",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "icon",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "在下莫老师",
+      "ids": [
+        "/overview/thanks.html#宣传"
+      ]
+    },
+    {
+      "query": "在下载站中打开对应的模块分类文件夹进行下载",
+      "ids": [
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "在下载页面选择",
+      "ids": [
+        "/course/down.html#下载安装包",
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "在",
+      "ids": [
+        "/course/edgeless.html#在pe中下载插件",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/course/down.html#下载模块",
+        "/overview/thanks.html#宣传",
+        "/devdoc/dve_env.html#开发环境",
+        "/course/loadhpm.html#手动加载",
+        "/course/down.html#下载安装包",
+        "/devdoc/dve_env.html#本地启动",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "在仓库根目录执行",
+      "ids": [
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "在本地的开发",
+      "ids": [
+        "/devdoc/dve_env.html#开发环境"
+      ]
+    },
+    {
+      "query": "在开始菜单打开",
+      "ids": [
+        "/course/edgeless.html#在pe中下载插件"
+      ]
+    },
+    {
+      "query": "在pe中下载插件",
+      "ids": [
+        "/course/edgeless.html#在pe中下载插件"
+      ]
+    },
+    {
+      "query": "在hotpe中双击打开模块文件进行加载",
+      "ids": [
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "在线获取和管理模块",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "=",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "txito",
+      "ids": [
+        "/overview/thanks.html#模块"
+      ]
+    },
+    {
+      "query": "to",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "top",
+      "ids": [
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "the",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "thinkpad",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "texthpm",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "title",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "标题",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "名称",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "官方版模块商店可自行修改",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "开发者文档",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "开发环境",
+      "ids": [
+        "/devdoc/dve_env.html#开发环境",
+        "/devdoc/dve_env.html#前置要求",
+        "/devdoc/dve_env.html#本地启动",
+        "/devdoc/dve_env.html#构建与部署预览"
+      ]
+    },
+    {
+      "query": "开机时按启动快捷键",
+      "ids": [
+        "/course/intohotpe.html#从usb或光盘启动"
+      ]
+    },
+    {
+      "query": "开始制作",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "开始打包",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "开始安装",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘"
+      ]
+    },
+    {
+      "query": "开始菜单",
+      "ids": [
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/edgeless.html#如何加载插件",
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "开放授权",
+      "ids": [
+        "/cooperation/permit.html#开放授权",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/cooperation/permit.html#须知",
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "模块参数不要包含空格",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "模块名称填写软件名称",
+      "ids": [
+        "/devdoc/makehpm.html#开始打包"
+      ]
+    },
+    {
+      "query": "模块加载目录",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "模块加载功能",
+      "ids": [
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "模块文件或放模块文件的目录",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "模块介绍",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "模块投稿",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/hpm_con.html#投稿途径",
+        "/devdoc/hpm_con.html#审核结果"
+      ]
+    },
+    {
+      "query": "模块部署",
+      "ids": [
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#开始打包",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/loadhpm.html#手动加载",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容"
+      ]
+    },
+    {
+      "query": "模块管理",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "模块目录等",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "模块商店搜索确认",
+      "ids": [
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "模块商店建议用官方版",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "模块商店及模块源",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "模块商店",
+      "ids": [
+        "/cooperation/standard.html#快捷方式建议",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "立即下载",
+      "ids": [
+        "/course/down.html#下载安装包"
+      ]
+    },
+    {
+      "query": "申请地址",
+      "ids": [
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "申请展示",
+      "ids": [
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "非盈利",
+      "ids": [
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "要求",
+      "ids": [
+        "/cooperation/permit.html#示例项目"
+      ]
+    },
+    {
+      "query": "hydration",
+      "ids": [
+        "/overview/thanks.html#方案提供"
+      ]
+    },
+    {
+      "query": "help内容",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "help",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "h",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/overview/state.html#更新日志",
+        "/overview/contract.html#用户协议",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/started.html#写在前面",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/devdoc/notice.html#须知"
+      ]
+    },
+    {
+      "query": "hot",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/overview/state.html#更新日志",
+        "/overview/contract.html#用户协议",
+        "/started.html#写在前面",
+        "/devdoc/notice.html#须知",
+        "/devdoc/dve_env.html#开发环境",
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表"
+      ]
+    },
+    {
+      "query": "hotpe还存在许多不完善的地方",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "hotpe更新日志",
+      "ids": [
+        "/overview/state.html#更新日志"
+      ]
+    },
+    {
+      "query": "hotpe为实现方便维护电脑",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "hotpe运行需要极高的权限",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "hotpe自带主流的无线和有线网卡驱动",
+      "ids": [
+        "/matter/wifi.html#hotpe支持wifi吗"
+      ]
+    },
+    {
+      "query": "hotpe支持wifi吗",
+      "ids": [
+        "/matter/wifi.html#hotpe支持wifi吗"
+      ]
+    },
+    {
+      "query": "hotpe是非盈利性质的软件",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "hotpe是一款winpe",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "hotpe是什么",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "hotpe没有任何后门和流氓行为",
+      "ids": [
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密"
+      ]
+    },
+    {
+      "query": "hotpe提供了简单的开发工具和详细的教程",
+      "ids": [
+        "/devdoc/notice.html#须知"
+      ]
+    },
+    {
+      "query": "hotpedocs",
+      "ids": [
+        "/devdoc/dve_env.html#开发环境"
+      ]
+    },
+    {
+      "query": "hotpemodule",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "hotpe官网",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "hotpe",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/overview/state.html#更新日志",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/overview/contract.html#用户协议",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/started.html#写在前面",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块"
+      ]
+    },
+    {
+      "query": "hotprogmods",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/cooperation/standard.html#快捷方式建议"
+      ]
+    },
+    {
+      "query": "hotprogmod",
+      "ids": [
+        "/cooperation/standard.html#快捷方式建议",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "hpmmake",
+      "ids": [
+        "/devdoc/makehpm.html#获取制作工具"
+      ]
+    },
+    {
+      "query": "hpmloadcli",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "hpmloadcli下载",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "hpmpath",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "hpm",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件",
+        "/devdoc/dve_env.html#本地启动",
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "hpm模块",
+      "ids": [
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "hpm文件加载",
+      "ids": [
+        "/cooperation/standard.html#加载模块文件"
+      ]
+    },
+    {
+      "query": "hpm包",
+      "ids": [
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/cooperation/permit.html#须知",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/matter/aida64.html#为什么aida64没有图标",
+        "/overview/thanks.html#模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/devdoc/makehpm.html#打包前准备-建议必做"
+      ]
+    },
+    {
+      "query": "https",
+      "ids": [
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "集成模块",
+      "ids": [
+        "/cooperation/permit.html#须知",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "集成模块商店",
+      "ids": [
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "修改hotpe成为分支",
+      "ids": [
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "修改",
+      "ids": [
+        "/cooperation/permit.html#须知",
+        "/devdoc/branch.html#修改hotpe成为分支"
+      ]
+    },
+    {
+      "query": "须知",
+      "ids": [
+        "/cooperation/permit.html#须知",
+        "/devdoc/notice.html#须知",
+        "/devdoc/notice.html#logo-素材",
+        "/devdoc/notice.html#头图",
+        "/devdoc/notice.html#图标",
+        "/devdoc/notice.html#图标-文字"
+      ]
+    },
+    {
+      "query": "wiki",
+      "ids": [
+        "/started.html#写在前面"
+      ]
+    },
+    {
+      "query": "winxshell作者",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "winosinfo作者",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "winpe是一个轻量级的windows系统",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "windows",
+      "ids": [
+        "/overview/contract.html#用户协议",
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "windows预安装环境",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "windowspreinstallationenvironment",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么"
+      ]
+    },
+    {
+      "query": "win",
+      "ids": [
+        "/cooperation/ComPE.html#内容",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/overview/thanks.html#资料",
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "wait",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "www",
+      "ids": [
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "000708",
+      "ids": [
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "print",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "program",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "panghuchou",
+      "ids": [
+        "/overview/thanks.html#帮挂qq群"
+      ]
+    },
+    {
+      "query": "pandadatech",
+      "ids": [
+        "/cooperation/PanDaPE.html#内容"
+      ]
+    },
+    {
+      "query": "pandatech",
+      "ids": [
+        "/cooperation/PanDaPE.html#内容"
+      ]
+    },
+    {
+      "query": "pandape",
+      "ids": [
+        "/cooperation/PanDaPE.html#pandape",
+        "/cooperation/PanDaPE.html#内容"
+      ]
+    },
+    {
+      "query": "package",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "path>",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "path",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "page",
+      "ids": [
+        "/cooperation/FirPE.html#内容"
+      ]
+    },
+    {
+      "query": "pecmd2012作者",
+      "ids": [
+        "/overview/thanks.html#资料"
+      ]
+    },
+    {
+      "query": "pe系统和第三方软件的版权归微软和其他公司所有",
+      "ids": [
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "pe并不是默认启动项",
+      "ids": [
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "pe",
+      "ids": [
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/course/intohotpe.html#从硬盘启动",
+        "/overview/thanks.html#资料",
+        "/overview/contract.html#用户协议"
+      ]
+    },
+    {
+      "query": "爱玩电脑的命令提示符",
+      "ids": [
+        "/cooperation/GlassPE.html#内容"
+      ]
+    },
+    {
+      "query": "白云间",
+      "ids": [
+        "/cooperation/DawnPE.html#内容"
+      ]
+    },
+    {
+      "query": "celrs",
+      "ids": [
+        "/overview/thanks.html#帮助测试"
+      ]
+    },
+    {
+      "query": "cli",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/overview/state.html#更新日志",
+        "/course/down.html#下载模块",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "client更新日志",
+      "ids": [
+        "/overview/state.html#更新日志"
+      ]
+    },
+    {
+      "query": "client",
+      "ids": [
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/overview/state.html#更新日志",
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "client模块管理或者pe中的模块商店下载",
+      "ids": [
+        "/course/down.html#下载模块"
+      ]
+    },
+    {
+      "query": "c",
+      "ids": [
+        "/devdoc/API.html#静默安装",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/CowPE.html#cowpe",
+        "/cooperation/ComPE.html#compe",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/overview/state.html#更新日志",
+        "/overview/thanks.html#帮助测试",
+        "/course/down.html#下载模块",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/overview/thanks.html#方案提供",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "custom",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "cn",
+      "ids": [
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容"
+      ]
+    },
+    {
+      "query": "com",
+      "ids": [
+        "/overview/thanks.html#方案提供",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/ComPE.html#compe",
+        "/cooperation/ComPE.html#内容",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "compe",
+      "ids": [
+        "/cooperation/ComPE.html#compe",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/CowPE.html#cowpe",
+        "/cooperation/CowPE.html#内容"
+      ]
+    },
+    {
+      "query": "cowpe",
+      "ids": [
+        "/cooperation/CowPE.html#cowpe",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/ComPE.html#compe",
+        "/cooperation/ComPE.html#内容"
+      ]
+    },
+    {
+      "query": "杉",
+      "ids": [
+        "/overview/thanks.html#方案提供",
+        "/cooperation/FirPE.html#内容"
+      ]
+    },
+    {
+      "query": "凉城",
+      "ids": [
+        "/cooperation/CowPE.html#内容"
+      ]
+    },
+    {
+      "query": "项目规范",
+      "ids": [
+        "/cooperation/standard.html#项目规范",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/cooperation/standard.html#加载模块文件",
+        "/cooperation/standard.html#快捷方式建议",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "项目官网",
+      "ids": [
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "项目负责人",
+      "ids": [
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/PanDaPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "九霜",
+      "ids": [
+        "/cooperation/ComPE.html#内容"
+      ]
+    },
+    {
+      "query": "内容",
+      "ids": [
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/GlowPE.html#内容",
+        "/cooperation/PanDaPE.html#内容"
+      ]
+    },
+    {
+      "query": "",
+      "ids": []
+    },
+    {
+      "query": " ",
+      "ids": []
+    },
+    {
+      "query": "\t",
+      "ids": []
+    },
+    {
+      "query": "　",
+      "ids": []
+    },
+    {
+      "query": "zzz7q",
+      "ids": []
+    },
+    {
+      "query": "!!!",
+      "ids": []
+    },
+    {
+      "query": "¿？",
+      "ids": []
+    },
+    {
+      "query": "GlasPE",
+      "ids": [
+        "/cooperation/GlassPE.html#glasspe",
+        "/cooperation/GlassPE.html#内容"
+      ]
+    },
+    {
+      "query": "GlasP",
+      "ids": []
+    },
+    {
+      "query": "Gla",
+      "ids": [
+        "/cooperation/GlassPE.html#glasspe",
+        "/cooperation/GlassPE.html#内容"
+      ]
+    },
+    {
+      "query": "GlASSpe",
+      "ids": [
+        "/cooperation/GlassPE.html#glasspe",
+        "/cooperation/GlassPE.html#内容"
+      ]
+    },
+    {
+      "query": "GlowP",
+      "ids": [
+        "/cooperation/GlowPE.html#glowpe",
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "GlowPe",
+      "ids": [
+        "/cooperation/GlowPE.html#glowpe",
+        "/cooperation/GlowPE.html#内容"
+      ]
+    },
+    {
+      "query": "ho",
+      "ids": [
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/overview/state.html#更新日志",
+        "/overview/contract.html#用户协议",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/started.html#写在前面",
+        "/devdoc/notice.html#须知",
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密",
+        "/devdoc/dve_env.html#开发环境",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表"
+      ]
+    },
+    {
+      "query": "hotp",
+      "ids": [
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/overview/state.html#更新日志",
+        "/overview/contract.html#用户协议",
+        "/started.html#写在前面",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/notice.html#须知",
+        "/devdoc/dve_env.html#开发环境",
+        "/matter/safety.html#是否有后门-流氓行为-配置是否加密",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表"
+      ]
+    },
+    {
+      "query": "HotPEe",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/overview/state.html#更新日志",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/hpm_con.html#审核结果",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/course/install.html#安装后的可选设置"
+      ]
+    },
+    {
+      "query": "hotpre",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新",
+        "/overview/state.html#更新日志",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/hpm_con.html#审核结果",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/course/install.html#安装后的可选设置"
+      ]
+    },
+    {
+      "query": "wif",
+      "ids": [
+        "/cooperation/ComPE.html#内容"
+      ]
+    },
+    {
+      "query": "wifi6",
+      "ids": []
+    },
+    {
+      "query": "hppm",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#测试与投稿"
+      ]
+    },
+    {
+      "query": "hpm of",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件",
+        "/devdoc/dve_env.html#本地启动",
+        "/devdoc/hpm_guide.html#快速入口"
+      ]
+    },
+    {
+      "query": "aida6",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "aida６４",
+      "ids": []
+    },
+    {
+      "query": "aida 64",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "aida-64",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "AIＤA64",
+      "ids": [
+        "/devdoc/hpm_con.html#模块投稿"
+      ]
+    },
+    {
+      "query": "PE HPM",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件",
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "PE  HPM",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件",
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "PE，HPM",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件",
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "PE。HPM",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件",
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "PE + HPM",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/cooperation/GlowPE.html#内容",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件",
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "PE+HPM",
+      "ids": []
+    },
+    {
+      "query": "HotPE 模块",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/overview/thanks.html#模块",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/overview/state.html#更新日志",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "HotPE, 模块",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/overview/thanks.html#模块",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/overview/state.html#更新日志",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "HotPE，模块",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/overview/thanks.html#模块",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/overview/state.html#更新日志",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "HotPE　模块",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/overview/thanks.html#模块",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/overview/state.html#更新日志",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "HotPE\t模块",
+      "ids": []
+    },
+    {
+      "query": "HotPE\r\n模块",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/overview/thanks.html#模块",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/overview/state.html#更新日志",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "HotPE 模块",
+      "ids": [
+        "/cooperation/standard.html#模块商店及模块源",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/overview/thanks.html#模块",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/overview/state.html#更新日志",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#检查更新"
+      ]
+    },
+    {
+      "query": "HotPE​模块",
+      "ids": []
+    },
+    {
+      "query": "安装，模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/driver_hpm.html#工具",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/devdoc/makehpm.html#开始打包",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#常见问题",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "安装、模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/driver_hpm.html#工具",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/devdoc/makehpm.html#开始打包",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#常见问题",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "安装；模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/driver_hpm.html#工具",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/devdoc/makehpm.html#开始打包",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#常见问题",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "安装 模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/driver_hpm.html#工具",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/devdoc/makehpm.html#开始打包",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#常见问题",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "安装/模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/driver_hpm.html#工具",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/devdoc/makehpm.html#开始打包",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#常见问题",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "安装\t模块",
+      "ids": []
+    },
+    {
+      "query": "「安装」模块",
+      "ids": [
+        "/overview/thanks.html#模块",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/driver_hpm.html#工具",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/devdoc/makehpm.html#开始打包",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/cooperation/standard.html#快捷方式建议",
+        "/course/install.html#常见问题",
+        "/course/loadhpm.html#手动加载"
+      ]
+    },
+    {
+      "query": "安装/卸载",
+      "ids": [
+        "/course/install.html#安装后的可选设置",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#安装到系统-硬盘",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/API.html#静默安装",
+        "/matter/install_ud_error.html#安装到u盘时出错怎么办",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#常见问题",
+        "/devdoc/dve_env.html#本地启动",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/matter/install_ud_error.html#报错截图",
+        "/matter/install_ud_error.html#解决方法"
+      ]
+    },
+    {
+      "query": "U盘",
+      "ids": [
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "U 盘",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#常见问题",
+        "/devdoc/API.html#静默安装",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装后的可选设置",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "u-盘",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#常见问题",
+        "/devdoc/API.html#静默安装",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装后的可选设置",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐"
+      ]
+    },
+    {
+      "query": "制作 U 盘",
+      "ids": [
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/course/install.html#常见问题",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/API.html#静默安装",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装后的可选设置",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/course/driver_hpm.html#工具",
+        "/overview/thanks.html#模块",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "内容：",
+      "ids": [
+        "/cooperation/ComPE.html#内容",
+        "/cooperation/CowPE.html#内容",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/DawnPE.html#内容",
+        "/cooperation/GlassPE.html#内容",
+        "/cooperation/GlowPE.html#内容",
+        "/cooperation/PanDaPE.html#内容"
+      ]
+    },
+    {
+      "query": "模块投稿 审核结果",
+      "ids": [
+        "/devdoc/hpm_con.html#审核结果",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/devdoc/hpm_con.html#投稿途径"
+      ]
+    },
+    {
+      "query": "API 获取模块列表",
+      "ids": [
+        "/devdoc/API.html#获取模块列表",
+        "/devdoc/API.html#api",
+        "/devdoc/API.html#检查更新",
+        "/devdoc/API.html#静默安装"
+      ]
+    },
+    {
+      "query": "图标-文字",
+      "ids": [
+        "/devdoc/notice.html#图标",
+        "/devdoc/notice.html#图标-文字"
+      ]
+    },
+    {
+      "query": "须知 Logo 素材 图标",
+      "ids": [
+        "/devdoc/notice.html#图标",
+        "/devdoc/notice.html#logo-素材",
+        "/devdoc/notice.html#图标-文字",
+        "/devdoc/notice.html#头图",
+        "/cooperation/permit.html#须知",
+        "/devdoc/notice.html#须知",
+        "/cooperation/standard.html#模块商店及模块源"
+      ]
+    },
+    {
+      "query": "制作 HPM 包（程序模块）",
+      "ids": [
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/makehpm.html#测试与投稿",
+        "/devdoc/makehpm.html#打包前准备-建议必做",
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/course/driver_hpm.html#步骤",
+        "/course/driver_hpm.html#工具",
+        "/devdoc/dve_env.html#前置要求",
+        "/overview/thanks.html#模块",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/devdoc/dve_env.html#构建与部署预览"
+      ]
+    },
+    {
+      "query": "HPM 介绍与指南",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/devdoc/hpm_guide.html#快速入口",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/course/edgeless.html#使用edgeless插件",
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "前往官网下载",
+      "ids": []
+    },
+    {
+      "query": "使用方法",
+      "ids": []
+    },
+    {
+      "query": "新版HPM加载器实现(推荐)",
+      "ids": [
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/overview/thanks.html#宣传",
+        "/course/edgeless.html#使用edgeless插件"
+      ]
+    },
+    {
+      "query": "旧版HPM加载工具(将弃用)",
+      "ids": [
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "如何进入HotPE",
+      "ids": [
+        "/course/intohotpe.html#如何进入hotpe",
+        "/course/intohotpe.html#从usb或光盘启动",
+        "/course/intohotpe.html#从硬盘启动"
+      ]
+    },
+    {
+      "query": "WinPE Wi-Fi",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么",
+        "/cooperation/FirPE.html#firpe",
+        "/overview/thanks.html#资料",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/overview/contract.html#用户协议",
+        "/started.html#写在前面",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "Wi-Fi",
+      "ids": [
+        "/matter/what_winpe.html#hotpe是什么",
+        "/cooperation/FirPE.html#firpe",
+        "/overview/thanks.html#资料",
+        "/cooperation/FirPE.html#内容",
+        "/cooperation/ComPE.html#内容",
+        "/overview/contract.html#用户协议",
+        "/started.html#写在前面",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用"
+      ]
+    },
+    {
+      "query": "ＷｉＦｉ",
+      "ids": []
+    },
+    {
+      "query": "BCD timeout",
+      "ids": []
+    },
+    {
+      "query": "pkg@1.2.3",
+      "ids": [
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#前置要求",
+        "/overview/thanks.html#云服务提供",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/started.html#介绍",
+        "/cooperation/FirPE.html#内容",
+        "/devdoc/dve_env.html#本地启动",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#投稿前检查清单"
+      ]
+    },
+    {
+      "query": "HPM_插件",
+      "ids": [
+        "/devdoc/hpm_guide.html#hpm-介绍与指南",
+        "/devdoc/makehpm.html#制作-hpm-包-程序模块",
+        "/course/edgeless.html#使用edgeless插件",
+        "/devdoc/makehpm.html#获取制作工具",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/makehpm.html#开始打包",
+        "/devdoc/hpm_con.html#模块投稿",
+        "/devdoc/hpm_con.html#审核结果",
+        "/course/driver_hpm.html#添加自定义驱动-把驱动打包成模块-hpm包",
+        "/cooperation/standard.html#加载模块文件",
+        "/course/driver_hpm.html#工具",
+        "/course/driver_hpm.html#步骤",
+        "/devdoc/dve_env.html#构建与部署预览",
+        "/course/edgeless.html#在pe中下载插件",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/devdoc/dve_env.html#本地启动"
+      ]
+    },
+    {
+      "query": "C:\\HotPE\\Boot.wim",
+      "ids": [
+        "/course/install.html#如何安装-hotpe-到-u-盘或系统",
+        "/overview/state.html#更新日志",
+        "/cooperation/standard.html#模块商店及模块源",
+        "/course/install.html#安装到系统-硬盘",
+        "/course/install.html#安装到-u-盘或移动硬盘",
+        "/cooperation/ComPE.html#内容",
+        "/devdoc/shifthpm.html#新版hpm加载器实现-推荐",
+        "/devdoc/hpm_con.html#审核结果",
+        "/devdoc/hpm_con.html#投稿前检查清单",
+        "/matter/wifi.html#hotpe支持wifi吗",
+        "/matter/what_winpe.html#hotpe是什么",
+        "/devdoc/API.html#静默安装",
+        "/devdoc/shifthpm.html#旧版hpm加载工具-将弃用",
+        "/cooperation/CowPE.html#cowpe",
+        "/cooperation/ComPE.html#compe",
+        "/devdoc/API.html#获取模块列表"
+      ]
+    },
+    {
+      "query": "HotPE🚀",
+      "ids": []
+    },
+    {
+      "query": "PE💡",
+      "ids": []
+    },
+    {
+      "query": "🔍",
+      "ids": []
+    }
+  ]
+}

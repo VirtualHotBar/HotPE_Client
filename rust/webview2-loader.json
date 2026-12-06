@@ -1,0 +1,21 @@
+{
+  "sdk_url": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4370.26/microsoft.web.webview2.1.0.4370.26.nupkg",
+  "sdk_sha256": "1c0dacac84b70109b3fd42f90c53a0ba942abc3a87590d7a4e0ccd86e4a06cf4",
+  "files": [
+    {
+      "source": "build/native/x64/WebView2Loader.dll",
+      "destination": "resources/tools/docs/WebView2Loader.dll",
+      "sha256": "37996d81f0f3a13e93549f74f722fce25d70b00e93e4a470c34b75d7231bfd1d"
+    },
+    {
+      "source": "LICENSE.txt",
+      "destination": "licenses/Microsoft-WebView2-LICENSE.txt",
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+    },
+    {
+      "source": "NOTICE.txt",
+      "destination": "licenses/Microsoft-WebView2-NOTICE.txt",
+      "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+    }
+  ]
+}

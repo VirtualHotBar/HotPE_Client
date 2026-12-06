@@ -1,0 +1,195 @@
+import { Icon } from "shell-icons.slint";
+
+export component ShellButton inherits Rectangle {
+    in property <string> label;
+    in property <string> icon;
+    in property <string> accessible-name: root.label;
+    in property <length> icon-offset-y: 0px;
+    in property <color> foreground: #1c1f23;
+    in property <color> normal-fill: transparent;
+    in property <color> hover-fill: #1c1f2314;
+    in property <color> pressed-fill: #1c1f2321;
+    in property <color> focus-color: #0064d9;
+    in property <bool> enabled: true;
+    out property <bool> has-focus: focus-ring.has-focus;
+    private property <bool> space-held;
+    callback clicked();
+    public function focus-control() {
+        focus-ring.focus();
+    }
+
+    border-radius: 3px;
+    border-width: root.has-focus ? 1px : 0px;
+    border-color: root.focus-color;
+    background: hit.pressed || root.space-held ? root.pressed-fill : hit.has-hover ? root.hover-fill : root.normal-fill;
+    accessible-role: button;
+    accessible-label: root.accessible-name;
+    accessible-enabled: root.enabled;
+    accessible-action-default => {
+        if root.enabled {
+            root.clicked();
+        }
+    }
+
+    if root.icon != "" : Icon {
+        kind: root.icon;
+        y: (parent.height - self.height) / 2 + root.icon-offset-y;
+        width: 16px;
+        height: 16px;
+        color: root.foreground;
+    }
+    if root.label != "" : Text {
+        text: root.label;
+        color: root.foreground;
+        font-size: 14px;
+        font-weight: 500;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    focus-ring := FocusScope {
+        enabled: root.enabled;
+        focus-lost(reason) => { root.space-held = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return {
+                root.clicked();
+                return accept;
+            }
+            if event.text == " " {
+                root.space-held = true;
+                return accept;
+            }
+            return reject;
+        }
+        key-released(event) => {
+            if event.text == " " && root.space-held {
+                root.space-held = false;
+                root.clicked();
+                return accept;
+            }
+            return reject;
+        }
+    }
+    hit := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+export struct NavigationColors {
+    ink: color,
+    muted: color,
+    accent: color,
+    selected-fill: color,
+    hover-fill: color,
+    badge-fill: color,
+    badge-ink: color,
+}
+
+export component NavigationRow inherits Rectangle {
+    in property <string> label;
+    in property <string> icon;
+    in property <bool> selected: false;
+    in property <bool> is-group: false;
+    in property <bool> active-group: false;
+    in property <bool> expanded: false;
+    in property <bool> compact: false;
+    in property <bool> submenu: false;
+    in property <bool> focus-on-pointer: !root.submenu && (!root.is-group || !root.compact);
+    in property <bool> activate-on-space;
+    in property <int> count: 0;
+    in property <NavigationColors> colors;
+    callback activate();
+    callback hover-changed(bool);
+    out property <bool> hovered: hit.has-hover;
+    private property <bool> pointer-focused;
+    private property <bool> space-held;
+
+    changed hovered => { root.hover-changed(root.hovered); }
+    height: 36px;
+    border-radius: 3px;
+    border-width: keyboard.has-focus && !root.pointer-focused ? 1px : 0px;
+    border-color: root.colors.accent;
+    background: root.selected ? root.colors.selected-fill : hit.has-hover ? root.colors.hover-fill : transparent;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.activate(); }
+
+    if root.icon != "" : Icon {
+        x: root.compact ? (parent.width - self.width) / 2 : 12px;
+        width: 20px;
+        height: 20px;
+        kind: root.icon;
+        color: root.selected || root.active-group ? root.colors.accent : root.colors.muted;
+    }
+    caption := Text {
+        visible: !root.compact;
+        x: root.submenu ? 16px : 44px;
+        height: parent.height;
+        text: root.label;
+        color: root.colors.ink;
+        font-size: 14px;
+        font-weight: root.icon != "" ? 600 : 400;
+        vertical-alignment: center;
+    }
+    if root.is-group && !root.compact : Icon {
+        x: parent.width - 28px;
+        width: 14px;
+        height: 14px;
+        kind: root.expanded ? "ChevronUp" : "ChevronDown";
+        color: root.colors.muted;
+    }
+    if root.count > 0 && !root.compact : Rectangle {
+        x: caption.x + caption.preferred-width;
+        width: root.count > 99 ? 28px : root.count > 9 ? 22px : 18px;
+        height: 18px;
+        border-radius: 9px;
+        background: root.colors.badge-fill;
+        Text {
+            text: root.count > 99 ? "99+" : "\{root.count}";
+            font-size: 12px;
+            color: root.colors.badge-ink;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+    keyboard := FocusScope {
+        focus-lost(reason) => {
+            root.pointer-focused = false;
+            root.space-held = false;
+        }
+        key-pressed(event) => {
+            if event.text == Key.Return {
+                if !root.is-group || !root.compact {
+                    root.pointer-focused = false;
+                    root.activate();
+                }
+                return accept;
+            }
+            if root.activate-on-space && event.text == " " {
+                root.space-held = true;
+                return accept;
+            }
+            return reject;
+        }
+        key-released(event) => {
+            if event.text == " " && root.space-held {
+                root.space-held = false;
+                root.pointer-focused = false;
+                root.activate();
+                return accept;
+            }
+            return reject;
+        }
+    }
+    hit := TouchArea {
+        mouse-cursor: pointer;
+        pointer-event(event) => {
+            if root.focus-on-pointer && event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                keyboard.focus();
+                root.pointer-focused = true;
+            }
+        }
+        clicked => { root.activate(); }
+    }
+}

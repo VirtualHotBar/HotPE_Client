@@ -1,0 +1,940 @@
+import { Palette, ScrollView, Spinner } from "std-widgets.slint";
+import "../../src/view/assets/font/HarmonyOS_Sans_Regular.ttf";
+import { ContentPage, PeDrivePicker, UiRow, UiOption } from "pages.slint";
+import { Icon } from "shell-icons.slint";
+import { ShellButton, NavigationRow, NavigationColors } from "shell-controls.slint";
+
+import { NotificationCard, NotificationPalette, UiNotification } from "notification-card.slint";
+
+export { UiRow, UiOption, UiNotification }
+
+struct NavItem {
+    route: string,
+    label: string,
+    icon: string,
+}
+
+component DialogDescriptions inherits VerticalLayout {
+    in property <[UiOption]> fields;
+    in property <styled-text> notes;
+    in property <color> ink;
+    in property <color> label-ink;
+    in property <color> accent;
+    callback follow-link(string);
+
+    padding-left: 2px;
+    padding-right: 2px;
+    padding-top: 2px;
+    padding-bottom: 14px;
+    spacing: 14px;
+
+    for field in root.fields : HorizontalLayout {
+        min-height: 20px;
+        spacing: 26px;
+
+        Text {
+            width: 56px;
+            text: field.id;
+            color: root.label-ink;
+            font-size: 14px;
+            horizontal-alignment: right;
+        }
+        if field.id == "更新日志" && (root.notes != @markdown("") || field.label != "") : VerticalLayout {
+            horizontal-stretch: 1;
+            padding-top: 14px;
+            padding-bottom: root.notes == @markdown("") ? 24px : 36px;
+
+            if root.notes != @markdown("") : StyledText {
+                text: root.notes;
+                default-color: root.ink;
+                default-font-size: 14px;
+                link-color: root.accent;
+                selectable: true;
+                link-clicked(link) => { root.follow-link(link); }
+            }
+            if root.notes == @markdown("") : Text {
+                text: field.label;
+                color: root.ink;
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+        }
+        if field.id != "更新日志" || (root.notes == @markdown("") && field.label == "") : Text {
+            horizontal-stretch: 1;
+            text: field.label;
+            color: root.ink;
+            font-size: 14px;
+            wrap: word-wrap;
+        }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "HotPE Client";
+    icon: @image-url("../../src/view/public/img/logo256.png");
+    preferred-width: 900px;
+    preferred-height: 640px;
+    min-width: 800px;
+    min-height: 600px;
+    no-frame: true;
+    resize-border-width: 0px;
+    in property <MouseCursor> frame-resize-cursor: MouseCursor.default;
+    default-font-family: root.ui-font-family;
+    default-font-size: 14px;
+    background: root.canvas;
+
+    in-out property <string> ui-font-family: "HarmonyOS Sans";
+    in property <string> home-emoji-font-family: "Noto Color Emoji";
+    in-out property <string> active-page: "Home";
+    in-out property <bool> dark: root.theme-mode == "dark" || (root.theme-mode == "auto" && root.system-dark);
+    out property <bool> system-dark: Palette.color-scheme == ColorScheme.dark;
+    in-out property <bool> locked: false;
+    in-out property <bool> loading: false;
+    in-out property <string> startup-text: "正在启动...";
+    in-out property <string> home-state: "noDown";
+    in-out property <string> notice;
+    in-out property <string> notice-kind: "info";
+    in-out property <string> query;
+    in-out property <[UiOption]> categories;
+    in-out property <string> selected-category;
+    in-out property <[UiRow]> items;
+    in-out property <[UiOption]> drives;
+    in-out property <string> selected-drive;
+    in-out property <string> usb-write-restriction;
+    in-out property <[UiOption]> pe-drives;
+    in-out property <string> selected-pe-drive;
+    in-out property <bool> choose-pe-drive: false;
+    in-out property <bool> installed: false;
+    in-out property <bool> has-update: false;
+    in-out property <int> flow-step: -1;
+    in-out property <string> flow-message;
+    in-out property <string> status-text;
+    in-out property <float> progress: -1;
+    in-out property <string> download-threads: "16";
+    in-out property <string> theme-mode: "auto";
+    in-out property <int> boot-wait: 3;
+    in-out property <bool> boot-wait-visible: true;
+    in-out property <image> wallpaper;
+    in-out property <styled-text> docs-text;
+    in-out property <styled-text> docs-anchor-prefix;
+    in-out property <int> docs-scroll-revision;
+    in-out property <string> docs-search-query;
+    in-out property <string> log-text;
+    in-out property <string> client-version;
+    in-out property <int> task-count: 0;
+    in-out property <int> enabled-count: 0;
+    in-out property <int> disabled-count: 0;
+    in-out property <string> dialog-title;
+    in-out property <string> dialog-text;
+    in-out property <[UiOption]> dialog-details;
+    in-out property <styled-text> dialog-notes;
+    in-out property <bool> dialog-confirm: false;
+    in-out property <[UiNotification]> notifications;
+    in-out property <string> notification-title;
+    in-out property <string> notification-text;
+    in-out property <string> notification-kind: "info";
+    in-out property <int> notification-duration: 3;
+    in-out property <bool> sidebar-collapsed: false;
+    in-out property <bool> install-expanded: true;
+    in-out property <bool> modules-expanded: true;
+
+    callback action(string, string);
+    callback rotate-wallpaper-left(image) -> image;
+
+    private property <color> panel: root.dark ? #232429 : #ffffff;
+    private property <color> canvas: root.dark ? #16161a : #ffffff;
+    private property <color> surface: root.dark ? #2a2b30 : #ffffff;
+    private property <color> ink: root.dark ? #f9f9f9 : #1c1f23;
+    private property <color> muted: root.dark ? #a5a7ab : #60656d;
+    private property <color> border: root.dark ? #34353a : #e3e5e7;
+    private property <color> select-fill: root.dark ? #2d3f54 : #e8f3ff;
+    private property <color> control-fill: root.dark ? #323236 : #f0f1f3;
+    private property <color> search-fill: root.dark ? #ffffff1f : #2e32380d;
+    private property <color> hover-fill: root.dark ? #ffffff14 : #1c1f2314;
+    private property <color> pressed-fill: root.dark ? #ffffff20 : #1c1f2321;
+    private property <color> highlight: root.dark ? #54a8f6 : #0064d9;
+    private property <color> primary: root.dark ? #54a9ff : #0064fa;
+    private property <color> primary-ink: root.dark ? #35363c : #ffffff;
+    private property <color> danger: root.dark ? #f36b57 : #e6432f;
+    private property <NavigationColors> nav-colors: {
+        ink: root.ink,
+        muted: root.muted,
+        accent: root.highlight,
+        selected-fill: root.select-fill,
+        hover-fill: root.hover-fill,
+        badge-fill: root.primary,
+        badge-ink: root.primary-ink,
+    };
+    private property <NotificationPalette> notification-palette: {
+        ink: root.ink,
+        muted: root.muted,
+        accent: root.highlight,
+        hover: root.hover-fill,
+        pressed: root.pressed-fill,
+    };
+    private property <length> sidebar-width: root.sidebar-collapsed ? 56px : 170px;
+    private property <length> row-pitch: 44px;
+    private property <string> sidebar-hint-text;
+    private property <length> sidebar-hint-y;
+    private property <bool> sidebar-hint-footer;
+    private property <bool> sidebar-hint-hiding;
+    private property <bool> dialog-visible: root.dialog-title != "" && !root.choose-pe-drive;
+    private property <bool> has-dialog-details: root.dialog-details.length > 0;
+    private property <bool> warning-dialog: root.dialog-confirm && !root.has-dialog-details;
+    private property <bool> confirm-layout: root.dialog-confirm || root.has-dialog-details;
+    private property <bool> notification-visible: root.notification-title != "" || root.notification-text != "";
+    private property <bool> flyout-install: true;
+    private property <bool> flyout-owns-pointer: false;
+    private property <bool> flyout-hover-triggered: false;
+    private property <[NavItem]> install-routes: [
+        { route: "SetupToSys", label: "安装到系统", icon: "" },
+        { route: "SetupToUDisk", label: "安装到U盘", icon: "" },
+        { route: "MakeISO", label: "生成ISO镜像", icon: "" },
+    ];
+    private property <[NavItem]> module-routes: [
+        { route: "HPMDl", label: "下载模块", icon: "" },
+        { route: "HPMMgr", label: "模块管理", icon: "" },
+        { route: "TaskMgr", label: "任务管理", icon: "" },
+    ];
+
+    public function restart-notification-timeout() {
+        notification-card.restart-timeout();
+    }
+
+    function focus-dialog() {
+        if root.dialog-visible {
+            if root.dialog-confirm {
+                update-cancel.focus-control();
+            } else {
+                modal-keyboard.focus();
+            }
+        }
+    }
+    changed dialog-visible => { root.focus-dialog(); }
+    changed has-dialog-details => { root.focus-dialog(); }
+
+    if root.loading : Rectangle {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        background: root.canvas;
+        WindowMoveArea { width: parent.width; height: parent.height; }
+        Spinner {
+            y: parent.height / 2 - 50px;
+            width: 32px;
+            height: 32px;
+            indeterminate: true;
+        }
+        Text {
+            x: 0px;
+            y: parent.height / 2 - 2px;
+            width: parent.width;
+            text: "正在启动：" + root.startup-text;
+            color: root.ink;
+            horizontal-alignment: center;
+        }
+    }
+
+    if !root.loading : Rectangle {
+        x: 1px;
+        y: 1px;
+        width: parent.width - 2px;
+        height: parent.height - 2px;
+        background: root.canvas;
+
+        Rectangle {
+            x: 0px;
+            y: 0px;
+            width: parent.width;
+            height: 39px;
+            background: root.panel;
+            WindowMoveArea {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
+                height: parent.height;
+            }
+            Image {
+                x: 9px;
+                y: 4px;
+                width: 30px;
+                height: 30px;
+                source: @image-url("../../src/view/public/img/logo256.png");
+            }
+            Text {
+                x: 49px;
+                y: 0px;
+                height: parent.height;
+                text: "HotPE Client";
+                font-size: 16px;
+                color: root.ink;
+                vertical-alignment: center;
+            }
+
+            search := TouchArea {
+                private property <bool> show-clear: root.query != "" && (field.has-focus || self.has-hover);
+
+                x: (parent.width - self.width) / 2 + 14px;
+                y: 5.5px;
+                width: Math.max(250px, (parent.width - 386px) / 2);
+                height: 28px;
+                mouse-cursor: text;
+                clicked => { field.focus(); }
+
+                Rectangle {
+                    background: root.search-fill;
+                    border-width: field.has-focus ? 1px : 0px;
+                    border-color: root.highlight;
+                    border-radius: 3px;
+                }
+                Icon {
+                    x: 9px;
+                    width: 14px;
+                    height: 14px;
+                    kind: "Search";
+                    color: root.muted;
+                }
+                if root.query == "" : Text {
+                    x: 29px;
+                    y: 0px;
+                    height: parent.height;
+                    text: "输入关键词，回车搜索模块";
+                    font-size: 14px;
+                    color: root.muted;
+                    vertical-alignment: center;
+                }
+                FocusScope {
+                    focus-on-click: false;
+                    focus-on-tab-navigation: false;
+                    capture-key-pressed(event) => {
+                        if event.text == Key.Return && (event.modifiers.control || event.modifiers.alt || event.modifiers.meta) {
+                            return accept;
+                        }
+                        if event.modifiers.alt || event.modifiers.meta {
+                            return reject;
+                        }
+                        if event.text == Key.Insert && event.modifiers.control && !event.modifiers.shift {
+                            field.copy();
+                            return accept;
+                        }
+                        if event.modifiers.shift && !event.modifiers.control {
+                            if event.text == Key.Insert {
+                                field.paste();
+                                return accept;
+                            }
+                            if event.text == Key.Delete {
+                                field.cut();
+                                return accept;
+                            }
+                        }
+                        return reject;
+                    }
+
+                    field := TextInput {
+                        private property <bool> update-dialog-open: root.dialog-visible && root.has-dialog-details;
+                        private property <bool> focused-before-modal: false;
+
+                        changed has-focus => {
+                            if !root.dialog-visible {
+                                self.focused-before-modal = self.has-focus;
+                            }
+                        }
+                        changed update-dialog-open => {
+                            if !self.update-dialog-open && !root.dialog-visible && self.focused-before-modal {
+                                self.focus();
+                            }
+                        }
+
+                        x: 29px;
+                        y: 0px;
+                        width: parent.width - self.x - (search.show-clear ? 33px : 6px);
+                        height: parent.height;
+                        text <=> root.query;
+                        font-size: 14px;
+                        color: root.ink;
+                        single-line: true;
+                        vertical-alignment: center;
+                        accessible-label: "输入关键词，回车搜索模块";
+                        edited => { root.action("query-changed", self.text); }
+                        accepted => {
+                            if self.text != "" {
+                                root.action("search", self.text);
+                            }
+                        }
+                    }
+                }
+                if search.show-clear : clear := FocusScope {
+                    x: parent.width - 33px;
+                    y: 1px;
+                    width: 32px;
+                    height: 26px;
+                    focus-on-click: false;
+                    focus-on-tab-navigation: false;
+                    accessible-role: button;
+                    accessible-label: "清除搜索";
+                    accessible-action-default => { clear.activate(); }
+
+                    function activate() {
+                        // Transfer focus here so clearing can also dismiss focus from a window button.
+                        self.focus();
+                        self.clear-focus();
+                        root.query = "";
+                        root.action("query-changed", "");
+                    }
+
+                    TouchArea {
+                        mouse-cursor: pointer;
+                        pointer-event(event) => {
+                            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                                clear.activate();
+                            }
+                        }
+                    }
+                    Icon {
+                        width: 16px;
+                        height: 16px;
+                        kind: "ClearCircle";
+                        color: root.dark ? #7fc1ff : #0062d6;
+                    }
+                }
+            }
+
+            ShellButton {
+                x: parent.width - 80px;
+                y: 0px;
+                width: 40px;
+                height: 38px;
+                icon: "Minus";
+                icon-offset-y: -5px;
+                accessible-name: "最小化";
+                foreground: root.ink;
+                hover-fill: root.hover-fill;
+                pressed-fill: root.pressed-fill;
+                clicked => { root.minimized = true; }
+            }
+            ShellButton {
+                x: parent.width - 40px;
+                y: 0px;
+                width: 40px;
+                height: 38px;
+                icon: "Close";
+                icon-offset-y: -5px;
+                accessible-name: "关闭";
+                foreground: root.danger;
+                hover-fill: root.dark ? #f36b5721 : #e6432f14;
+                pressed-fill: root.dark ? #f36b5735 : #e6432f25;
+                clicked => { root.action("close", ""); }
+            }
+        }
+
+        Rectangle {
+            x: 0px;
+            y: 39px;
+            width: parent.width;
+            height: 1px;
+            background: root.border;
+        }
+
+        sidebar := Rectangle {
+            x: 0px;
+            y: 40px;
+            width: root.sidebar-width;
+            height: parent.height - self.y;
+            background: root.panel;
+            accessible-role: navigation;
+            accessible-label: "导航";
+
+            function hover-label(text: string, row-y: length, footer: bool, hovered: bool) {
+                if root.sidebar-collapsed && hovered {
+                    root.sidebar-hint-hiding = false;
+                    root.sidebar-hint-text = text;
+                    root.sidebar-hint-y = sidebar.y + row-y - (footer ? 2px : 0px);
+                    root.sidebar-hint-footer = footer;
+                } else if root.sidebar-hint-text == text {
+                    root.sidebar-hint-hiding = true;
+                }
+            }
+
+            Timer {
+                interval: 100ms;
+                running: root.sidebar-hint-hiding;
+                triggered => {
+                    root.sidebar-hint-hiding = false;
+                    root.sidebar-hint-text = "";
+                }
+            }
+
+            function open-flyout(install: bool, hover: bool) {
+                if !group-flyout.is-open || root.flyout-install != install {
+                    if group-flyout.is-open {
+                        group-flyout.close();
+                    }
+                    root.flyout-install = install;
+                    root.flyout-owns-pointer = false;
+                    root.flyout-hover-triggered = hover;
+                    group-flyout.show();
+                } else if !hover {
+                    root.flyout-hover-triggered = false;
+                }
+            }
+
+            Timer {
+                interval: 100ms;
+                running: group-flyout.is-open && root.flyout-hover-triggered &&
+                    !root.flyout-owns-pointer &&
+                    !(root.flyout-install ? install-group.hovered : modules-group.hovered);
+                triggered => { group-flyout.close(); }
+            }
+
+            NavigationRow {
+                x: 8px;
+                y: 12px;
+                width: parent.width - 16px;
+                compact: root.sidebar-collapsed;
+                label: "首页";
+                icon: "Home";
+                selected: root.active-page == "Home";
+                colors: root.nav-colors;
+                hover-changed(hovered) => { sidebar.hover-label(self.label, self.y, false, hovered); }
+                activate => { root.action("navigate", "Home"); }
+            }
+            install-group := NavigationRow {
+                x: 8px;
+                y: 12px + root.row-pitch;
+                width: parent.width - 16px;
+                compact: root.sidebar-collapsed;
+                label: "安装";
+                icon: "Paperclip";
+                is-group: true;
+                active-group: root.active-page == "SetupToSys" || root.active-page == "SetupToUDisk" || root.active-page == "MakeISO";
+                expanded: root.install-expanded;
+                colors: root.nav-colors;
+                hover-changed(hovered) => {
+                    if root.sidebar-collapsed && hovered {
+                        sidebar.open-flyout(true, true);
+                    }
+                }
+                activate => {
+                    if root.sidebar-collapsed {
+                        sidebar.open-flyout(true, false);
+                    } else {
+                        root.install-expanded = !root.install-expanded;
+                    }
+                }
+            }
+            if root.install-expanded && !root.sidebar-collapsed : Rectangle {
+                x: 0px;
+                y: install-group.y + root.row-pitch;
+                width: parent.width;
+                height: root.row-pitch * root.install-routes.length;
+                for item[index] in root.install-routes : NavigationRow {
+                    x: 8px;
+                    y: root.row-pitch * index;
+                    width: parent.width - 16px;
+                    label: item.label;
+                    selected: root.active-page == item.route;
+                    colors: root.nav-colors;
+                    activate => { root.action("navigate", item.route); }
+                }
+            }
+            modules-group := NavigationRow {
+                x: 8px;
+                y: install-group.y + root.row-pitch * (root.install-expanded && !root.sidebar-collapsed ? 4 : 1);
+                width: parent.width - 16px;
+                compact: root.sidebar-collapsed;
+                label: "模块";
+                icon: "AppCenter";
+                is-group: true;
+                active-group: root.active-page == "HPMDl" || root.active-page == "HPMMgr" || root.active-page == "TaskMgr";
+                expanded: root.modules-expanded;
+                colors: root.nav-colors;
+                hover-changed(hovered) => {
+                    if root.sidebar-collapsed && hovered {
+                        sidebar.open-flyout(false, true);
+                    }
+                }
+                activate => {
+                    if root.sidebar-collapsed {
+                        sidebar.open-flyout(false, false);
+                    } else {
+                        root.modules-expanded = !root.modules-expanded;
+                    }
+                }
+            }
+            if root.modules-expanded && !root.sidebar-collapsed : Rectangle {
+                x: 0px;
+                y: modules-group.y + root.row-pitch;
+                width: parent.width;
+                height: root.row-pitch * root.module-routes.length;
+                for item[index] in root.module-routes : NavigationRow {
+                    x: 8px;
+                    y: root.row-pitch * index;
+                    width: parent.width - 16px;
+                    label: item.label;
+                    count: item.route == "TaskMgr" ? root.task-count : 0;
+                    selected: root.active-page == item.route;
+                    colors: root.nav-colors;
+                    activate => { root.action("navigate", item.route); }
+                }
+            }
+            for item[index] in [
+                { route: "Docs", label: "文档", icon: "HelpCircle" },
+                { route: "Setting", label: "设置", icon: "Setting" },
+            ] : NavigationRow {
+                x: 8px;
+                y: modules-group.y + root.row-pitch * ((root.modules-expanded && !root.sidebar-collapsed ? 4 : 1) + index);
+                width: parent.width - 16px;
+                compact: root.sidebar-collapsed;
+                label: item.label;
+                icon: item.icon;
+                selected: root.active-page == item.route;
+                colors: root.nav-colors;
+                hover-changed(hovered) => { sidebar.hover-label(self.label, self.y, false, hovered); }
+                activate => { root.action("navigate", item.route); }
+            }
+
+            NavigationRow {
+                x: 8px;
+                y: parent.height - 50px;
+                width: parent.width - 16px;
+                compact: root.sidebar-collapsed;
+                label: root.sidebar-collapsed ? "展开侧边栏" : "收起侧边栏";
+                icon: "Sidebar";
+                colors: root.nav-colors;
+                focus-on-pointer: false;
+                activate-on-space: true;
+                hover-changed(hovered) => { sidebar.hover-label("展开侧边栏", self.y, true, hovered); }
+                activate => {
+                    root.sidebar-hint-text = "";
+                    if group-flyout.is-open {
+                        group-flyout.close();
+                    }
+                    root.sidebar-collapsed = !root.sidebar-collapsed;
+                }
+            }
+            Rectangle {
+                x: parent.width - 1px;
+                y: 0px;
+                width: 1px;
+                height: parent.height;
+                background: root.border;
+            }
+
+            group-flyout := PopupWindow {
+                x: root.sidebar-width - 3px;
+                y: root.flyout-install ? install-group.y : modules-group.y;
+                width: 152px;
+                height: 122px;
+                close-policy: close-on-click;
+                Rectangle {
+                    width: parent.width;
+                    height: parent.height;
+                    background: root.surface;
+                    border-color: root.border;
+                    border-width: 1px;
+                    border-radius: 4px;
+                    popup-area := TouchArea {
+                        changed has-hover => { root.flyout-owns-pointer = self.has-hover; }
+                    }
+                    for item[index] in (root.flyout-install ? root.install-routes : root.module-routes) : NavigationRow {
+                        x: 5px;
+                        y: 6px + 37px * index;
+                        width: parent.width - 10px;
+                        submenu: true;
+                        label: item.label;
+                        count: item.route == "TaskMgr" ? root.task-count : 0;
+                        hover-changed(hovered) => { root.flyout-owns-pointer = hovered || popup-area.has-hover; }
+                        selected: root.active-page == item.route;
+                        colors: root.nav-colors;
+                        activate => {
+                            root.action("navigate", item.route);
+                            group-flyout.close();
+                        }
+                    }
+                }
+            }
+        }
+
+        ContentPage {
+            x: sidebar.width;
+            y: 40px;
+            width: parent.width - self.x;
+            height: parent.height - self.y;
+            active-page: root.active-page;
+            dark: root.dark;
+            locked: root.locked;
+            loading: root.loading;
+            home-state: root.home-state;
+            home-emoji-font-family: root.home-emoji-font-family;
+            notice: root.notice;
+            notice-kind: root.notice-kind;
+            query: root.query;
+            categories: root.categories;
+            selected-category: root.selected-category;
+            items: root.items;
+            drives: root.drives;
+            selected-drive: root.selected-drive;
+            usb-write-restriction: root.usb-write-restriction;
+            usb-warning-open: root.dialog-visible && root.warning-dialog;
+            pe-drives: root.pe-drives;
+            selected-pe-drive: root.selected-pe-drive;
+            installed: root.installed;
+            has-update: root.has-update;
+            flow-step: root.flow-step;
+            flow-message: root.flow-message;
+            status-text: root.status-text;
+            progress: root.progress;
+            download-threads: root.download-threads;
+            theme-mode: root.theme-mode;
+            boot-wait: root.boot-wait;
+            boot-wait-visible: root.boot-wait-visible;
+            wallpaper: root.wallpaper;
+            docs-text: root.docs-text;
+            docs-anchor-prefix: root.docs-anchor-prefix;
+            docs-scroll-revision: root.docs-scroll-revision;
+            docs-search-query <=> root.docs-search-query;
+            log-text: root.log-text;
+            client-version: root.client-version;
+            task-count: root.task-count;
+            enabled-count: root.enabled-count;
+            disabled-count: root.disabled-count;
+            action(kind, value) => { root.action(kind, value); }
+            rotate-wallpaper-left(picture) => { root.rotate-wallpaper-left(picture) }
+        }
+
+        if root.sidebar-collapsed && root.sidebar-hint-text != "" : Rectangle {
+            x: root.sidebar-width + (root.sidebar-hint-footer ? 0px : 3px);
+            y: root.sidebar-hint-y;
+            width: label.preferred-width + 24px;
+            height: 36px;
+            background: root.dark ? #c6cacd : #41464c;
+            border-radius: 6px;
+            Path {
+                x: -7px; y: 6px; width: 7px; height: 24px;
+                viewbox-width: 7; viewbox-height: 24;
+                fill: parent.background;
+                commands: "M7 0L6 0C6 4 5 5.5 3 7.5S0 10 0 12S1 14.5 3 16.5S6 20 6 24L7 24Z";
+            }
+            label := Text {
+                text: root.sidebar-hint-text;
+                color: root.dark ? #16161a : white;
+                font-size: 14px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        background: transparent;
+        border-color: root.border;
+        border-width: 1px;
+    }
+
+    notification-card := NotificationCard {
+        visible: root.notifications.length == 0 && root.notification-visible;
+        x: parent.width - self.width - 20px;
+        y: 20px;
+        width: 352px;
+        notice: {
+            id: "",
+            title: root.notification-title,
+            text: root.notification-text,
+            kind: root.notification-kind,
+            duration: root.notification-duration,
+        };
+        dark: root.dark;
+        palette: root.notification-palette;
+        dismissed => { root.action("dismiss-notification", ""); }
+    }
+
+    if root.notifications.length > 0 : VerticalLayout {
+        x: parent.width - self.width - 20px;
+        y: 20px;
+        width: 352px;
+        height: self.preferred-height;
+        spacing: 20px;
+        for notice in root.notifications : NotificationCard {
+            notice: notice;
+            dark: root.dark;
+            palette: root.notification-palette;
+            dismissed => { root.action("dismiss-notification", notice.id); }
+        }
+    }
+
+    modal-keyboard := FocusScope {
+        enabled: root.dialog-visible;
+        visible: root.dialog-visible;
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.action("confirm", "no");
+                return accept;
+            }
+            if event.text == Key.Return && !root.dialog-confirm {
+                root.action("confirm", "yes");
+                return accept;
+            }
+            if root.confirm-layout && (event.text == Key.Tab || event.text == Key.Backtab)
+                && !event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta {
+                let reverse = event.text == Key.Backtab || event.modifiers.shift;
+                if update-cancel.has-focus {
+                    if reverse { update-close.focus-control(); }
+                    else { update-confirm.focus-control(); }
+                } else if update-confirm.has-focus {
+                    if reverse && root.dialog-confirm { update-cancel.focus-control(); }
+                    else { update-close.focus-control(); }
+                } else if update-close.has-focus {
+                    if !reverse && root.dialog-confirm { update-cancel.focus-control(); }
+                    else { update-confirm.focus-control(); }
+                } else if root.dialog-confirm {
+                    update-cancel.focus-control();
+                } else {
+                    update-confirm.focus-control();
+                }
+                return accept;
+            }
+            return reject;
+        }
+        Rectangle {
+            width: parent.width;
+            height: parent.height;
+            background: root.confirm-layout ? #16161a99 : #00000059;
+            TouchArea {
+                width: parent.width;
+                height: parent.height;
+                clicked => {
+                    if root.dialog-confirm { root.action("confirm", "no"); }
+                }
+            }
+        }
+        Rectangle {
+            width: Math.min(448px, root.width - 48px);
+            height: (root.confirm-layout ? 138px : 122px) + message-scroll.height;
+            background: root.confirm-layout && root.dark ? #35363c : root.surface;
+            border-color: root.confirm-layout && root.dark ? #494a4f : root.border;
+            border-width: 1px;
+            border-radius: root.warning-dialog ? 12px : 9px;
+            drop-shadow-blur: 24px;
+            drop-shadow-offset-y: 8px;
+            drop-shadow-color: #0000004d;
+            accessible-role: region;
+            accessible-label: root.dialog-title;
+
+            if root.dialog-confirm : TouchArea {
+                width: parent.width;
+                height: parent.height;
+            }
+            if root.confirm-layout : Icon {
+                x: 25px;
+                y: 25px;
+                width: 24px;
+                height: 24px;
+                kind: root.warning-dialog ? "AlertTriangle" : "HelpCircle";
+                color: root.warning-dialog ? (root.dark ? #ffae43 : #fc8800) : root.primary;
+            }
+            Text {
+                x: root.confirm-layout ? 61px : 24px;
+                y: root.confirm-layout ? 25px : 21px;
+                width: parent.width - self.x - (root.confirm-layout ? 49px : 48px);
+                height: root.confirm-layout ? 24px : 28px;
+                text: root.dialog-title;
+                color: root.ink;
+                font-size: 18px;
+                font-weight: root.confirm-layout ? 600 : 650;
+                overflow: elide;
+                vertical-alignment: center;
+            }
+            update-close := ShellButton {
+                x: parent.width - (root.confirm-layout ? 49px : 45px);
+                y: root.confirm-layout ? 25px : 18px;
+                width: 24px;
+                height: 24px;
+                icon: "Close";
+                accessible-name: "关闭对话框";
+                foreground: root.muted;
+                hover-fill: root.hover-fill;
+                pressed-fill: root.pressed-fill;
+                clicked => { root.action("confirm", "no"); }
+            }
+
+            message-scroll := ScrollView {
+                x: root.confirm-layout ? 61px : 24px;
+                y: root.confirm-layout ? 57px : 58px;
+                width: parent.width - self.x - (root.confirm-layout ? 25px : 24px);
+                property <length> desired-height: root.has-dialog-details
+                    ? description-list.preferred-height : message.preferred-height;
+                height: Math.min(self.desired-height, root.height - 200px);
+                content-height: self.desired-height;
+                description-list := DialogDescriptions {
+                    x: 0px;
+                    y: 0px;
+                    width: message-scroll.visible-width;
+                    height: self.preferred-height;
+                    visible: root.has-dialog-details;
+                    fields: root.dialog-details;
+                    notes: root.dialog-notes;
+                    follow-link(link) => { root.action("open-link", link); }
+                    ink: root.ink;
+                    label-ink: root.dark ? #f9f9f999 : #1c1f2399;
+                    accent: root.highlight;
+                }
+                message := Text {
+                    visible: !root.has-dialog-details;
+                    x: 0px;
+                    y: 0px;
+                    width: message-scroll.visible-width;
+                    text: root.dialog-text;
+                    color: root.ink;
+                    font-size: 14px;
+                    line-height-factor: root.warning-dialog ? 1.2 : 1;
+                    wrap: word-wrap;
+                }
+            }
+            update-cancel := ShellButton {
+                visible: root.dialog-confirm;
+                enabled: root.dialog-confirm;
+                x: root.confirm-layout ? parent.width - 25px - 52px - 12px - self.width
+                    : parent.width - 24px - 60px - 8px - self.width;
+                y: parent.height - (root.confirm-layout ? 57px : 54px);
+                width: root.confirm-layout ? 52px : 60px;
+                height: 32px;
+                label: "取消";
+                foreground: root.ink;
+                normal-fill: root.confirm-layout && root.dark ? #ffffff1f : root.control-fill;
+                hover-fill: root.hover-fill;
+                pressed-fill: root.pressed-fill;
+                clicked => { root.action("confirm", "no"); }
+            }
+            update-confirm := ShellButton {
+                x: parent.width - (root.confirm-layout ? 25px : 24px) - self.width;
+                y: parent.height - (root.confirm-layout ? 57px : 54px);
+                width: root.confirm-layout ? 52px : 60px;
+                height: 32px;
+                label: "确定";
+                foreground: root.confirm-layout ? #ffffff : root.primary-ink;
+                normal-fill: root.primary;
+                hover-fill: root.dark ? #77bcff : #1374ff;
+                pressed-fill: root.dark ? #388fe6 : #0058e6;
+                clicked => { root.action("confirm", "yes"); }
+            }
+        }
+    }
+
+    if root.choose-pe-drive : PeDrivePicker {
+        dark: root.dark;
+        drives: root.pe-drives;
+        selected-drive: root.selected-pe-drive;
+        selected(id) => { root.action("select-pe-drive", id); }
+        cancelled => { root.action("cancel-pe-drive-choice", ""); }
+    }
+
+    TouchArea {
+        enabled: root.frame-resize-cursor != MouseCursor.default;
+        mouse-cursor: root.frame-resize-cursor;
+    }
+}

@@ -1,0 +1,30 @@
+# HotPE Client
+# 介绍
+
+此仓库为HotPE的聚合客户端
+
+![Electron](https://img.shields.io/badge/Electron-191970?style=for-the-badge&logo=Electron&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-%23323330.svg?style=for-the-badge&logo=TypeScript&logoColor=%23F7DF1E)
+![Vite](https://img.shields.io/badge/Vite-%2335495e.svg?style=for-the-badge&logo=Vite&logoColor=%916CFE)
+![React](https://img.shields.io/badge/React-%2335495e.svg?style=for-the-badge&logo=React&logoColor=%234FC08D)
+![Semi Design](https://img.shields.io/badge/-SemiDesign-%230170FE?style=for-the-badge&logo=Semi-Design&logoColor=white)
+
+![image](https://github.com/VirtualHotBar/HotPE_Client/assets/96966978/da49f6d9-edf9-45a8-9f8c-9233412d63a9)
+
+
+
+# 使用
+包管理器：bun
+## 开发服务器
+```batch
+bun run start 
+```
+
+## 构建
+直接输出二进制可执行文件
+```batch
+bun run make
+```
+
+## 许可证
+HotPE Client的自编代码基于Apache 2.0许可证开源。

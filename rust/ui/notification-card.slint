@@ -1,0 +1,117 @@
+import { Icon } from "shell-icons.slint";
+import { ShellButton } from "shell-controls.slint";
+
+export struct UiNotification {
+    id: string,
+    title: string,
+    text: string,
+    kind: string,
+    duration: int,
+}
+
+export struct NotificationPalette {
+    ink: color,
+    muted: color,
+    accent: color,
+    hover: color,
+    pressed: color,
+}
+
+export component NotificationCard inherits TouchArea {
+    in property <UiNotification> notice;
+    in property <NotificationPalette> palette;
+    in property <bool> dark;
+    callback dismissed();
+
+    height: 38px + (root.notice.title != "" ? 24px : 0px) + details.preferred-height;
+
+    timeout := Timer {
+        running: root.visible && root.notice.duration > 0 && !root.has-hover;
+        interval: Math.max(root.notice.duration, 1) * 1s;
+        triggered => {
+            if self.running { root.dismissed(); }
+        }
+    }
+
+    public function restart-timeout() {
+        if timeout.running { timeout.restart(); }
+    }
+
+    changed notice => { root.restart-timeout(); }
+
+    accessible-role: region;
+    accessible-label: root.notice.title == "" ? root.notice.text : root.notice.title;
+
+    pointer-event(event) => {
+        if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+            notification-focus.clear-previous-focus();
+        }
+    }
+
+    Rectangle {
+        background: root.dark ? #43444a : white;
+        border-color: root.dark ? #56575c : white;
+        border-width: 1px;
+        border-radius: 6px;
+        drop-shadow-blur: 12px;
+        drop-shadow-offset-y: 4px;
+        drop-shadow-color: #00000033;
+    }
+    notification-focus := FocusScope {
+        focus-on-click: false;
+        focus-on-tab-navigation: false;
+
+        function clear-previous-focus() {
+            self.focus();
+            self.clear-focus();
+        }
+    }
+    Icon {
+        x: 20px;
+        y: 16px;
+        width: root.notice.kind == "error" ? 20px : 18px;
+        height: self.width;
+        kind: root.notice.kind == "success" ? "TickCircle"
+            : root.notice.kind == "warning" ? "AlertTriangle"
+            : root.notice.kind == "error" ? "AlertCircle" : "InfoCircle";
+        color: root.notice.kind == "success" ? (root.dark ? #5dc264 : #3bb346)
+            : root.notice.kind == "error" ? (root.dark ? #fc725a : #f93920)
+            : root.notice.kind == "warning" ? #f4a91f : root.palette.accent;
+    }
+    if root.notice.title != "" : Text {
+        x: 56px;
+        y: 14px;
+        width: parent.width - 96px;
+        height: 24px;
+        text: root.notice.title;
+        color: root.palette.ink;
+        font-size: 16px;
+        font-weight: 600;
+        overflow: elide;
+        vertical-alignment: center;
+    }
+    details := Text {
+        x: 56px;
+        y: root.notice.title != "" ? 42px : 16px;
+        width: parent.width - 96px;
+        text: root.notice.text;
+        color: root.palette.ink;
+        font-size: 14px;
+        wrap: word-wrap;
+    }
+    ShellButton {
+        x: parent.width - 32px;
+        y: 10px;
+        width: 24px;
+        height: 24px;
+        icon: "Close";
+        accessible-name: "关闭通知";
+        foreground: root.palette.muted;
+        hover-fill: root.palette.hover;
+        pressed-fill: root.palette.pressed;
+        clicked => {
+            notification-focus.clear-previous-focus();
+            root.dismissed();
+        }
+    }
+}

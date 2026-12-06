@@ -1,0 +1,1894 @@
+import { ListView, ScrollView } from "std-widgets.slint";
+import { PageButton, PageColors, PageNumberInput, PageSection, PageSelect, UiOption, UiRow } from "page-controls.slint";
+import { PageIllustration } from "page-illustrations.slint";
+import { Icon } from "shell-icons.slint";
+import { WallpaperPreview } from "wallpaper-preview.slint";
+
+export { UiOption, UiRow }
+
+component PageSurface inherits Rectangle {
+    in property <bool> dark;
+    out property <PageColors> colors: {
+        canvas: root.dark ? #16161a : #ffffff,
+        panel: root.dark ? #232429 : #f6f7f8,
+        card: root.dark ? #292a2e : #ffffff,
+        text: root.dark ? #f9f9f9 : #1c1f23,
+        secondary: root.dark ? #cbcbcc : #51545a,
+        border: root.dark ? #343539 : #e8e8ea,
+        button: root.dark ? #323235 : #f0f0f1,
+        raised: root.dark ? #35363c : #f6f7f8,
+        raised-button: root.dark ? #4d4e53 : #ebecf0,
+        illustration: root.dark ? #40b4f3 : #0077b0,
+        hover: root.dark ? #3a3d43 : #e7e8ea,
+        accent: root.dark ? #54a9ff : #0064fa,
+        selected: root.dark ? #2d3f54 : #e8f3ff,
+        danger: root.dark ? #fc725a : #d52515,
+        warning: root.dark ? #ffad55 : #9f5300,
+        banner: root.dark ? #25354b : #e9f4ff,
+    };
+}
+
+export component PeDrivePicker inherits PageSurface {
+    in property <[UiOption]> drives;
+    in property <string> selected-drive;
+    private property <string> draft-drive: root.selected-drive;
+    callback selected(string);
+    callback cancelled();
+
+    background: #16161a99;
+    accessible-role: AccessibleRole.region;
+    accessible-label: "检测到安装了多个HotPE";
+
+    init => { drive-select.focus-control(); }
+
+    function cycle-focus() {
+        if drive-select.has-focus && confirm.enabled {
+            confirm.focus-control();
+        } else {
+            drive-select.focus-control();
+        }
+    }
+
+    FocusScope {
+        focus-on-tab-navigation: false;
+        focus-on-click: false;
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.cancelled();
+                return accept;
+            }
+            if (event.text == Key.Tab || event.text == Key.Backtab)
+                && !event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta {
+                root.cycle-focus();
+                return accept;
+            }
+            reject
+        }
+        TouchArea { }
+        Rectangle {
+            width: min(448px, parent.width - 32px);
+            height: 218px;
+            background: root.dark ? root.colors.raised : white;
+            border-width: 1px;
+            border-color: root.dark ? #ffffff14 : #1c1f2314;
+            border-radius: 12px;
+            drop-shadow-color: #00000033;
+            drop-shadow-blur: 16px;
+            drop-shadow-offset-y: 6px;
+            Icon {
+                x: 25px; y: 25px; width: 24px; height: 24px;
+                kind: "HelpCircle"; color: root.colors.accent;
+            }
+            Text {
+                x: 61px; y: 25px; width: parent.width - 86px; height: 24px;
+                text: "检测到安装了多个HotPE"; color: root.colors.text;
+                font-size: 18px; font-weight: 600; vertical-alignment: center; overflow: elide;
+            }
+            Text {
+                x: 61px; y: 71px; width: parent.width - 86px; height: 20px;
+                text: "请选择要操作的HotPE安装："; color: root.colors.text;
+                font-size: 14px; vertical-alignment: center; overflow: elide;
+            }
+            drive-select := PageSelect {
+                x: 61px; y: 105px; width: parent.width - 86px; colors: root.colors;
+                viewport-bottom: root.absolute-position.y + root.height;
+                background: root.dark ? root.colors.raised-button : #f4f5f5;
+                options: root.drives;
+                value: root.draft-drive;
+                placeholder: "请选择要操作的HotPE安装";
+                shorten-drive-roots: true;
+                selected(id) => { root.draft-drive = id; }
+                popup-tab => { root.cycle-focus(); true }
+            }
+            confirm := PageButton {
+                x: parent.width - self.width - 25px; y: 161px; width: 52px;
+                colors: root.colors; label: "确定"; tone: "solid";
+                enabled: root.draft-drive != "";
+                clicked => { root.selected(root.draft-drive); }
+            }
+        }
+    }
+}
+
+component HomePage inherits Rectangle {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <string> emoji-font-family;
+    in property <string> state-name;
+    in property <string> notice;
+    in property <string> notice-kind;
+    in property <string> status-text;
+    in property <float> progress;
+    in property <bool> locked;
+    callback action(string, string);
+
+    private property <length> notice-offset: root.notice == "" ? 0px : notice-banner.height + 6px;
+    // The Latin speed(downloaded\total,eta) caption takes five fewer pixels in the legacy layout.
+    private property <length> progress-caption-y: root.status-text.ends-with(")")
+        && root.status-text.replace-all("\\", "") != root.status-text ? 312px : 317px;
+
+    Text {
+        x: 24px;
+        y: 49px;
+        text: "欢迎使用HotPE客户端！";
+        font-size: 24px;
+        font-weight: 700;
+        color: root.colors.text;
+    }
+    notice-banner := Rectangle {
+        x: 24px;
+        y: 82px;
+        width: parent.width - 48px;
+        height: max(38px, notice-copy.preferred-height + 18px);
+        visible: root.notice != "";
+        background: root.notice-kind == "warning" ? (root.dark ? #ffae4333 : #fff8ea)
+            : root.notice-kind == "success" ? (root.dark ? #5dc26433 : #ecf7ec)
+            : root.notice-kind == "danger" ? (root.dark ? #fc725a33 : #fef2ed)
+            : root.colors.banner;
+        border-radius: 3px;
+        Icon {
+            x: 10px;
+            y: (parent.height - self.height) / 2;
+            width: 18px;
+            height: 18px;
+            kind: root.notice-kind == "warning" || root.notice-kind == "danger" ? "AlertTriangle"
+                : root.notice-kind == "success" ? "TickCircle" : "InfoCircle";
+            color: root.notice-kind == "warning" ? root.colors.warning
+                : root.notice-kind == "danger" ? root.colors.danger : root.colors.accent;
+        }
+        notice-copy := Text {
+            x: 38px;
+            width: parent.width - 93px;
+            height: 100%;
+            text: root.notice;
+            wrap: word-wrap;
+            line-height-factor: 1.2;
+            vertical-alignment: center;
+            font-size: 14px;
+            color: root.colors.text;
+            Tooltip { text: @markdown("\{root.notice}"); }
+        }
+        close := FocusScope {
+            x: parent.width - 33px;
+            width: 30px;
+            height: 100%;
+            accessible-role: AccessibleRole.button;
+            accessible-label: "关闭公告";
+            accessible-action-default => { root.action("dismiss-notice", ""); }
+            key-pressed(event) => {
+                if event.text == Key.Return || event.text == " " { root.action("dismiss-notice", ""); return accept; }
+                reject
+            }
+            Icon { width: 15px; height: 15px; kind: "Close"; color: root.colors.secondary; }
+            TouchArea {
+                mouse-cursor: MouseCursor.pointer;
+                clicked => { root.action("dismiss-notice", ""); }
+            }
+        }
+    }
+    if root.progress < 0 : Text {
+        x: 0px;
+        y: 185px + root.notice-offset;
+        width: 100%;
+        height: 101px;
+        text: root.state-name == "ready" ? "😊" : root.state-name == "noSetup" ? "🤔" : "😶";
+        font-family: root.emoji-font-family;
+        font-size: Platform.os == OperatingSystemType.windows ? 80px : 74px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    if root.progress >= 0 : PageIllustration {
+        x: (parent.width - self.width) / 2;
+        y: 199px + root.notice-offset;
+        kind: "download";
+        ink: #4a90e2;
+    }
+    home-message := Text {
+        x: 24px;
+        y: (root.progress >= 0 ? root.progress-caption-y : 309px) + root.notice-offset;
+        width: parent.width - 48px;
+        text: root.progress >= 0 ? root.status-text
+            : root.state-name == "ready" ? "你的HotPE已准备就绪,你可以进行更改"
+            : root.state-name == "noSetup" ? "现在并未检测到有HotPE的安装,请插入已安装的U盘或开始安装"
+            : "未检测到HotPE的相关文件,需要下载,以便安装";
+        font-size: 18.72px;
+        font-weight: 700;
+        color: root.colors.text;
+        horizontal-alignment: center;
+        wrap: word-wrap;
+    }
+    if root.progress < 0 : HorizontalLayout {
+        x: -4px;
+        y: max(349px + root.notice-offset, home-message.y + home-message.preferred-height + 8px);
+        width: 100%;
+        height: 32px;
+        alignment: center;
+        spacing: 8px;
+        if root.state-name == "ready" : PageButton {
+            label: "模块下载"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("navigate", "HPMDl"); }
+        }
+        if root.state-name == "ready" : PageButton {
+            label: "模块管理"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("navigate", "HPMMgr"); }
+        }
+        if root.state-name == "ready" : PageButton {
+            label: "PE设置"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("navigate", "Setting"); }
+        }
+        if root.state-name == "noSetup" : PageButton {
+            label: "安装到系统"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("navigate", "SetupToSys"); }
+        }
+        if root.state-name == "noSetup" : PageButton {
+            label: "安装到U盘"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("navigate", "SetupToUDisk"); }
+        }
+        if root.state-name == "noSetup" : PageButton {
+            label: "生成ISO镜像"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("navigate", "MakeISO"); }
+        }
+        if root.state-name != "ready" && root.state-name != "noSetup" : PageButton {
+            label: "开始下载"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("download-pe", ""); }
+        }
+    }
+    if root.progress >= 0 : Rectangle {
+        x: 124px;
+        y: home-message.y + home-message.preferred-height + 11px;
+        width: parent.width - 248px;
+        height: 19px;
+        accessible-role: AccessibleRole.progress-indicator;
+        accessible-label: "下载进度";
+        accessible-value: "\{round(root.progress)}%";
+        Rectangle {
+            x: 0px;
+            y: 7px;
+            width: parent.width - 61px;
+            height: 4px;
+            border-radius: 3px;
+            background: root.dark ? root.colors.button : #f4f5f5;
+            Rectangle {
+                x: 0px;
+                width: parent.width * clamp(root.progress / 100, 0, 1);
+                height: parent.height;
+                border-radius: 3px;
+                background: root.dark ? #5dc264 : #3bb346;
+            }
+        }
+        Text {
+            x: parent.width - self.width;
+            width: 45px;
+            text: "\{round(root.progress)}%";
+            height: parent.height;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            color: root.colors.text;
+            font-size: 16px;
+            font-weight: 600;
+        }
+    }
+}
+
+component InstallStep inherits Rectangle {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <int> index;
+    in property <int> current;
+    in property <string> title;
+    in property <string> description;
+
+    private property <bool> complete: root.index < root.current;
+    private property <bool> active: root.index == root.current;
+    private property <color> complete-ink: root.dark ? #5dc264 : #3bb346;
+    private property <color> muted-ink: root.colors.text.with-alpha(root.dark ? 0.6 : 0.62);
+
+    height: 72px;
+    border-radius: 6px;
+    background: !root.active ? transparent
+        : root.dark ? root.colors.accent.with-alpha(0.20) : #eaf5ff;
+    if root.complete : Icon {
+        x: 17px; y: 13px; width: 24px; height: 24px;
+        kind: "TickCircle"; color: root.complete-ink;
+    }
+    if !root.complete : Rectangle {
+        x: 17px; y: 13px; width: 24px; height: 24px;
+        border-radius: 12px;
+        background: root.active ? root.colors.accent : root.muted-ink;
+        Text {
+            width: 100%; height: 100%;
+            text: "\{root.index + 1}";
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+    Text {
+        x: 57px; y: 13px; width: parent.width - 74px; height: 24px;
+        text: root.title;
+        color: root.complete ? root.complete-ink : root.active ? root.colors.accent : root.colors.text;
+        font-size: 18px;
+        font-weight: 600;
+        overflow: elide;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    Text {
+        x: 57px; y: 37px; width: parent.width - 74px; height: 20px;
+        text: root.description;
+        font-size: 14px;
+        overflow: elide;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        color: root.muted-ink;
+    }
+}
+
+component FadingSpinner inherits Path {
+    in property <color> ink;
+    private property <angle> turn: mod(animation-tick(), 600ms) / 600ms * 360deg;
+
+    width: 32px;
+    height: 32px;
+    viewbox-width: 36;
+    viewbox-height: 36;
+    stroke-width: root.width * 4 / 36;
+    stroke-line-cap: round;
+    stroke: @linear-gradient(root.turn + 90deg,
+        root.ink.with-alpha(0) 0%, root.ink.with-alpha(0.5) 40%, root.ink 100%);
+
+    // Semi UI's fading progress arc. See SEMI-ICONS-LICENSE.txt.
+    MoveTo {
+        x: 18 + 16 * cos(root.turn);
+        y: 18 + 16 * sin(root.turn);
+    }
+    ArcTo {
+        radius-x: 16;
+        radius-y: 16;
+        sweep: false;
+        x: 18 + 16 * cos(root.turn - 154.2deg);
+        y: 18 + 16 * sin(root.turn - 154.2deg);
+    }
+}
+
+component InstallPage inherits Rectangle {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <string> route;
+    in property <[UiOption]> drives;
+    in property <string> selected-drive;
+    in property <string> usb-write-restriction;
+    in property <bool> usb-warning-open;
+    in property <bool> installed;
+    in property <bool> has-update;
+    in property <bool> locked;
+    in property <int> flow-step;
+    in property <string> flow-message;
+    callback action(string, string);
+
+    private property <bool> usb: root.route == "SetupToUDisk";
+    private property <bool> iso: root.route == "MakeISO";
+    private property <bool> system-installed: root.route == "SetupToSys" && root.installed;
+    private property <bool> show-steps: root.flow-step >= 0 && !root.iso;
+    private property <bool> usb-can-write: !root.locked && root.usb-write-restriction == "";
+    private property <color> disabled-ink: root.colors.text.with-alpha(0.35);
+    private property <color> usb-disabled-button: root.dark ? root.colors.button : #f4f5f5;
+
+    if root.flow-step == -1 : PageIllustration {
+        x: (parent.width - self.width) / 2;
+        y: 100px;
+        kind: root.usb ? "usb" : root.iso ? "disc" : root.system-installed ? "installed" : "windows";
+        ink: root.colors.illustration;
+    }
+    if root.flow-step == -1 : Text {
+        x: 0px;
+        y: 219px;
+        width: 100%;
+        height: 30px;
+        text: root.usb ? "安装到U盘" : root.iso ? "生成ISO镜像"
+            : root.system-installed ? "已安装到系统" : "安装到系统";
+        font-size: 24px;
+        font-weight: 700;
+        color: root.colors.text;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    if root.flow-step == -1 : Text {
+        x: 20px;
+        y: 271px;
+        width: parent.width - 40px;
+        height: 24px;
+        text: root.usb ? "将HotPE安装到U盘中，随身携带" : root.iso ? "生成HotPE的ISO镜像文件，用于刻录光盘或写入U盘"
+            : root.system-installed ? "你已将HotPE安装到系统中，你可以进行" : "将HotPE安装到本地的硬盘中，方便日常维护使用";
+        font-size: 18.72px;
+        font-weight: 700;
+        color: root.colors.secondary;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    if root.flow-step == -1 && root.usb : HorizontalLayout {
+        x: 0px;
+        y: 315px;
+        width: 100%;
+        height: 32px;
+        alignment: center;
+        spacing: root.locked ? 0px : 8px;
+        PageSelect {
+            width: min(400px, root.width - 75px);
+            colors: root.colors;
+            viewport-bottom: root.absolute-position.y + root.height;
+            options: root.drives;
+            value: root.selected-drive;
+            placeholder: "请插入U盘";
+            enabled: !root.locked;
+            disabled-fill: (root.dark ? #e6e8ea : #2e3238).with-alpha(0.04);
+            selected(id) => { root.action("select-drive", id); }
+        }
+        if root.locked : Rectangle {
+            width: 20px;
+            height: 32px;
+            FadingSpinner { y: 1px; width: 20px; height: 20px; ink: root.colors.accent; }
+        }
+        if !root.locked : Rectangle {
+            width: 32px;
+            height: 32px;
+            PageButton {
+                width: 32px; height: 32px;
+                colors: root.colors;
+                accessible-label: "刷新";
+                clicked => { root.action("refresh-disks", ""); }
+            }
+            Icon { width: 16px; height: 16px; kind: "Refresh"; color: root.colors.accent; }
+            Tooltip { text: @markdown("刷新"); }
+        }
+    }
+    if root.flow-step == -1 : HorizontalLayout {
+        x: 0px;
+        y: root.usb ? 366px : 315px;
+        width: 100%;
+        height: 32px;
+        alignment: center;
+        spacing: 8px;
+        if root.usb && root.selected-drive != "" && !root.installed : PageButton {
+            label: "开始安装"; colors: root.colors; tone: "solid"; enabled: root.usb-can-write;
+            control-fill: !root.usb-can-write ? (root.dark ? #2e3238 : #e6e8ea) : root.colors.button;
+            disabled-ink: root.disabled-ink;
+            confirmation-open: root.usb-warning-open;
+            clicked => { root.action("install-usb", root.selected-drive); }
+        }
+        if root.usb && root.selected-drive != "" && root.installed && root.has-update : PageButton {
+            label: "免格更新"; colors: root.colors; enabled: root.usb-can-write;
+            control-fill: !root.usb-can-write ? root.usb-disabled-button : root.colors.button;
+            disabled-ink: root.disabled-ink;
+            clicked => { root.action("update-usb", root.selected-drive); }
+        }
+        if root.usb && root.selected-drive != "" && root.installed : PageButton {
+            label: "还原U盘"; colors: root.colors; tone: "danger"; enabled: root.usb-can-write;
+            control-fill: !root.usb-can-write ? root.usb-disabled-button : root.colors.button;
+            disabled-ink: root.disabled-ink;
+            confirmation-open: root.usb-warning-open;
+            clicked => { root.action("restore-usb", root.selected-drive); }
+        }
+        if root.iso : PageButton {
+            label: "开始生成"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("export-iso", ""); }
+        }
+        if !root.usb && !root.iso && !root.system-installed : PageButton {
+            label: "开始安装"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("install-system", ""); }
+        }
+        if root.system-installed && root.has-update : PageButton {
+            label: "更新"; colors: root.colors; enabled: !root.locked;
+            clicked => { root.action("update-system", ""); }
+        }
+        if root.system-installed : PageButton {
+            label: "卸载"; colors: root.colors; tone: "danger"; enabled: !root.locked;
+            clicked => { root.action("uninstall-system", ""); }
+        }
+    }
+    if root.usb && root.flow-step == -1 && root.usb-write-restriction != "" : Text {
+        x: 20px;
+        y: 410px;
+        width: parent.width - 40px;
+        text: root.usb-write-restriction;
+        color: root.colors.warning;
+        font-size: 14px;
+        horizontal-alignment: center;
+    }
+    if root.show-steps : HorizontalLayout {
+        x: (parent.width - 1px - self.width) / 2;
+        y: 30px;
+        width: min(700px, parent.width - 1px);
+        height: 72px;
+        padding-right: 16px;
+        spacing: 16px;
+        InstallStep {
+            horizontal-stretch: 1; colors: root.colors; dark: root.dark; current: root.flow-step;
+            title: "解压"; description: "解压HotPE的相关文件";
+        }
+        InstallStep {
+            horizontal-stretch: 1; colors: root.colors; dark: root.dark; index: 1; current: root.flow-step;
+            title: root.usb ? "制作" : "复制";
+            description: root.usb ? "分区并写入文件和引导" : "复制相关文件";
+        }
+        InstallStep {
+            horizontal-stretch: 1; colors: root.colors; dark: root.dark; index: 2; current: root.flow-step;
+            title: root.usb ? "清理" : "注册";
+            description: root.usb ? "清理临时文件" : "添加启动选项";
+        }
+    }
+    if root.flow-step != -1 : Rectangle {
+        x: 0px;
+        y: root.show-steps ? 192px : root.iso || root.usb ? 190px : 184px;
+        width: 100%;
+        height: 82px;
+        FadingSpinner {
+            x: (parent.width - self.width) / 2;
+            y: 0px;
+            ink: root.colors.accent;
+        }
+        Text {
+            x: 16px;
+            y: 57px;
+            width: parent.width - 32px;
+            height: max(27px, self.preferred-height);
+            text: !root.usb && !root.iso && root.flow-step == -2 && root.flow-message == ""
+                ? "正在卸载..." : root.flow-message;
+            font-size: 18.72px;
+            font-weight: 700;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            color: root.colors.text;
+        }
+    }
+}
+
+component CategoryEntry inherits Rectangle {
+    in property <PageColors> colors;
+    in property <string> label;
+    in property <bool> selected;
+    in property <bool> catalog-navigation;
+    in property <color> focus-color;
+    callback clicked();
+
+    private property <bool> pointer-focused;
+    height: 36px;
+    border-radius: 3px;
+    border-width: root.catalog-navigation && keys.has-focus && !root.pointer-focused ? 2px : 0px;
+    border-color: root.focus-color;
+    background: root.selected ? root.colors.selected : area.has-hover ? root.colors.hover : transparent;
+    Text {
+        x: 12px;
+        width: parent.width - 24px;
+        height: parent.height;
+        text: root.label;
+        color: root.colors.text;
+        font-size: 14px;
+        font-weight: 600;
+        overflow: elide;
+        vertical-alignment: center;
+        Tooltip { text: @markdown("\{root.label}"); }
+    }
+    accessible-role: AccessibleRole.button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+    keys := FocusScope {
+        focus-lost(reason) => { root.pointer-focused = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return || (!root.catalog-navigation && event.text == " ") {
+                root.pointer-focused = false;
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+        area := TouchArea {
+            mouse-cursor: MouseCursor.pointer;
+            clicked => {
+                keys.focus();
+                root.pointer-focused = true;
+                root.clicked();
+            }
+        }
+    }
+}
+
+component HpmElidedText inherits Text {
+    in property <bool> dark;
+
+    overflow: elide;
+
+    if root.overflow == TextOverflow.elide && root.preferred-width > root.width : Tooltip {
+        Rectangle {
+            width: min(240px, root.preferred-width + 24px);
+            height: full-text.preferred-height + 16px;
+            border-radius: 6px;
+            background: root.dark ? #c6cacd : #41464c;
+            full-text := Text {
+                x: 12px;
+                y: 8px;
+                width: parent.width - 24px;
+                text: root.text;
+                color: root.dark ? #16161a : white;
+                font-size: 14px;
+                wrap: word-wrap;
+                line-height-factor: 20px / max(1px, self.font-metrics.ascent - self.font-metrics.descent);
+            }
+        }
+    }
+}
+
+component HpmDownloadPage inherits Rectangle {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <[UiOption]> categories;
+    in property <string> selected-category;
+    in property <[UiRow]> items;
+    callback action(string, string);
+
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: 120px;
+        height: 100%;
+        background: root.colors.panel;
+        Rectangle { x: parent.width - 1px; y: 0px; width: 1px; height: 100%; background: root.colors.border; }
+        ListView {
+            x: 8px;
+            y: 12px;
+            width: parent.width - 17px;
+            height: parent.height - 16px;
+            for category in root.categories : Rectangle {
+                height: 44px;
+                CategoryEntry {
+                    y: 0px;
+                    colors: root.colors;
+                    catalog-navigation: true;
+                    focus-color: root.dark ? root.colors.accent.with-alpha(0.4) : #98cdfd;
+                    label: category.label;
+                    selected: category.id == root.selected-category;
+                    clicked => { root.action("select-category", category.id); }
+                }
+            }
+        }
+    }
+    ListView {
+        x: 120px;
+        y: 0px;
+        width: parent.width - 120px;
+        height: 100%;
+        for item in root.items : Rectangle {
+            height: 70px;
+            border-width: 1px;
+            border-color: root.colors.border;
+            HpmElidedText {
+                x: 10px;
+                y: 10px;
+                width: min(self.preferred-width, (parent.width - 115px) * 0.56);
+                text: item.title;
+                font-size: 16px;
+                font-weight: 700;
+                color: root.colors.text;
+                dark: root.dark;
+            }
+            HpmElidedText {
+                x: 20px + min(title-size.preferred-width, (parent.width - 115px) * 0.56);
+                y: 10px;
+                width: parent.width - self.x - 83px;
+                text: item.detail;
+                font-size: 14px;
+                color: root.colors.secondary;
+                dark: root.dark;
+            }
+            title-size := Text { visible: false; text: item.title; font-size: 16px; font-weight: 700; }
+            HpmElidedText {
+                x: 10px;
+                y: 35px;
+                width: parent.width - 100px;
+                text: item.description;
+                font-size: 14px;
+                color: root.colors.text;
+                dark: root.dark;
+            }
+            if item.action != "" : PageButton {
+                x: parent.width - self.width - 21px;
+                y: 20px;
+                label: item.action;
+                colors: root.colors;
+                control-fill: root.dark ? root.colors.button : #f4f5f5;
+                clicked => { root.action("hpm-action", item.id); }
+            }
+            if item.action == "" && item.progress >= 0 : Rectangle {
+                x: parent.width - 76px;
+                y: 13.5px;
+                width: 55px;
+                height: 39px;
+                FadingSpinner {
+                    x: (parent.width - self.width) / 2;
+                    y: 0px;
+                    width: 20px; height: 20px;
+                    ink: root.colors.accent;
+                }
+                Text {
+                    x: 0px; y: 20px; width: 100%; height: 19px;
+                    text: "\{round(item.progress)}%";
+                    color: root.colors.accent;
+                    font-size: 16px;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            if item.action == "" && item.progress < 0 && item.status != "" : Text {
+                x: parent.width - 83px;
+                y: 23px;
+                width: 55px;
+                height: 20px;
+                text: item.status;
+                color: item.status == "出错" ? (root.dark ? root.colors.danger : #f93920) : root.colors.text;
+                font-size: 14px;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+component HpmCard inherits Rectangle {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <UiRow> item;
+    in property <bool> task;
+    callback action(string, string);
+
+    private property <bool> preinstalled: !root.task && root.item.status == "预装";
+    private property <bool> wrap-status: root.task && root.item.progress >= 0;
+    private property <length> title-line-height: 20px;
+    private property <length> badge-width: 40px;
+    private property <length> badge-gap: 4px;
+    private property <length> title-end-x;
+    private property <length> title-end-y;
+    private property <bool> badge-wraps: root.preinstalled
+        && root.title-end-x + root.badge-gap + root.badge-width > module-title.width;
+    private property <length> extra-title-height: root.title-line-height
+        * (max(0, round(module-title.preferred-height / root.title-line-height) - 1) + (root.badge-wraps ? 1 : 0));
+    private property <length> extra-status-height: root.wrap-status
+        ? root.title-line-height * max(0, round(module-status.preferred-height / root.title-line-height) - 1) : 0px;
+
+    height: 66px + root.extra-title-height + root.extra-status-height;
+    border-width: 1px;
+    border-color: root.colors.border;
+    border-radius: 3px;
+    background: root.colors.raised;
+    module-title := HpmElidedText {
+        x: root.task ? 20px : 21px;
+        y: root.task ? 11px : 12px;
+        width: parent.width - (root.task ? 174px : 197px);
+        height: self.preferred-height;
+        text: root.item.title;
+        font-size: 14px;
+        font-weight: 600;
+        wrap: word-wrap;
+        overflow: clip;
+        line-height-factor: root.task && self.preferred-width <= self.width ? 1
+            : root.title-line-height / max(1px, self.font-metrics.ascent - self.font-metrics.descent);
+        color: root.colors.text;
+        dark: root.dark;
+    }
+    if root.preinstalled && root.visible : TextInput {
+        // Use the text engine's last-line position for the inline badge.
+        width: module-title.width;
+        height: module-title.height;
+        text: module-title.text;
+        font-size: module-title.font-size;
+        font-weight: module-title.font-weight;
+        line-height-factor: module-title.line-height-factor;
+        wrap: module-title.wrap;
+        single-line: false;
+        read-only: true;
+        enabled: false;
+        visible: false;
+        accessible-role: AccessibleRole.none;
+
+        init => { self.select-all(); }
+        changed width => { self.select-all(); }
+        changed text => { self.select-all(); }
+        cursor-position-changed(position) => {
+            root.title-end-x = position.x;
+            root.title-end-y = position.y;
+        }
+    }
+    if root.preinstalled : Rectangle {
+        x: module-title.x + (root.badge-wraps ? 0px : root.title-end-x + root.badge-gap);
+        y: module-title.y + 1px + root.title-end-y + (root.badge-wraps ? root.title-line-height : 0px);
+        width: root.badge-width;
+        height: root.title-line-height;
+        border-radius: 3px;
+        background: root.colors.selected;
+        Text {
+            text: "预装"; color: root.colors.accent; font-size: 12px;
+            vertical-alignment: center; horizontal-alignment: center;
+        }
+    }
+    module-status := HpmElidedText {
+        x: root.task ? 20px : 21px;
+        y: 32px + root.extra-title-height;
+        width: parent.width - 174px;
+        text: root.task ? (root.item.status == "" ? root.item.detail : root.item.status) : root.item.detail;
+        font-size: 14px;
+        wrap: root.wrap-status ? word-wrap : no-wrap;
+        overflow: root.wrap-status ? clip : elide;
+        line-height-factor: root.wrap-status && self.preferred-width > self.width
+            ? root.title-line-height / max(1px, self.font-metrics.ascent - self.font-metrics.descent) : 1;
+        color: root.colors.secondary;
+        dark: root.dark;
+    }
+    HorizontalLayout {
+        x: parent.width - 180px;
+        y: 13px;
+        width: 148px;
+        height: 32px;
+        spacing: 8px;
+        alignment: end;
+        if root.item.action != "" : PageButton {
+            colors: root.colors;
+            control-fill: root.colors.raised-button;
+            label: root.item.action;
+            tone: !root.task && root.item.enabled ? "warning" : "primary";
+            clicked => { root.action("hpm-action", root.item.id); }
+        }
+        if root.item.auxiliary != "" : PageButton {
+            colors: root.colors;
+            control-fill: root.colors.raised-button;
+            label: root.item.auxiliary;
+            tone: "danger";
+            clicked => { root.action("hpm-aux", root.item.id); }
+        }
+    }
+}
+
+component HpmManagePage inherits ScrollView {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <[UiRow]> items;
+    in property <int> enabled-count;
+    in property <int> disabled-count;
+    callback action(string, string);
+
+    content-height: management-list.preferred-height;
+    management-list := VerticalLayout {
+        x: 0px;
+        y: 0px;
+        width: 100%;
+        height: self.preferred-height;
+        on-section := PageSection {
+            colors: root.colors;
+            title: "已启用：";
+            detail: "\{root.enabled-count}";
+        }
+        if on-section.expanded && root.enabled-count > 0 : VerticalLayout {
+            padding-left: 18px; padding-right: 18px; padding-top: 6px; padding-bottom: 10px;
+            for item in root.items : Rectangle {
+                height: item.enabled ? enabled-card.height + 11px : 0px;
+                enabled-card := HpmCard {
+                    visible: item.enabled;
+                    y: 5px;
+                    width: 100%;
+                    colors: root.colors;
+                    dark: root.dark;
+                    item: item;
+                    action(name, value) => { root.action(name, value); }
+                }
+            }
+            Rectangle { height: 1px; background: root.colors.border; }
+        }
+        off-section := PageSection {
+            colors: root.colors;
+            title: "已禁用：";
+            detail: "\{root.disabled-count}";
+        }
+        if off-section.expanded && root.disabled-count > 0 : VerticalLayout {
+            padding-left: 18px; padding-right: 18px; padding-top: 6px; padding-bottom: 10px;
+            for item in root.items : Rectangle {
+                height: !item.enabled ? disabled-card.height + 11px : 0px;
+                disabled-card := HpmCard {
+                    visible: !item.enabled;
+                    y: 5px;
+                    width: 100%;
+                    colors: root.colors;
+                    dark: root.dark;
+                    item: item;
+                    action(name, value) => { root.action(name, value); }
+                }
+            }
+            Rectangle { height: 1px; background: root.colors.border; }
+        }
+    }
+}
+
+component HpmTaskPage inherits ListView {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <[UiRow]> items;
+    callback action(string, string);
+
+    for item[index] in root.items : Rectangle {
+        height: task-card.height + (index == 0 ? 18px : 8px);
+        task-card := HpmCard {
+            x: 8px;
+            y: index == 0 ? 14px : 4px;
+            width: parent.width - 17px;
+            colors: root.colors;
+            dark: root.dark;
+            task: true;
+            item: item;
+            action(name, value) => { root.action(name, value); }
+        }
+    }
+}
+
+component SettingsCard inherits Rectangle {
+    in property <PageColors> colors;
+    in property <string> title;
+    border-width: 1px;
+    border-color: root.colors.border;
+    border-radius: 3px;
+    background: root.colors.canvas;
+    Text {
+        x: 12px;
+        y: 8px;
+        width: parent.width - 24px;
+        height: 26px;
+        text: root.title;
+        font-size: 14px;
+        font-weight: 700;
+        color: root.colors.text;
+        vertical-alignment: center;
+    }
+    @children
+}
+
+component SettingsPage inherits ScrollView {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <[UiOption]> pe-drives;
+    in property <string> selected-pe-drive;
+    in property <string> client-version;
+    in property <string> download-threads;
+    in property <string> theme-mode;
+    in property <int> boot-wait;
+    in property <bool> boot-wait-visible;
+    in property <image> wallpaper;
+    in property <bool> locked;
+    callback action(string, string);
+    callback rotate-wallpaper-left(image) -> image;
+
+    private property <string> draft-threads: root.download-threads;
+    changed download-threads => { root.draft-threads = root.download-threads; }
+
+    content-height: 135px + (pe-section.expanded ? 329px : 0px)
+        + (client-section.expanded ? 171px : 0px) + (about-section.expanded ? 298px : 0px);
+    VerticalLayout {
+        x: 0px;
+        y: 0px;
+        width: 100%;
+        height: self.preferred-height;
+        pe-section := PageSection { colors: root.colors; title: "PE设置"; }
+        if pe-section.expanded : Rectangle {
+            height: 329px;
+            HorizontalLayout {
+                x: 18px;
+                y: 11px;
+                width: parent.width - 36px;
+                height: 230px;
+                spacing: 20px;
+                SettingsCard {
+                    horizontal-stretch: 1;
+                    colors: root.colors;
+                    Text {
+                        x: 0px; y: 8px; width: 100%; height: 29px;
+                        text: "壁纸"; font-weight: 700; font-size: 14px; color: root.colors.text;
+                        horizontal-alignment: center; vertical-alignment: center;
+                    }
+                    if root.wallpaper.width > 0 : thumbnail := FocusScope {
+                        x: (parent.width - self.width) / 2;
+                        y: 38px + (140px - self.height) / 2;
+                        width: min(parent.width - 16px, 140px * root.wallpaper.width / max(1, root.wallpaper.height));
+                        height: min(140px, self.width * root.wallpaper.height / root.wallpaper.width);
+                        accessible-role: AccessibleRole.button;
+                        accessible-label: "预览壁纸";
+                        accessible-action-default => { wallpaper-preview.show(); }
+                        key-pressed(event) => {
+                            if event.text == Key.Return || event.text == " " {
+                                wallpaper-preview.show();
+                                return accept;
+                            }
+                            reject
+                        }
+                        Image {
+                            x: 0px; y: 0px;
+                            width: parent.width; height: parent.height;
+                            source: root.wallpaper; image-fit: contain;
+                        }
+                        TouchArea {
+                            mouse-cursor: MouseCursor.pointer;
+                            clicked => { thumbnail.focus(); wallpaper-preview.show(); }
+                        }
+                    }
+                    if root.wallpaper.width == 0 : Text {
+                        x: 0px; y: 40px; width: 100%; height: 22px;
+                        text: "未自定义，请选择"; font-size: 14px; color: root.colors.text;
+                        horizontal-alignment: center;
+                    }
+                    PageButton {
+                        x: parent.width - self.width - 9px;
+                        y: 189px;
+                        label: "选择";
+                        colors: root.colors;
+                        enabled: !root.locked;
+                        clicked => { root.action("pick-wallpaper", ""); }
+                    }
+                }
+                SettingsCard {
+                    horizontal-stretch: 1;
+                    colors: root.colors;
+                    Text {
+                        x: 0px; y: 8px; width: 100%; height: 29px;
+                        text: "其他"; font-weight: 700; font-size: 14px; color: root.colors.text;
+                        horizontal-alignment: center; vertical-alignment: center;
+                    }
+                    wait-label := Text {
+                        x: 9px;
+                        y: 39px;
+                        width: 150px;
+                        height: 32px;
+                        visible: root.boot-wait-visible;
+                        text: "启动选择等待时间(秒)：";
+                        color: root.colors.secondary;
+                        font-size: 14px;
+                        vertical-alignment: center;
+                    }
+                    boot-wait-editor := PageNumberInput {
+                        x: wait-label.x + wait-label.width;
+                        y: wait-label.y;
+                        colors: root.colors;
+                        dark: root.dark;
+                        label: wait-label.text;
+                        visible: root.boot-wait-visible;
+                        enabled: !root.locked;
+                        initial-value: root.boot-wait;
+                        minimum: 3;
+                        maximum: 600;
+                    }
+                }
+            }
+            PageButton {
+                x: parent.width - self.width - 16px;
+                y: 269px;
+                label: "保存更改";
+                colors: root.colors;
+                enabled: !root.locked;
+                clicked => { root.action("save-pe-settings", "\{boot-wait-editor.value}"); }
+            }
+            Rectangle { x: 0px; y: parent.height - 1px; width: 100%; height: 1px; background: root.colors.border; }
+        }
+        client-section := PageSection { colors: root.colors; title: "客户端设置"; }
+        if client-section.expanded : Rectangle {
+            height: 171px;
+            Text {
+                x: 16px; y: 4px; height: 32px; text: "下载线程数：";
+                color: root.colors.text; font-size: 14px; vertical-alignment: center;
+            }
+            PageSelect {
+                x: 101px; y: 4px; width: 100px; colors: root.colors;
+                viewport-bottom: root.absolute-position.y + root.height;
+                placeholder: "下载线程数";
+                value: root.draft-threads;
+                options: [
+                    { id: "16", label: "16" }, { id: "32", label: "32" },
+                    { id: "64", label: "64" }, { id: "128", label: "128" },
+                ];
+                enabled: !root.locked;
+                selected(id) => { root.draft-threads = id; }
+            }
+            Text {
+                x: 16px; y: 56px; height: 32px; text: "颜色模式：";
+                color: root.colors.text; font-size: 14px; vertical-alignment: center;
+            }
+            PageSelect {
+                x: 87px; y: 56px; width: 130px; colors: root.colors;
+                viewport-bottom: root.absolute-position.y + root.height;
+                placeholder: "颜色模式";
+                value: root.theme-mode;
+                options: [
+                    { id: "auto", label: "跟随系统" }, { id: "light", label: "浅色" }, { id: "dark", label: "深色" },
+                ];
+                enabled: !root.locked;
+                selected(id) => { root.action("set-theme", id); }
+            }
+            pe-target := HorizontalLayout {
+                private property <color> ink: root.dark ? root.colors.secondary : #494c4f;
+                x: 16px;
+                y: 105px;
+                height: 26px;
+                alignment: start;
+                Text {
+                    text: "当前操作的HotPE安装"; color: pe-target.ink; font-size: 14px;
+                    vertical-alignment: center;
+                }
+                if root.pe-drives.length > 1 : PageButton {
+                    height: 26px;
+                    horizontal-padding: 0px;
+                    label: "(选择)";
+                    tone: "link";
+                    enabled: !root.locked;
+                    colors: root.colors;
+                    clicked => { root.action("choose-pe-drive", ""); }
+                }
+                Text {
+                    text: "："; color: pe-target.ink; font-size: 14px;
+                    vertical-alignment: center;
+                }
+                Rectangle {
+                    width: 100px;
+                    for option in root.pe-drives : Text {
+                        visible: option.id == root.selected-pe-drive;
+                        x: 0px;
+                        width: parent.width;
+                        height: parent.height;
+                        text: option.label.character-count == 3 && option.label.ends-with(":\\")
+                            ? option.label.replace-all("\\", "") : option.label;
+                        color: pe-target.ink;
+                        font-size: 14px;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                }
+            }
+            PageButton {
+                x: parent.width - self.width - 16px;
+                y: 128px;
+                label: "保存更改";
+                colors: root.colors;
+                enabled: !root.locked;
+                clicked => { root.action("save-client-settings", root.draft-threads); }
+            }
+            Rectangle { x: 0px; y: parent.height - 1px; width: 100%; height: 1px; background: root.colors.border; }
+        }
+        about-section := PageSection { colors: root.colors; title: "关于"; }
+        if about-section.expanded : Rectangle {
+            height: 298px;
+            HorizontalLayout {
+                x: 16px;
+                y: 12px;
+                width: parent.width - 32px;
+                height: 173px;
+                spacing: 16px;
+                SettingsCard {
+                    horizontal-stretch: 13;
+                    colors: root.colors;
+                    title: "关于 HotPE Client";
+                    VerticalLayout {
+                        x: 12px;
+                        y: 43px;
+                        width: parent.width - 24px;
+                        height: 116px;
+                        spacing: 8px;
+                        for row in [
+                            "由独立开发者 VirtualHotBar 开发并发布",
+                            "技术栈:Rust,Slint",
+                            "客户端版本:\{root.client-version}",
+                            "Copyright © 2019-Present VirtualHotBar",
+                        ] : Text {
+                            text: row;
+                            font-size: 14px;
+                            color: root.colors.text;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+                SettingsCard {
+                    horizontal-stretch: 11;
+                    colors: root.colors;
+                    title: "相关链接";
+                    VerticalLayout {
+                        x: 4px;
+                        y: 39px;
+                        width: parent.width - 12px;
+                        height: 129px;
+                        alignment: start;
+                        for link in [
+                            { id: "https://www.hotpe.top/", label: "HotPE工具箱" },
+                            { id: "https://docs.hotpe.top/overview/contract.html", label: "用户协议" },
+                            { id: "Docs", label: "HotPE 文档" },
+                            { id: "https://blog.hotpe.top/", label: "VirtualHotBarの博客" },
+                        ] : HorizontalLayout {
+                            height: 28px;
+                            alignment: start;
+                            PageButton {
+                                height: 28px; label: link.label; colors: root.colors; tone: "link";
+                                clicked => {
+                                    if link.id == "Docs" { root.action("navigate", "Docs"); }
+                                    else { root.action("open-link", link.id); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            SettingsCard {
+                x: 16px;
+                y: 202px;
+                width: parent.width - 32px;
+                height: 78px;
+                colors: root.colors;
+                title: "工具";
+                HorizontalLayout {
+                    x: 12px;
+                    y: 36px;
+                    width: parent.width - 24px;
+                    height: 32px;
+                    spacing: 8px;
+                    alignment: start;
+                    for tool in [
+                        { id: "show-log", label: "打开开发工具" },
+                        { id: "self-test", label: "测试" },
+                        { id: "edit-config", label: "编辑配置文件" },
+                    ] : PageButton {
+                        label: tool.label;
+                        colors: root.colors;
+                        enabled: !root.locked;
+                        clicked => { root.action(tool.id, ""); }
+                    }
+                }
+            }
+        }
+    }
+
+    wallpaper-preview := PopupWindow {
+        x: -root.absolute-position.x;
+        y: -root.absolute-position.y;
+        width: root.width + root.absolute-position.x;
+        height: root.height + root.absolute-position.y;
+        close-policy: no-auto-close;
+        forward-focus: full-preview;
+        full-preview := WallpaperPreview {
+            picture: root.wallpaper;
+            rotate-wallpaper-left(picture) => { root.rotate-wallpaper-left(picture) }
+            dismissed => { wallpaper-preview.close(); }
+            download => { root.action("save-wallpaper-preview", ""); }
+        }
+    }
+}
+
+component DocNavigationButton inherits Rectangle {
+    in property <PageColors> colors;
+    in property <string> label;
+    in property <bool> previous;
+    callback clicked();
+
+    height: 68px;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: pointer.has-hover || keyboard.has-focus ? root.colors.accent : root.colors.border;
+    accessible-role: AccessibleRole.button;
+    accessible-label: (root.previous ? "Previous page: " : "Next page: ") + root.label;
+    accessible-action-default => { root.clicked(); }
+
+    Text {
+        x: 14px; y: 12px; width: parent.width - 28px;
+        text: root.previous ? "Previous page" : "Next page";
+        font-size: 12px; color: root.colors.secondary;
+        horizontal-alignment: root.previous ? left : right;
+    }
+    Text {
+        x: 14px; y: 33px; width: parent.width - 28px;
+        text: root.label;
+        font-size: 14px; font-weight: 500; color: root.colors.accent;
+        overflow: elide;
+        horizontal-alignment: root.previous ? left : right;
+        Tooltip { text: @markdown("\{root.label}"); }
+    }
+    keyboard := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+        pointer := TouchArea {
+            mouse-cursor: MouseCursor.pointer;
+            clicked => { keyboard.focus(); root.clicked(); }
+        }
+    }
+}
+
+component DocsLandingButton inherits Rectangle {
+    in property <string> label;
+    in property <color> ink;
+    in property <color> fill;
+    in property <color> hovered-fill;
+    in property <color> focus-ink;
+    callback clicked();
+
+    width: 98px;
+    height: 40px;
+    border-radius: 20px;
+    border-width: keys.has-focus ? 2px : 0px;
+    border-color: root.focus-ink;
+    background: pointer.has-hover ? root.hovered-fill : root.fill;
+    accessible-role: AccessibleRole.button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+
+    Text {
+        width: 100%; height: 100%;
+        text: root.label; color: root.ink; font-size: 14px; font-weight: 600;
+        horizontal-alignment: center; vertical-alignment: center;
+    }
+    keys := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+        pointer := TouchArea {
+            mouse-cursor: MouseCursor.pointer;
+            clicked => { keys.focus(); root.clicked(); }
+        }
+    }
+}
+
+component DocsLandingCard inherits Rectangle {
+    in property <string> title;
+    in property <string> description;
+    in property <color> ink;
+    in property <color> muted;
+    out property <length> natural-height: 82px + detail.height;
+
+    border-radius: 12px;
+    Text {
+        x: 25px; y: 25px; width: parent.width - 50px; height: 24px;
+        text: root.title; color: root.ink; font-size: 16px; font-weight: 600;
+        vertical-alignment: center;
+    }
+    detail := Text {
+        x: 25px; y: 57px; width: parent.width - 50px;
+        height: max(24px, round(self.preferred-height / 24px) * 24px);
+        text: root.description; color: root.muted; font-size: 14px; font-weight: 500;
+        wrap: word-wrap;
+        line-height-factor: 24px / max(1px, self.font-metrics.ascent - self.font-metrics.descent);
+        vertical-alignment: center;
+    }
+}
+
+component DocsLanding inherits Rectangle {
+    in property <bool> dark;
+    in property <length> header-height;
+    callback follow-link(string);
+
+    private property <color> ink: root.dark ? #dfdfd6 : #3c3c43;
+    private property <color> muted: root.dark ? #98989f : #67676c;
+    private property <color> brand: root.dark ? #a8b1ff : #3451b2;
+    private property <color> card-fill: root.dark ? #202127 : #f6f6f7;
+    // Match the legacy document viewport inside the client frame.
+    private property <length> frame-inset: 5px;
+    private property <length> pane-width: root.width - 1px;
+    private property <bool> wide: root.pane-width >= 640px;
+    private property <bool> columns: root.pane-width >= 768px;
+    private property <bool> desktop: root.pane-width >= 960px;
+    private property <length> gutter: root.desktop ? 64px : root.wide ? 48px : 24px;
+    private property <length> body-width: min(1152px, root.pane-width - 2 * root.gutter);
+    private property <length> body-x: (root.pane-width - root.body-width) / 2 - root.frame-inset;
+    private property <length> hero-size: root.desktop ? 56px : root.wide ? 48px : 32px;
+    private property <length> hero-line: root.desktop ? 64px : root.wide ? 56px : 40px;
+    private property <length> card-width: root.columns ? (root.body-width - 32px) / 3 : root.body-width;
+    private property <length> row-height: max(clean.natural-height, powerful.natural-height, elegant.natural-height);
+    private property <length> features-y: start.y + start.height + (root.wide ? 64px : 48px);
+    private property <length> footer-y: elegant.y + elegant.height + (root.columns ? 128px : 96px);
+
+    height: root.footer-y + 113px;
+    background: root.dark ? #1b1b1f : white;
+
+    name := Text {
+        x: root.body-x;
+        y: (root.wide ? 144px : 112px) - root.header-height - root.frame-inset;
+        width: min(root.body-width, root.wide ? 576px : 392px);
+        height: max(root.hero-line, round(self.preferred-height / root.hero-line) * root.hero-line);
+        text: "HotPE 工具箱"; color: root.brand; font-weight: 700;
+        font-size: root.hero-size; letter-spacing: -0.4px;
+        line-height-factor: root.hero-line / max(1px, self.font-metrics.ascent - self.font-metrics.descent);
+        wrap: word-wrap; vertical-alignment: center;
+    }
+    summary := Text {
+        x: root.body-x; y: name.y + name.height;
+        width: name.width;
+        height: max(root.hero-line, round(self.preferred-height / root.hero-line) * root.hero-line);
+        text: "纯净、强大、优雅的WinPE"; color: root.ink; font-weight: 700;
+        font-family: Platform.os == OperatingSystemType.linux ? "Noto Sans CJK SC" : "";
+        font-size: root.hero-size;
+        letter-spacing: Platform.os == OperatingSystemType.linux ? -0.7px : -0.4px;
+        line-height-factor: root.hero-line / max(1px, self.font-metrics.ascent - self.font-metrics.descent);
+        wrap: word-wrap; vertical-alignment: center;
+    }
+    start := DocsLandingButton {
+        x: root.body-x; y: summary.y + summary.height + (root.wide ? 32px : 24px);
+        label: "开始阅读"; ink: white; focus-ink: root.brand;
+        fill: root.dark ? #3e63dd : #5672cd;
+        hovered-fill: root.dark ? #5c73e7 : #3a5ccc;
+        clicked => { root.follow-link("/started"); }
+    }
+    DocsLandingButton {
+        x: start.x + start.width + 12px; y: start.y;
+        label: "查看仓库"; ink: root.ink; focus-ink: root.brand;
+        fill: root.dark ? #32363f : #ebebef;
+        hovered-fill: root.dark ? #414853 : #e4e4e9;
+        clicked => { root.follow-link("https://github.com/VirtualHotBar/HotPEToolBox"); }
+    }
+    clean := DocsLandingCard {
+        x: root.body-x; y: root.features-y; width: root.card-width;
+        height: root.columns ? root.row-height : self.natural-height;
+        background: root.card-fill; ink: root.ink; muted: root.muted;
+        title: "纯净";
+        description: "真正纯净、无广告、无劫持、无后门，装完系统后删除流氓软件的日子一去不复返！";
+    }
+    powerful := DocsLandingCard {
+        x: root.columns ? clean.x + root.card-width + 16px : root.body-x;
+        y: root.columns ? root.features-y : clean.y + clean.height + 16px;
+        width: root.card-width; height: root.columns ? root.row-height : self.natural-height;
+        background: root.card-fill; ink: root.ink; muted: root.muted;
+        title: "强大";
+        description: "拥有丰富的驱动兼容性极强，内置50+实用工具有你需要的一切，丰富的模块使PE拥有无限可能。";
+    }
+    elegant := DocsLandingCard {
+        x: root.columns ? powerful.x + root.card-width + 16px : root.body-x;
+        y: root.columns ? root.features-y : powerful.y + powerful.height + 16px;
+        width: root.card-width; height: root.columns ? root.row-height : self.natural-height;
+        background: root.card-fill; ink: root.ink; muted: root.muted;
+        title: "优雅";
+        description: "一键安装无需多余操作，一切的界面以简洁、实用的设计语言使使用体验变得无比清爽。";
+    }
+    Rectangle {
+        x: 0px; y: root.footer-y; width: 100%; height: 1px;
+        background: root.dark ? #2e2e32 : #e2e2e3;
+    }
+    Text {
+        x: 16px; y: root.footer-y + 1px; width: parent.width - 32px; height: 112px;
+        text: "Released under the MIT License.\nCopyright © 2019-present VirtualHotBar";
+        color: root.muted; font-size: 14px; font-weight: 500;
+        horizontal-alignment: center; vertical-alignment: center;
+        line-height-factor: 24px / max(1px, self.font-metrics.ascent - self.font-metrics.descent);
+    }
+}
+
+component DocsSearchResult inherits Rectangle {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <string> heading;
+    in property <string> breadcrumb;
+    in property <bool> selected;
+    callback clicked();
+
+    private property <color> brand: root.dark ? #a8b1ff : #3451b2;
+
+    height: title.y + title.height + 8px;
+    border-radius: 4px;
+    border-width: root.selected || keys.has-focus ? 2px : 1px;
+    border-color: root.selected || keys.has-focus ? root.brand : root.dark ? #2e2e32 : #e2e2e3;
+    background: root.selected ? root.colors.selected : pointer.has-hover ? root.colors.hover
+        : root.dark ? #1b1b1f : white;
+    accessible-role: AccessibleRole.list-item;
+    accessible-label: root.breadcrumb == "" ? root.heading : root.breadcrumb + " > " + root.heading;
+    accessible-action-default => { root.clicked(); }
+
+    Text {
+        x: 9px; y: 8px; width: 12px; height: 18px;
+        text: "#"; color: root.brand; font-size: 14px; font-weight: 600;
+        accessible-role: AccessibleRole.none;
+    }
+    trail := Text {
+        visible: root.breadcrumb != "";
+        x: 23px; y: 8px; width: parent.width - 33px; height: self.preferred-height;
+        text: root.breadcrumb; color: root.colors.secondary; font-size: 12px; wrap: word-wrap;
+        accessible-role: AccessibleRole.none;
+    }
+    title := Text {
+        x: 23px; y: trail.visible ? trail.y + trail.height + 3px : 8px;
+        width: parent.width - 33px; height: self.preferred-height;
+        text: root.heading; color: root.selected ? root.brand : root.colors.text;
+        font-size: 14px; font-weight: 600; wrap: word-wrap;
+        accessible-role: AccessibleRole.none;
+    }
+    keys := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+        pointer := TouchArea {
+            mouse-cursor: MouseCursor.pointer;
+            clicked => { keys.focus(); root.clicked(); }
+        }
+    }
+}
+
+component DocsPage inherits Rectangle {
+    in property <PageColors> colors;
+    in property <bool> dark;
+    in property <styled-text> docs-text;
+    in property <styled-text> docs-anchor-prefix;
+    in property <int> docs-scroll-revision;
+    in-out property <string> docs-search-query;
+    in property <[UiRow]> topics;
+    in property <[UiOption]> navigation;
+    in property <string> selected-topic;
+    callback action(string, string);
+
+    private property <length> header-height: 56px;
+    private property <bool> show-landing: (root.selected-topic == "index" || root.selected-topic == "")
+        && root.topics.length == 0 && search.text == "";
+    private property <bool> show-footer: root.selected-topic != "" && root.selected-topic != "index";
+    private property <bool> show-navigation: root.navigation.length == 2
+        && (root.navigation[0].id != "" || root.navigation[1].id != "");
+    private property <bool> has-search-results: root.topics.length > 0 && root.topics[0].action == "help-open";
+    private property <int> search-result-index;
+    private property <length> anchor-offset: root.docs-anchor-prefix == @markdown("") ? 0px
+        : min(document.y + anchor-prefix.preferred-height, max(0px, reader.content-height - reader.visible-height));
+    private property <length> applied-anchor-offset;
+
+    function select-search-result(index: int) {
+        root.search-result-index = index;
+        if root.has-search-results {
+            doc-topics.ensure-row-visible(index, ScrollBehavior.instant);
+        }
+    }
+
+    function scroll-to-anchor() {
+        root.applied-anchor-offset = root.anchor-offset;
+        reader.content-y = -root.applied-anchor-offset;
+    }
+
+    init => { root.scroll-to-anchor(); }
+    changed docs-scroll-revision => { root.scroll-to-anchor(); }
+    changed anchor-offset => {
+        // Keep the heading aligned on reflow while the reader is still at the anchor.
+        if root.docs-anchor-prefix != @markdown("") && abs(reader.content-y + root.applied-anchor-offset) <= 1px {
+            root.scroll-to-anchor();
+        }
+    }
+
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: 100%;
+        height: root.header-height;
+        background: root.colors.panel;
+        Rectangle { x: 0px; y: parent.height - 1px; height: 1px; width: 100%; background: root.colors.border; }
+        home := FocusScope {
+            x: 17px; y: 0px; width: 105px; height: 55px;
+            accessible-role: AccessibleRole.button;
+            accessible-label: "HotPE 文档首页";
+            accessible-action-default => { root.action("help-open", "index"); }
+            key-pressed(event) => {
+                if event.text == Key.Return || event.text == " " {
+                    root.action("help-open", "index");
+                    return accept;
+                }
+                reject
+            }
+            Text {
+                text: "HotPE 文档"; font-size: 17px; font-weight: 650;
+                color: root.colors.text; vertical-alignment: center;
+            }
+            TouchArea {
+                mouse-cursor: MouseCursor.pointer;
+                clicked => { home.focus(); root.action("help-open", "index"); }
+            }
+        }
+        Rectangle {
+            x: 132px;
+            y: 9px;
+            width: min(285px, root.width - 153px);
+            height: 37px;
+            border-radius: 6px;
+            background: root.colors.button;
+            Icon {
+                x: 10px; y: 10px; width: 16px; height: 16px;
+                kind: "Search"; color: root.colors.secondary;
+            }
+            if search.text == "" : Text {
+                x: 34px; y: 0px; height: 100%;
+                text: "搜索文档"; vertical-alignment: center;
+                color: root.colors.secondary; font-size: 14px;
+            }
+            FocusScope {
+                focus-on-click: false;
+                focus-on-tab-navigation: false;
+                capture-key-pressed(event) => {
+                    if root.has-search-results && (event.text == Key.UpArrow || event.text == Key.DownArrow) {
+                        let offset = event.text == Key.UpArrow ? -1 : 1;
+                        let count = root.topics.length;
+                        root.select-search-result(mod(root.search-result-index + offset + count, count));
+                        return accept;
+                    }
+                    reject
+                }
+                search := TextInput {
+                    x: 34px; y: 0px; width: parent.width - 65px; height: 100%;
+                    color: root.colors.text; font-size: 14px; vertical-alignment: center;
+                    accessible-label: "搜索文档";
+                    text <=> root.docs-search-query;
+                    edited => {
+                        root.action("help-search", self.text);
+                        root.select-search-result(0);
+                    }
+                    accepted => {
+                        if root.has-search-results {
+                            root.action("help-open", root.topics[root.search-result-index].id);
+                        }
+                    }
+                }
+            }
+            if search.text != "" : PageButton {
+                x: parent.width - 29px; y: (parent.height - self.height) / 2;
+                width: 25px; height: 25px;
+                colors: root.colors; tone: "link"; accessible-label: "清空文档搜索";
+                Icon { width: 13px; height: 13px; kind: "Close"; color: root.colors.secondary; }
+                clicked => { search.text = ""; search.focus(); root.action("help-search", ""); }
+            }
+        }
+    }
+    Rectangle {
+        visible: root.topics.length > 0;
+        x: 0px; y: 56px; width: 177px; height: parent.height - self.y;
+        background: root.colors.panel;
+        Rectangle { x: parent.width - 1px; y: 0px; width: 1px; height: 100%; background: root.colors.border; }
+        doc-topics := ListView {
+            x: 7px; y: 8px; width: parent.width - 15px; height: parent.height - 16px;
+            for topic[index] in root.topics : doc-row := Rectangle {
+                private property <bool> search-result: topic.action == "help-open";
+                private property <bool> section-start: !self.search-result && topic.detail != ""
+                    && (index == 0 || topic.detail != root.topics[index - 1].detail);
+                height: self.search-result ? result.height + 6px : self.section-start ? 61px : 36px;
+                result := DocsSearchResult {
+                    visible: doc-row.search-result;
+                    width: 100%;
+                    colors: root.colors;
+                    dark: root.dark;
+                    heading: topic.title;
+                    breadcrumb: topic.detail;
+                    selected: index == root.search-result-index;
+                    clicked => { root.action("help-open", topic.id); }
+                }
+                if doc-row.section-start : Text {
+                    x: 12px; y: 4px; width: parent.width - 24px; height: 22px;
+                    text: topic.detail; color: root.colors.secondary; font-size: 12px;
+                    font-weight: 650; vertical-alignment: center;
+                }
+                if !doc-row.search-result : CategoryEntry {
+                    y: parent.height - 36px;
+                    colors: root.colors;
+                    label: topic.title;
+                    selected: topic.id == root.selected-topic || topic.enabled;
+                    clicked => { root.action("help-open", topic.id); }
+                }
+            }
+        }
+    }
+    if root.show-landing : ScrollView {
+        x: 0px; y: root.header-height;
+        width: root.width; height: root.height - self.y;
+        content-height: landing.height;
+        landing := DocsLanding {
+            x: 0px; y: 0px; width: root.width;
+            dark: root.dark; header-height: root.header-height;
+            follow-link(link) => { root.action("help-link", link); }
+        }
+    }
+    reader := ScrollView {
+        visible: !root.show-landing;
+        x: root.topics.length == 0 ? 0px : 177px;
+        y: 56px;
+        width: parent.width - self.x;
+        height: parent.height - self.y;
+        content-height: 48px + document.preferred-height
+            + (root.show-footer ? (root.show-navigation ? 126px : 44px) : 0px);
+        document := StyledText {
+            x: 24px; y: 23px;
+            width: parent.width - 48px;
+            height: self.preferred-height;
+            text: root.docs-text == @markdown("")
+                ? @markdown("**HotPE 工具箱**\n\n纯净、强大、优雅的 WinPE\n\n[开始阅读](started) · [查看仓库](https://github.com/VirtualHotBar/HotPEToolBox)")
+                : root.docs-text;
+            default-color: root.colors.text;
+            default-font-size: 15px;
+            link-color: root.colors.accent;
+            selectable: true;
+            link-clicked(link) => { root.action("help-link", link); }
+        }
+        // Measure the prefix with the reader's exact font and width without splitting the document.
+        anchor-prefix := StyledText {
+            visible: false;
+            width: document.width;
+            default-font-family: document.default-font-family;
+            default-font-size: document.default-font-size;
+            text: root.docs-anchor-prefix;
+        }
+        if root.show-footer : Rectangle {
+            x: 24px; y: document.y + document.height + 19px;
+            width: parent.width - 48px;
+            height: root.show-navigation ? 116px : 38px;
+            PageButton {
+                x: -12px; y: 0px; height: 32px;
+                colors: root.colors; tone: "link"; label: "在 GitHub 上编辑此页";
+                clicked => {
+                    root.action("open-link", "https://github.com/VirtualHotBar/HotPEDocsV2/edit/main/docs/" + root.selected-topic + ".md");
+                }
+            }
+            if root.show-navigation : Rectangle {
+                x: 0px; y: 38px; width: 100%; height: 1px; background: root.colors.border;
+            }
+            if root.show-navigation && root.navigation[0].id != "" : DocNavigationButton {
+                x: 0px; y: 50px; width: (parent.width - 12px) / 2;
+                colors: root.colors; label: root.navigation[0].label; previous: true;
+                clicked => { root.action("help-open", root.navigation[0].id); }
+            }
+            if root.show-navigation && root.navigation[1].id != "" : DocNavigationButton {
+                x: parent.width - self.width; y: 50px; width: (parent.width - 12px) / 2;
+                colors: root.colors; label: root.navigation[1].label;
+                clicked => { root.action("help-open", root.navigation[1].id); }
+            }
+        }
+    }
+    changed docs-text => {
+        if root.docs-anchor-prefix == @markdown("") { root.scroll-to-anchor(); }
+    }
+}
+
+export component ContentPage inherits PageSurface {
+    in property <string> active-page: "Home";
+    in property <bool> locked;
+    in property <bool> loading;
+    in property <string> home-state: "noDown";
+    in property <string> home-emoji-font-family;
+    in property <string> notice;
+    in property <string> notice-kind;
+    in property <string> query;
+    in property <[UiOption]> categories;
+    in property <string> selected-category;
+    in property <[UiRow]> items;
+    in property <[UiOption]> drives;
+    in property <string> selected-drive;
+    in property <string> usb-write-restriction;
+    in property <bool> usb-warning-open;
+    in property <[UiOption]> pe-drives;
+    in property <string> selected-pe-drive;
+    in property <bool> installed;
+    in property <bool> has-update;
+    in property <int> flow-step: -1;
+    in property <string> flow-message;
+    in property <string> status-text;
+    in property <float> progress: -1;
+    in property <string> download-threads: "16";
+    in property <string> theme-mode: "auto";
+    in property <int> boot-wait: 3;
+    in property <bool> boot-wait-visible: true;
+    in property <image> wallpaper;
+    in property <styled-text> docs-text;
+    in property <styled-text> docs-anchor-prefix;
+    in property <int> docs-scroll-revision;
+    in-out property <string> docs-search-query;
+    in property <string> log-text;
+    in property <string> client-version: "V0.4.251209 (id251209)";
+    in property <int> task-count;
+    in property <int> enabled-count;
+    in property <int> disabled-count;
+    callback action(string, string);
+    callback rotate-wallpaper-left(image) -> image;
+
+    clip: true;
+    background: root.colors.canvas;
+    if root.active-page == "Home" : HomePage {
+        colors: root.colors;
+        dark: root.dark;
+        state-name: root.home-state;
+        emoji-font-family: root.home-emoji-font-family;
+        notice: root.notice;
+        notice-kind: root.notice-kind;
+        status-text: root.status-text;
+        progress: root.progress;
+        locked: root.locked;
+        action(name, value) => { root.action(name, value); }
+    }
+    if root.active-page == "SetupToSys" || root.active-page == "SetupToUDisk" || root.active-page == "MakeISO" : InstallPage {
+        colors: root.colors;
+        dark: root.dark;
+        route: root.active-page;
+        drives: root.drives;
+        selected-drive: root.selected-drive;
+        usb-write-restriction: root.usb-write-restriction;
+        usb-warning-open: root.usb-warning-open;
+        installed: root.installed;
+        has-update: root.has-update;
+        locked: root.locked;
+        flow-step: root.flow-step;
+        flow-message: root.flow-message;
+        action(name, value) => { root.action(name, value); }
+    }
+    if root.active-page == "HPMDl" : HpmDownloadPage {
+        colors: root.colors;
+        dark: root.dark;
+        categories: root.categories;
+        selected-category: root.selected-category;
+        items: root.items;
+        action(name, value) => { root.action(name, value); }
+    }
+    if root.active-page == "HPMMgr" : HpmManagePage {
+        colors: root.colors;
+        dark: root.dark;
+        items: root.items;
+        enabled-count: root.enabled-count;
+        disabled-count: root.disabled-count;
+        action(name, value) => { root.action(name, value); }
+    }
+    if root.active-page == "TaskMgr" : HpmTaskPage {
+        colors: root.colors;
+        dark: root.dark;
+        items: root.items;
+        action(name, value) => { root.action(name, value); }
+    }
+    if root.active-page == "Setting" : SettingsPage {
+        colors: root.colors;
+        dark: root.dark;
+        pe-drives: root.pe-drives;
+        selected-pe-drive: root.selected-pe-drive;
+        client-version: root.client-version;
+        download-threads: root.download-threads;
+        theme-mode: root.theme-mode;
+        boot-wait: root.boot-wait;
+        boot-wait-visible: root.boot-wait-visible;
+        wallpaper: root.wallpaper;
+        locked: root.locked;
+        action(name, value) => { root.action(name, value); }
+        rotate-wallpaper-left(picture) => { root.rotate-wallpaper-left(picture) }
+    }
+    if root.active-page == "Docs" : DocsPage {
+        colors: root.colors;
+        dark: root.dark;
+        docs-text: root.docs-text;
+        docs-anchor-prefix: root.docs-anchor-prefix;
+        docs-scroll-revision: root.docs-scroll-revision;
+        docs-search-query <=> root.docs-search-query;
+        topics: root.items;
+        navigation: root.categories;
+        selected-topic: root.selected-category;
+        action(name, value) => { root.action(name, value); }
+    }
+}
