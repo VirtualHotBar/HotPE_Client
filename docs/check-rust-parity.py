@@ -17,7 +17,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE_REF = "archive/electron-20261206"
+BASELINE_REFS = (
+    "archive/electron-20261206",
+    "origin/archive/electron-20261206",
+    "86bc29c659fa33d29bde27353896552e16ab8134",
+)
 BASELINE_ROUTES = {
     "Home",
     "SetupToSys",
@@ -81,21 +85,28 @@ def source(path: str, errors: list[str]) -> str:
 
 def archive_source(path: str, errors: list[str]) -> str:
     """Read the Electron baseline from the archive branch, not the Rust tree."""
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(ROOT), "show", f"{BASELINE_REF}:{path}"],
-            check=True,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        )
-        return result.stdout
-    except (OSError, subprocess.CalledProcessError) as error:
-        errors.append(
-            f"Cannot read {BASELINE_REF}:{path} "
-            f"(fetch that branch if the clone is shallow): {error}"
-        )
-        return ""
+    for ref in BASELINE_REFS:
+        try:
+            result = subprocess.run(
+                ["git", "-C", str(ROOT), "show", f"{ref}:{path}"],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            return result.stdout
+        except FileNotFoundError as error:
+            errors.append(f"Cannot run git: {error}")
+            return ""
+        except subprocess.CalledProcessError:
+            continue
+    errors.append(
+        f"Cannot read {path} from {', '.join(BASELINE_REFS)}; fetch "
+        "archive/electron-20261206 (for a single-branch shallow clone: "
+        "git fetch origin archive/electron-20261206:"
+        "refs/remotes/origin/archive/electron-20261206)"
+    )
+    return ""
 
 
 def require_names(

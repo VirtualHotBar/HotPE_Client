@@ -7,7 +7,7 @@
 旧版源码不在 `main`，需要先检出归档分支，再指定独立的临时目录。
 
 ```sh
-git worktree add /workspace/work/hotpe-legacy-source archive/electron-20261206
+git worktree add --detach /workspace/work/hotpe-legacy-source origin/archive/electron-20261206
 python rust/visual/legacy/prepare.py \
   --source /workspace/work/hotpe-legacy-source \
   --work-dir /workspace/work/hotpe-legacy-reference

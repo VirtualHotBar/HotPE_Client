@@ -26,8 +26,12 @@ cargo test --locked --manifest-path rust/Cargo.toml \
 python3 docs/check-rust-parity.py
 ```
 
-`docs/check-rust-parity.py` 从归档分支读取旧版路由基线；浅克隆需要先
-`git fetch origin archive/electron-20261206`。
+`docs/check-rust-parity.py` 从归档分支读取旧版路由基线。普通 clone 会带
+`origin/archive/electron-20261206`；单分支浅克隆需要先执行：
+
+```sh
+git fetch origin archive/electron-20261206:refs/remotes/origin/archive/electron-20261206
+```
 
 ## 打包
 

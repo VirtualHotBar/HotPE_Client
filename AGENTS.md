@@ -40,7 +40,7 @@ packaging requires an x64 MSVC Rust toolchain, Windows SDK and WebView2; see
 The legacy visual fixture needs a separate checkout of the archive branch:
 
 ```sh
-git worktree add /tmp/hotpe-legacy-src archive/electron-20261206
+git worktree add --detach /tmp/hotpe-legacy-src origin/archive/electron-20261206
 python rust/visual/legacy/prepare.py \
   --source /tmp/hotpe-legacy-src --work-dir /tmp/hotpe-legacy-fixture
 ```
