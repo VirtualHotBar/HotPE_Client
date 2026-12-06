@@ -2,14 +2,13 @@
 
 ## Project
 
-HotPE_Client is the aggregate client for HotPE. The active implementation is
-the native Rust/Slint client under `rust/`. The Electron/TypeScript tree under
-`src/` is the legacy parity reference; do not add new Electron features.
+HotPE_Client is the aggregate client for HotPE. The implementation is the
+native Rust/Slint client under `rust/`.
 
-The acceptance baseline for the migration is the old Electron main at
-`86bc29c` (also archived as `archive/electron-20261206`). Behaviour, routes,
-user data and Windows operations are specified in
-[`docs/RUST-MIGRATION.md`](docs/RUST-MIGRATION.md).
+The legacy Electron/TypeScript implementation is not part of `main`; it is
+preserved on `archive/electron-20261206` at `86bc29c`. Use that branch only as
+the parity reference. Behaviour, routes, user data and Windows operations are
+specified in [`docs/RUST-MIGRATION.md`](docs/RUST-MIGRATION.md).
 
 ## Commands
 
@@ -38,11 +37,12 @@ The default native build uses Slint with the Skia CPU renderer. The
 packaging requires an x64 MSVC Rust toolchain, Windows SDK and WebView2; see
 [`rust/README.md`](rust/README.md) and [`rust/package.ps1`](rust/package.ps1).
 
-Legacy Electron commands are kept only for visual and behavioural comparison:
+The legacy visual fixture needs a separate checkout of the archive branch:
 
 ```sh
-bun run start
-bun run make
+git worktree add /tmp/hotpe-legacy-src archive/electron-20261206
+python rust/visual/legacy/prepare.py \
+  --source /tmp/hotpe-legacy-src --work-dir /tmp/hotpe-legacy-fixture
 ```
 
 ## Layout
@@ -54,7 +54,6 @@ bun run make
 | `rust/help/` | Embedded offline help content and search index |
 | `rust/visual/` | Fixture rendering and legacy screenshot comparison |
 | `docs/` | Rust migration acceptance spec and parity checker |
-| `src/` | Legacy Electron/React implementation (reference only) |
 | `resources/tools/` | Shipped portable tools; keep versions and architecture consistent |
 
 ## Rules
@@ -65,8 +64,10 @@ bun run make
 - Keep Rust behaviour aligned with the old Electron flows in
   `docs/RUST-MIGRATION.md`; when they differ, record the decision there or in
   `MEMORY.md`.
+- Do not add Electron/React sources or a Node build pipeline back to `main`.
+  Update the archive branch if the legacy baseline itself must change.
 - Do not commit `resources/config.json`, `resources/files/`, `resources/temp`,
-  `out/`, `node_modules/` or `.env` files.
+  `out/`, `target/` or `.env` files.
 - Never commit credentials, tokens or signing material. The client reads
   server settings from the user's portable config at runtime.
 - Validate Windows filesystem, disk, BCD and USB changes in a disposable VM or

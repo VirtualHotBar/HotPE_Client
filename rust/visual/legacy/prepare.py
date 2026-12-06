@@ -4,10 +4,9 @@ from pathlib import Path
 import shutil
 
 tool_dir = Path(__file__).resolve().parent
-repo = tool_dir.parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--source", type=Path, default=repo,
-                    help="HotPE_Client checkout at the legacy visual baseline")
+parser.add_argument("--source", type=Path, required=True,
+                    help="checkout of archive/electron-20261206 (legacy visual baseline)")
 parser.add_argument("--work-dir", type=Path, required=True,
                     help="empty scratch directory outside the source checkout")
 args = parser.parse_args()
@@ -16,7 +15,10 @@ folder = args.work_dir.resolve()
 if folder == source or source in folder.parents or folder in source.parents:
     parser.error("the fixture directory must be separate from the source checkout")
 if not (source / "src/view/app.tsx").is_file():
-    parser.error("the source checkout does not contain src/view/app.tsx")
+    parser.error(
+        "--source must be a checkout of archive/electron-20261206 "
+        "(it does not contain src/view/app.tsx)"
+    )
 folder.mkdir(parents=True, exist_ok=True)
 marker = folder / ".legacy-visual-fixtures"
 if not marker.exists() and any(folder.iterdir()):

@@ -4,10 +4,13 @@
 
 需要 Node.js、npm、Python Playwright 和 Chromium。项目中的 Rust 客户端和原生截图脚本可独立运行。
 
-从仓库根目录执行，并指定独立的临时目录。
+旧版源码不在 `main`，需要先检出归档分支，再指定独立的临时目录。
 
 ```sh
-python rust/visual/legacy/prepare.py --work-dir /workspace/work/hotpe-legacy-reference
+git worktree add /workspace/work/hotpe-legacy-source archive/electron-20261206
+python rust/visual/legacy/prepare.py \
+  --source /workspace/work/hotpe-legacy-source \
+  --work-dir /workspace/work/hotpe-legacy-reference
 cd /workspace/work/hotpe-legacy-reference
 npm ci --ignore-scripts --no-audit --fund=false
 npm run build

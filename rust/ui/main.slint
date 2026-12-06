@@ -1,5 +1,5 @@
 import { Palette, ScrollView, Spinner } from "std-widgets.slint";
-import "../../src/view/assets/font/HarmonyOS_Sans_Regular.ttf";
+import "fonts/HarmonyOS_Sans_Regular.ttf";
 import { ContentPage, PeDrivePicker, UiRow, UiOption } from "pages.slint";
 import { Icon } from "shell-icons.slint";
 import { ShellButton, NavigationRow, NavigationColors } from "shell-controls.slint";
@@ -71,7 +71,7 @@ component DialogDescriptions inherits VerticalLayout {
 
 export component AppWindow inherits Window {
     title: "HotPE Client";
-    icon: @image-url("../../src/view/public/img/logo256.png");
+    icon: @image-url("logo256.png");
     preferred-width: 900px;
     preferred-height: 640px;
     min-width: 800px;
@@ -260,7 +260,7 @@ export component AppWindow inherits Window {
                 y: 4px;
                 width: 30px;
                 height: 30px;
-                source: @image-url("../../src/view/public/img/logo256.png");
+                source: @image-url("logo256.png");
             }
             Text {
                 x: 49px;

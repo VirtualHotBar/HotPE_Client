@@ -11,8 +11,14 @@
   `HotPE_Client-Rust/` directory was flattened into the repository root.
 - The active client is Rust/Slint under `rust/`: edition 2024, minimum Rust
   1.95, Slint 1.19.1, default `native-ui` with the Skia CPU renderer; the
-  `winit-software` feature is the software-renderer build. The Electron tree
-  under `src/` is retained for parity comparison only.
+  `winit-software` feature is the software-renderer build.
+- A cleanup commit removed the Electron/React tree (`src/`, `scripts/`), the
+  Node build files (`package.json`, `bun.lock`, Forge/Vite/TS/ESLint configs)
+  and the legacy `resources/tools/update/` script from `main`. The parity
+  checker now reads `src/view/page/page.tsx` from
+  `archive/electron-20261206` via `git show`; the legacy visual fixture takes
+  `--source <archive checkout>`. `main` is Rust-only plus docs, resources and
+  project instructions.
 - User data stays outside Git: `resources/config.json`, `resources/files/`,
   `resources/temp/` and `out/`. The shipped tools in `resources/tools/` are
   tracked and must stay architecture-compatible (the set mixes x64 and x86

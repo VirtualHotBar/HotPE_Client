@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Check the source wiring used by the HotPE Client Rust parity review."""
+"""Check the source wiring used by the HotPE Client Rust parity review.
+
+The legacy Electron routes are read from archive/electron-20261206, because
+main contains only the Rust implementation.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+BASELINE_REF = "archive/electron-20261206"
 BASELINE_ROUTES = {
     "Home",
     "SetupToSys",
@@ -70,6 +76,25 @@ def source(path: str, errors: list[str]) -> str:
         return (ROOT / path).read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
         errors.append(f"Cannot read {path}: {error}")
+        return ""
+
+
+def archive_source(path: str, errors: list[str]) -> str:
+    """Read the Electron baseline from the archive branch, not the Rust tree."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{BASELINE_REF}:{path}"],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        return result.stdout
+    except (OSError, subprocess.CalledProcessError) as error:
+        errors.append(
+            f"Cannot read {BASELINE_REF}:{path} "
+            f"(fetch that branch if the clone is shallow): {error}"
+        )
         return ""
 
 
@@ -250,7 +275,7 @@ def check_actions(slint: str, shell: str, pages: str, errors: list[str]) -> int:
 
 def main() -> int:
     errors: list[str] = []
-    baseline = source("src/view/page/page.tsx", errors)
+    baseline = archive_source("src/view/page/page.tsx", errors)
     routes = set(re.findall(r"\bnavKey\s*==\s*'([^']+)'", baseline))
     require_names(BASELINE_ROUTES, routes, "Electron route inventory", errors)
     new_routes = routes.difference(BASELINE_ROUTES)

@@ -149,7 +149,7 @@ fn windows_ui_fonts() -> Result<(&'static str, &'static str)> {
     if generic_fallback_needed {
         // Slint also needs a generic fallback for text requesting an absent family, such as emoji.
         let bundled_font: &'static [u8] =
-            include_bytes!("../../src/view/assets/font/HarmonyOS_Sans_Regular.ttf");
+            include_bytes!("../ui/fonts/HarmonyOS_Sans_Regular.ttf");
         let registered =
             fonts.register_fonts(fontique::Blob::new(std::sync::Arc::new(bundled_font)), None);
         anyhow::ensure!(!registered.is_empty(), "无法加载内置字体");
