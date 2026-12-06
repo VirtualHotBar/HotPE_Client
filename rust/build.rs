@@ -15,14 +15,9 @@ fn compile_native_ui() {
     if windows_target && (cfg!(windows) || gnu_target) {
         println!("cargo:rerun-if-changed=windows.rc");
         println!("cargo:rerun-if-changed=windows.manifest");
-        println!("cargo:rerun-if-changed=docs-window.rc");
-        println!("cargo:rerun-if-changed=docs-window.manifest");
         println!("cargo:rerun-if-changed=../logo.ico");
         embed_resource::compile_for("windows.rc", ["HotPE_Client"], embed_resource::NONE)
             .manifest_required()
             .expect("compile Windows application resources");
-        embed_resource::compile_for("docs-window.rc", ["HotPE_Docs"], embed_resource::NONE)
-            .manifest_required()
-            .expect("compile Windows documentation viewer resources");
     }
 }

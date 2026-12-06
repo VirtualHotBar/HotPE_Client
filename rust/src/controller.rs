@@ -69,7 +69,6 @@ enum Event {
     Catalog(Result<Vec<HpmCategory>>),
     Updates(Result<Box<Updates>>, bool),
     InitialOnlineFinished,
-    DocumentationOpened(Result<()>),
     Stage(i32, String),
     Finished(Operation, Result<()>),
     MainProgress(DownloadProgress),
@@ -86,7 +85,6 @@ enum Event {
 pub struct Controller {
     paths: LocalPaths,
     probe_storage: StorageProbe,
-    open_docs: fn() -> Result<()>,
     config: Config,
     config_needs_repair: bool,
     fixture: bool,
@@ -141,7 +139,6 @@ impl Controller {
         Ok(Self {
             paths,
             probe_storage: platform::probe,
-            open_docs: crate::docs_window::launch,
             config,
             config_needs_repair,
             fixture,
@@ -492,11 +489,6 @@ impl Controller {
             Event::Notice(Err(error)) | Event::Catalog(Err(error)) => {
                 self.record(format!("在线数据: {error:#}"));
             }
-            Event::DocumentationOpened(result) => {
-                if let Err(error) = result {
-                    self.failed(ui, "无法打开文档", error);
-                }
-            }
             Event::Stage(step, message) => {
                 ui.set_flow_step(step);
                 ui.set_flow_message(message.into());
@@ -714,11 +706,6 @@ impl Controller {
         }
         if self.busy.is_some() || self.probing && !ui.get_loading() {
             self.notify(ui, "info", "", "请任务结束后再切换页面");
-        } else if page == "Docs" && !self.fixture {
-            let open_docs = self.open_docs;
-            self.spawn(move |sender| {
-                let _ = sender.send(Event::DocumentationOpened(open_docs()));
-            });
         } else if page == PAGE_HPM && self.catalog.is_empty() {
             self.notify(ui, "warning", "", "未获取到模块列表，功能不可用。");
         } else {
@@ -1396,7 +1383,7 @@ impl Controller {
     }
 
     fn open_help_link(&mut self, ui: &AppWindow, reference: &str) -> Result<()> {
-        let base = reqwest::Url::parse(crate::docs_window::DOCS_URL)?
+        let base = reqwest::Url::parse(crate::docs::DOCS_URL)?
             .join(&format!("{}.html", self.help_topic))?;
         let link = base.join(reference).context("文档链接无效")?;
         let internal_id = link

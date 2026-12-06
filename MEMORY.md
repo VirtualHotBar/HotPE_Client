@@ -22,10 +22,22 @@
 - Cross-build verified on 2026-12-06 with WSL cargo 1.98.0:
   `cargo build --locked --release --manifest-path rust/Cargo.toml
   --target x86_64-pc-windows-gnu --no-default-features --features
-  winit-software`, with the mingw linker and `+crt-static`. Outputs are in
-  `out/rust-cross/`: `HotPE_Client.exe` 41 MB sha256 `6a82addb…ebb7` and
-  `HotPE_Docs.exe` 3.5 MB sha256 `aafef4d7…0baa`. This is the software-renderer
-  GNU build; the MSVC/Skia package is not built.
+  winit-software`, with the mingw linker and `+crt-static`. That GNU build is
+  superseded by the native MSVC build below.
+- Native Windows build verified on 2026-12-06 with Rust 1.100.1 MSVC:
+  `cargo build --release --manifest-path rust/Cargo.toml
+  --no-default-features --features winit-software`. Outputs are in
+  `rust/target/release/`; the packaged archive is
+  `HotPE_Client.7z` 15,209,453 bytes sha256 `50e572e6…6dfa` with 44 verified
+  members. The MSVC build dynamically links the Visual C++ runtime.
+- Docs on Windows now embed the system WebView2 as a child window over the
+  client content area (`rust/src/docs/webview.rs`). Leaving the Docs page or
+  showing a dialog/notification hides the child; returning restores the same
+  page. WebView2 initialization failure opens the default browser through
+  `rust/src/docs/browser.rs`. The separate `HotPE_Docs.exe`, its launcher and
+  the Linux WebKitGTK helper were removed; Linux uses the built-in offline
+  docs page. WebView2 runs inside the elevated client, which Microsoft advises
+  against for a WebView2 host; this remains a documented security limitation.
 - User data stays outside Git: `resources/config.json`, `resources/files/`,
   `resources/temp/` and `out/`. The shipped tools in `resources/tools/` are
   tracked and must stay architecture-compatible (the set mixes x64 and x86

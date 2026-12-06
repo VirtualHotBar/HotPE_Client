@@ -29,7 +29,6 @@ function Read-Observation {
 
 $files = @(
     'HotPE_Client.exe',
-    'resources/tools/docs/HotPE_Docs.exe',
     'resources/tools/docs/WebView2Loader.dll'
 )
 $candidate = foreach ($relativePath in $files) {

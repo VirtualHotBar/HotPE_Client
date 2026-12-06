@@ -2,7 +2,7 @@
 #![allow(non_snake_case)] // Preserve the legacy portable executable name.
 
 mod controller;
-mod docs_window;
+mod docs;
 mod window_frame;
 
 use hotpe_client::{help, local, online, platform};
@@ -40,20 +40,6 @@ fn run() -> Result<()> {
                 root = Some(PathBuf::from(args.next().context("--root needs a path")?));
             }
             Some("--fixture") => fixture = true,
-            #[cfg(target_os = "linux")]
-            Some(
-                mode @ (docs_window::LINUX_HELPER_ARG | docs_window::LINUX_SUPERVISED_HELPER_ARG),
-            ) => {
-                anyhow::ensure!(
-                    root.is_none() && !fixture && args.next().is_none(),
-                    "unexpected documentation argument"
-                );
-                return if mode == docs_window::LINUX_SUPERVISED_HELPER_ARG {
-                    docs_window::run_supervised_linux_helper()
-                } else {
-                    docs_window::launch()
-                };
-            }
             Some("--apply-update") => {
                 let root = PathBuf::from(args.next().context("missing application directory")?);
                 let stage = PathBuf::from(args.next().context("missing update stage")?);
@@ -109,18 +95,27 @@ fn run() -> Result<()> {
     let timer = slint::Timer::default();
     let weak_window = window.as_weak();
     let event_state = Rc::clone(&controller);
+    #[cfg(windows)]
+    let docs_view = Rc::new(RefCell::new(docs::DocsWebView::new(fixture)));
+    #[cfg(windows)]
+    let docs_tick = Rc::clone(&docs_view);
     timer.start(
         slint::TimerMode::Repeated,
         Duration::from_millis(60),
         move || {
             if let Some(window) = weak_window.upgrade() {
                 event_state.borrow_mut().tick(&window);
+                #[cfg(windows)]
+                docs_tick.borrow_mut().sync(&window);
             }
         },
     );
 
     controller.borrow_mut().start(&window);
-    window.run().context("HotPE Client 界面运行失败")
+    let result = window.run().context("HotPE Client 界面运行失败");
+    #[cfg(windows)]
+    docs_view.borrow_mut().shutdown();
+    result
 }
 
 #[cfg(windows)]
@@ -148,8 +143,7 @@ fn windows_ui_fonts() -> Result<(&'static str, &'static str)> {
         .all(|&generic| fonts.generic_families(generic).next().is_none());
     if generic_fallback_needed {
         // Slint also needs a generic fallback for text requesting an absent family, such as emoji.
-        let bundled_font: &'static [u8] =
-            include_bytes!("../ui/fonts/HarmonyOS_Sans_Regular.ttf");
+        let bundled_font: &'static [u8] = include_bytes!("../ui/fonts/HarmonyOS_Sans_Regular.ttf");
         let registered =
             fonts.register_fonts(fontique::Blob::new(std::sync::Arc::new(bundled_font)), None);
         anyhow::ensure!(!registered.is_empty(), "无法加载内置字体");

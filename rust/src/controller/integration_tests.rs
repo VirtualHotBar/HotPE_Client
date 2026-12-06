@@ -263,7 +263,7 @@ fn startup_keeps_home_hidden_until_its_initial_online_check_finishes() -> Result
 }
 
 #[test]
-fn offline_start_keeps_the_local_image_and_routes_the_documentation_request() -> Result<()> {
+fn offline_start_keeps_the_local_image_and_opens_the_documentation_page() -> Result<()> {
     i_slint_backend_testing::init_no_event_loop();
     let temporary = tempfile::tempdir()?;
     let paths = LocalPaths::new(temporary.path().to_owned());
@@ -277,8 +277,7 @@ fn offline_start_keeps_the_local_image_and_routes_the_documentation_request() ->
     config.settings.api_base = "http://127.0.0.1:0/".into();
     config.save(&paths.config)?;
 
-    let mut controller = Controller::new(paths.root, false)?;
-    controller.open_docs = || anyhow::bail!("系统文档打开测试");
+    let controller = Controller::new(paths.root, false)?;
     let state = RefCell::new(controller);
     let window = AppWindow::new()?;
     state.borrow_mut().start(&window);
@@ -294,11 +293,8 @@ fn offline_start_keeps_the_local_image_and_routes_the_documentation_request() ->
     assert_eq!(fs::read(image)?, image_bytes);
 
     state.borrow_mut().action(&window, "navigate", "Docs");
-    assert_eq!(window.get_active_page().as_str(), "Home");
-    wait_until(&state, &window, "等待文档启动结果", |_, window| {
-        window.get_notification_title() == "无法打开文档"
-    })?;
-    assert_eq!(window.get_notification_text().as_str(), "系统文档打开测试");
+    assert_eq!(window.get_active_page().as_str(), "Docs");
+    assert_eq!(window.get_notification_title().as_str(), "在线服务暂不可用");
     Ok(())
 }
 

@@ -13,7 +13,7 @@ native-ui = ["_ui", "slint/renderer-skia-software"]
 winit-software = ["_ui", "slint/renderer-software"]
 _ui = [
     "dep:slint", "dep:slint-build", "dep:rfd", "dep:embed-resource", "dep:open",
-    "dep:libloading", "dep:windows", "dep:webview2-com",
+    "dep:windows", "dep:webview2-com",
     "windows-sys/Win32_System_Com", "windows-sys/Win32_UI_Shell",
     "windows-sys/Win32_System_LibraryLoader", "windows-sys/Win32_UI_WindowsAndMessaging",
     "windows-sys/Win32_Graphics_Gdi",
@@ -23,12 +23,6 @@ _ui = [
 name = "HotPE_Client"
 path = "src/main.rs"
 required-features = ["_ui"]
-
-[[bin]]
-name = "HotPE_Docs"
-path = "src/docs_main.rs"
-required-features = ["_ui"]
-test = false
 
 [dependencies]
 anyhow = "1"
@@ -43,9 +37,6 @@ tempfile = "3"
 
 [target.'cfg(not(windows))'.dependencies]
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "gzip", "json", "rustls-tls", "rustls-tls-native-roots"] }
-
-[target.'cfg(target_os = "linux")'.dependencies]
-libloading = { version = "0.8", optional = true }
 
 [target.'cfg(windows)'.dependencies]
 encoding_rs = "0.8"

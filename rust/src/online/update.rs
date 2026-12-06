@@ -999,7 +999,7 @@ cp "$(dirname "$0")/replacement.7z" "$dir/$out"
     #[test]
     fn restores_previous_program_even_if_failed_replacement_cannot_be_preserved() -> Result<()> {
         let directory = tempfile::tempdir()?;
-        let root = directory.path().join("root");
+        let root = directory.path().canonicalize()?.join("root");
         let stage = root.join("resources/temp/stage-test");
         let payload = stage.join("payload");
         fs::create_dir_all(&payload)?;
@@ -1014,7 +1014,10 @@ cp "$(dirname "$0")/replacement.7z" "$dir/$out"
             bail!("startup failed");
         })
         .expect_err("startup failure should be reported");
-        assert!(error.downcast_ref::<PreviousVersionRestored>().is_some());
+        assert!(
+            error.downcast_ref::<PreviousVersionRestored>().is_some(),
+            "{error:#}"
+        );
         assert_eq!(fs::read(root.join(PROGRAM))?, b"old program");
         assert_eq!(
             fs::read(root.join("resources/config.json"))?,
@@ -1031,7 +1034,7 @@ cp "$(dirname "$0")/replacement.7z" "$dir/$out"
     fn restores_previous_tools_even_if_the_rejected_directory_cannot_return_to_stage() -> Result<()>
     {
         let directory = tempfile::tempdir()?;
-        let root = directory.path().join("root");
+        let root = directory.path().canonicalize()?.join("root");
         let stage = root.join("resources/temp/stage-test");
         let payload = stage.join("payload");
         let staged_tools = payload.join("resources/tools");
@@ -1050,7 +1053,10 @@ cp "$(dirname "$0")/replacement.7z" "$dir/$out"
             bail!("startup failed");
         })
         .expect_err("startup failure should be reported");
-        assert!(error.downcast_ref::<PreviousVersionRestored>().is_some());
+        assert!(
+            error.downcast_ref::<PreviousVersionRestored>().is_some(),
+            "{error:#}"
+        );
         assert_eq!(fs::read(root.join(PROGRAM))?, b"old program");
         assert_eq!(
             fs::read(root.join("resources/config.json"))?,
@@ -1077,7 +1083,7 @@ cp "$(dirname "$0")/replacement.7z" "$dir/$out"
     #[test]
     fn deployment_keeps_settings_and_rolls_back_short_start_failure() -> Result<()> {
         let directory = tempfile::tempdir()?;
-        let root = directory.path().join("root");
+        let root = directory.path().canonicalize()?.join("root");
         let stage = root.join("resources/temp/stage-test");
         let payload = stage.join("payload");
         fs::create_dir_all(payload.join("resources/tools"))?;
@@ -1119,13 +1125,8 @@ cp "$(dirname "$0")/replacement.7z" "$dir/$out"
     }
 
     #[test]
-    fn deployment_swaps_docs_helper_loader_and_notices_with_their_tools() -> Result<()> {
+    fn deployment_swaps_webview_loader_and_notices_with_their_tools() -> Result<()> {
         let docs_files: &[(&str, &[u8], &[u8])] = &[
-            (
-                "resources/tools/docs/HotPE_Docs.exe",
-                b"MZ previous Docs helper",
-                b"MZ updated Docs helper",
-            ),
             (
                 "resources/tools/docs/WebView2Loader.dll",
                 b"MZ previous Microsoft loader",
@@ -1156,7 +1157,7 @@ cp "$(dirname "$0")/replacement.7z" "$dir/$out"
             Ok(())
         };
 
-        for (had_docs, launch_succeeds) in [(false, true), (true, false)] {
+        for (had_loader, launch_succeeds) in [(false, true), (true, false)] {
             let directory = tempfile::tempdir()?;
             let root = directory.path().canonicalize()?.join("app");
             let stage = root.join("resources/temp/stage-test");
@@ -1170,7 +1171,7 @@ cp "$(dirname "$0")/replacement.7z" "$dir/$out"
                 write(&payload, relative, b"packaged defaults")?;
             }
             for &(relative, old, new) in docs_files {
-                if had_docs {
+                if had_loader {
                     write(&root, relative, old)?;
                 }
                 write(&payload, relative, new)?;

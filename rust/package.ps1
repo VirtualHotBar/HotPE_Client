@@ -15,9 +15,9 @@ pwsh -File rust/package.ps1 -Renderer Software -OutputDirectory C:/build/HotPE-S
 pwsh -File rust/package.ps1 -WebView2SdkPackage C:/downloads/Microsoft.Web.WebView2.nupkg
 
 The default output is out/rust/HotPE_Client.7z. It contains a single
-HotPE_Client directory with the client, Docs helper, and bundled tools.
-The script builds on x64 Windows using Rust and the bundled 7-Zip. It uses
-the SDK archive pinned in webview2-loader.json for the optional Docs loader.
+HotPE_Client directory with the client and bundled tools. The script builds
+on x64 Windows using Rust and the bundled 7-Zip. It uses the SDK archive
+pinned in webview2-loader.json for the embedded Docs WebView2 loader.
 #>
 [CmdletBinding()]
 param(
@@ -38,8 +38,6 @@ $Repository = Split-Path -Parent $PSScriptRoot
 $Manifest = Join-Path $PSScriptRoot 'Cargo.toml'
 $Program = 'HotPE_Client.exe'
 $Application = 'HotPE_Client'
-$DocsProgram = 'HotPE_Docs.exe'
-$DocsApplication = 'HotPE_Docs'
 $DocsTools = 'resources/tools/docs'
 $SevenZip = Join-Path $Repository 'resources/tools/7z/7z.exe'
 $RendererArgs = @()
@@ -102,7 +100,7 @@ function Export-WebView2Files {
 
 Push-Location -LiteralPath $Repository
 try {
-    $BuildOutput = & cargo build --locked --release --manifest-path $Manifest --message-format=json-render-diagnostics --bin $Application --bin $DocsApplication @RendererArgs
+    $BuildOutput = & cargo build --locked --release --manifest-path $Manifest --message-format=json-render-diagnostics --bin $Application @RendererArgs
     $BuildExitCode = $LASTEXITCODE
     $Executables = @{}
     foreach ($Line in $BuildOutput) {
@@ -112,7 +110,7 @@ try {
         }
         if (
             $Entry.reason -eq 'compiler-artifact' -and
-            @($Application, $DocsApplication) -ccontains $Entry.target.name -and
+            $Entry.target.name -ceq $Application -and
             $Entry.target.kind -contains 'bin' -and
             $Entry.executable
         ) {
@@ -120,14 +118,12 @@ try {
         }
     }
     $Executable = $Executables[$Application]
-    $DocsExecutable = $Executables[$DocsApplication]
     if (
         $BuildExitCode -ne 0 -or
-        -not $Executable -or -not $DocsExecutable -or
-        [IO.Path]::GetFileName($Executable) -cne $Program -or
-        [IO.Path]::GetFileName($DocsExecutable) -cne $DocsProgram
+        -not $Executable -or
+        [IO.Path]::GetFileName($Executable) -cne $Program
     ) {
-        throw "The Rust build did not produce $Program and $DocsProgram."
+        throw "The Rust build did not produce $Program."
     }
 
     $Compiler = & rustc -vV
@@ -166,7 +162,6 @@ try {
     try {
         $null = [IO.Directory]::CreateDirectory($Payload)
         Copy-PackageFile $Executable (Join-Path $Payload $Program)
-        Copy-PackageFile $DocsExecutable (Join-Path $Payload "$DocsTools/$DocsProgram")
         Copy-PackageFile (Join-Path $Repository 'LICENSE') (Join-Path $Payload 'LICENSE')
         Copy-PackageFile (Join-Path $PSScriptRoot 'ui/SEMI-ICONS-LICENSE.txt') (Join-Path $Payload 'licenses/Semi-Icons.txt')
         Copy-PackageFile (Join-Path $PSScriptRoot 'ui/ICON-PARK-LICENSE.txt') (Join-Path $Payload 'licenses/IconPark.txt')
@@ -209,8 +204,8 @@ try {
 
 Extract the complete HotPE_Client folder and run HotPE_Client.exe.
 The native interface is built with Rust and Slint.
-Docs uses the installed WebView2 Runtime when available and opens in the
-default browser otherwise.
+The Docs page embeds the installed WebView2 Runtime and opens the official
+site in the default browser when WebView2 is unavailable.
 
 ## Portable data
 
@@ -245,7 +240,6 @@ are under licenses/.
             if (
                 $Paths -cnotcontains "$Application/$Program" -or
                 $Paths -cnotcontains "$Application/resources/tools/7z/7z.exe" -or
-                $Paths -cnotcontains "$Application/$DocsTools/$DocsProgram" -or
                 $Paths -cnotcontains "$Application/$DocsTools/WebView2Loader.dll" -or
                 $Paths -cnotcontains "$Application/licenses/MiniSearch-MIT.txt" -or
                 @($Paths | Where-Object { $_ -cne $Application -and -not $_.StartsWith("$Application/") }).Count -ne 0

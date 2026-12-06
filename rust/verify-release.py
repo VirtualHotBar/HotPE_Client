@@ -13,9 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = "HotPE_Client"
 PROGRAM = f"{ROOT}.exe"
-DOCS_PROGRAM = "HotPE_Docs.exe"
 DOCS_TOOLS = "resources/tools/docs"
-DOCS_PROGRAM_PATH = f"{DOCS_TOOLS}/{DOCS_PROGRAM}"
 WEBVIEW2_LOADER_PATH = f"{DOCS_TOOLS}/WebView2Loader.dll"
 BROWSER_DLLS = ("chrome", "chromium", "electron", "webview2", "libcef", "msedge", "mshtml", "ieframe")
 WINDOWS_DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|CLOCK\$|(?:COM|LPT)[1-9¹²³])", re.IGNORECASE)
@@ -248,21 +246,17 @@ def verify_imports(program: str, image: PeImage) -> None:
         print(f"{program} {mode} DLL imports: {', '.join(names) if names else '(none)'}")
 
 
-def verify_release(repo: Path, exe: Path, docs_exe: Path, archive: Path, seven_zip: Path) -> None:
+def verify_release(repo: Path, exe: Path, archive: Path, seven_zip: Path) -> None:
     image = PeImage(exe.read_bytes())
     image.verify_manifest()
     icons = image.verify_icon((repo / "logo.ico").read_bytes())
     print(f"{PROGRAM} PE32+ AMD64 GUI, expected manifest and {icons} project icon images")
     verify_imports(PROGRAM, image)
-    docs_image = PeImage(docs_exe.read_bytes())
-    docs_image.verify_manifest(level="asInvoker", per_monitor_v2=False)
-    print(f"{DOCS_PROGRAM} PE32+ AMD64 GUI and asInvoker manifest")
-    verify_imports(DOCS_PROGRAM, docs_image)
 
     with archive.open("rb") as stream:
         require(stream.read(len(ARCHIVE_MAGIC)) == ARCHIVE_MAGIC, "archive is not a 7-Zip file")
     entries = read_archive_listing(seven_zip, archive)
-    sources = {f"{ROOT}/{PROGRAM}": exe, f"{ROOT}/{DOCS_PROGRAM_PATH}": docs_exe}
+    sources = {f"{ROOT}/{PROGRAM}": exe}
     for relative, source in NOTICE_SOURCES.items():
         sources[f"{ROOT}/{relative}"] = repo / source
     tool_paths = subprocess.run(
@@ -277,7 +271,7 @@ def verify_release(repo: Path, exe: Path, docs_exe: Path, archive: Path, seven_z
     sdk = json.loads((repo / "rust/webview2-loader.json").read_text(encoding="utf-8"))
     require(
         any(entry["destination"] == WEBVIEW2_LOADER_PATH for entry in sdk["files"]),
-        "the pinned WebView2 loader must be adjacent to the Docs helper",
+        "the pinned WebView2 loader must be packaged under resources/tools/docs",
     )
     for entry in sdk["files"]:
         expected[f"{ROOT}/{entry['destination']}"] = entry["sha256"]
@@ -302,14 +296,12 @@ def verify_release(repo: Path, exe: Path, docs_exe: Path, archive: Path, seven_z
         require(archived_digest(seven_zip, archive, name) == digest, f"archive file differs from source: {name}")
     print(f"Verified {len(expected)} archive members against input files")
     print(f"EXE     {expected[f'{ROOT}/{PROGRAM}']}  {exe}")
-    print(f"DOCS    {expected[f'{ROOT}/{DOCS_PROGRAM_PATH}']}  {docs_exe}")
     print(f"ARCHIVE {digest_file(archive)}  {archive}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", required=True, type=Path)
-    parser.add_argument("--docs-exe", type=Path, help=f"default: {DOCS_PROGRAM} next to --exe")
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--seven-zip", type=Path, help="default: the bundled Windows 7-Zip executable")
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
@@ -317,9 +309,8 @@ def main() -> None:
     repo = args.repo.resolve()
     seven_zip = args.seven_zip or (repo / "resources/tools/7z/7z.exe")
     exe = args.exe.resolve()
-    docs_exe = args.docs_exe or exe.with_name(DOCS_PROGRAM)
     try:
-        verify_release(repo, exe, docs_exe.resolve(), args.archive.resolve(), seven_zip.resolve())
+        verify_release(repo, exe, args.archive.resolve(), seven_zip.resolve())
     except (OSError, ValueError, struct.error, ET.ParseError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"release check failed: {error}\n")
 

@@ -19,12 +19,12 @@
 | 下载模块 | 目录页内约 120 px 分类栏，长列表用约 70 px 的可见行渲染。条目显示名称、版本、作者、容量、简介，过长内容省略并可查看全文。行内显示下载、已安装、进度或失败。标题栏回车跳到搜索分类，按名称、简介、作者作不区分大小写匹配，跳过推荐分类。 | 空目录、正常分类、多行滚动、无结果、输入法组合与回车、清空搜索、已装或已禁用模块、新任务、进行中和失败。 [下载模块页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/hpm/hpmDl.tsx) |
 | 模块管理 | 已启用和已禁用两组默认展开，标题显示数量。条目显示名称、版本、作者、容量和预装标记。启用条目可禁用和删除，禁用条目可启用和删除。 | 空列表、分组折叠、预装与用户模块、大小写不同后缀、文件被锁定、同名冲突、启用、禁用、删除、切换 PE 安装后刷新。 [模块管理页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/hpm/hpmMgr.tsx) · [文件操作](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/hpm/setHpm.ts) |
 | 任务管理 | 保留请求中、下载百分比、速度、预计时间、已下和总容量、失败详情。失败项可重试，任务可取消，成功后从任务列表移除并刷新模块列表及徽标。 | 至少两个并发任务、单条取消、失败重试、导航离开后返回、快速反复点击、任务期间切换目标 PE 或拔盘。 [任务管理页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/hpm/taskMgr.tsx) · [下载队列](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/hpm/hpmDl.ts) |
-| 文档 | 保留侧栏「文档」与设置「HotPE 文档」入口，优先用系统原生 WebView 窗口打开官方站点。 | 验证 WebView 可用及初始化失败两条路径，并检查两个入口、相同 URL 和浏览器回退次数。固定的原生文档保留在视觉与离线回归夹具。 [旧文档页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/docs.tsx) · [启动器](../rust/src/docs_window/mod.rs) |
+| 文档 | 保留侧栏「文档」与设置「HotPE 文档」入口，在客户端内容区嵌入已安装的系统 WebView2 显示官方站点。 | 验证 WebView2 可用及初始化失败两条路径，并检查两个入口、相同 URL、页面切换和浏览器回退次数。固定的原生文档保留在视觉与离线回归夹具。 [旧文档页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/docs.tsx) · [嵌入视图](../rust/src/docs/webview.rs) |
 | 设置 | 默认展开 PE 设置、客户端设置、关于。PE 设置有 JPG 选择和预览，系统安装可设置 3–600 秒引导等待。客户端设置有 16／32／64／128 下载线程、浅色／深色／跟随系统、当前目标 PE 和切换入口。保留两组保存动作、项目链接、版本和配置文件编辑入口。 | 路径无效与图片取消、壁纸预览与重启后持久化、系统与 U 盘设置差异、选择多个 PE 中任一项、自动主题和显式主题、分别保存两组配置、无 PE 时提示、日志与诊断入口。 [设置页](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/page/setting.tsx) · [设置保存](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/setting/setting.ts) · [主题](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/setting/themeMode.ts) |
 
 ### 文档与外部链接
 
-两个入口统一打开 `https://docs.hotpe.top/`。Windows 由桌面 Shell 启动 `asInvoker` 文档窗口，加载已安装的 WebView2。Linux 文档窗口动态加载系统 WebKitGTK。启动或初始化失败时调用默认浏览器打开同一地址，Windows 直接使用系统 Shell 的 `ShellExecuteExW`。Shell 拒绝请求时报告其错误。正常关闭和普通网页网络错误沿用 WebView 行为。在文档中点击需要新窗口的 HTTP(S) 链接时，由默认浏览器打开目标地址。项目站点和其它外部链接沿用系统默认处理程序。随源码保留 34 篇固定文档及索引，用于 `--fixture` 的离线渲染和原生界面对照。 [文档启动器](../rust/src/docs_window/mod.rs) · [浏览器回退](../rust/src/docs_window/fallback.rs) · [夹具来源](../rust/help/README.md) · [官方文档](https://docs.hotpe.top/)
+两个入口统一在客户端内容区打开 `https://docs.hotpe.top/`。Windows 以 Slint 窗口为父窗口，在侧栏右侧的内容区嵌入系统 WebView2；文档页、弹窗和通知切换时同步隐藏或恢复该子窗口。WebView2 加载器缺失、运行时不可用或初始化超时时，调用默认浏览器打开同一地址，主窗口保留内置文档页。Windows 直接使用系统 Shell 的 `ShellExecuteExW`；Shell 拒绝请求时报告其错误。普通网页导航和网络错误留在 WebView2 内，需要新窗口的 HTTP(S) 链接交给默认浏览器。Linux 使用内置离线文档页。项目站点和其它外部链接沿用系统默认处理程序。随源码保留 34 篇固定文档及索引，用于 `--fixture` 的离线渲染和原生界面对照。 [嵌入视图](../rust/src/docs/webview.rs) · [浏览器回退](../rust/src/docs/browser.rs) · [夹具来源](../rust/help/README.md) · [官方文档](https://docs.hotpe.top/)
 
 旧版开发工具依赖 Chromium。新版用原生日志、错误详情和诊断入口保留排查用途。旧版设置页的「测试」调用为空，迁移时按旧操作入口和实际行为核对。 [错误显示](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/log.ts) · [旧测试入口](https://github.com/VirtualHotBar/HotPE_Client/blob/archive/electron-20261206/src/view/controller/test.ts)
 
@@ -149,12 +149,8 @@ python3 docs/check-rust-parity.py
 | Linux 首页公告底色 | 首页根据公告类型使用旧版 Semi 2.88.3 的警告、成功和危险底色。用原版公告 DOM 的计算颜色对照原生截图。浅色三种对应色完全一致，深色合成后每个色道的差异最多为 1。普通信息和无公告截图逐像素一致。45 个夹具在 100% 和 125% 下生成 90 张截图，之前的 86 张全部逐像素一致，新增四张警告公告截图。 [首页组件](../rust/ui/pages.slint) · [视觉夹具](../rust/visual/fixtures.json) |
 | Rust 构建与代码检查 | Debian 上构建 x86_64 原生可执行文件，通过命令入口验证、rustfmt 和 Clippy 全目标严格检查。在隔离的 Xvfb 中运行 `--fixture`，并用回环 API 打开实际更新弹窗。截图确认两次 Tab 后按 Enter 会关闭弹窗，点击原生关闭控件后进程正常退出。检查产物的动态库列表未发现 Chromium、Electron、WebView 或 WebKit。 |
 | Linux 夹具离线标题跳转 | 前一轮 `winit-software` 构建 `eeee115e…` 在隔离 Xvfb 以 `--fixture` 运行。搜索「审核结果」后用回车或鼠标打开标题，阅读区逐像素一致。加入全角引号后结果相同，无 IPv4 或 IPv6 连接，退出码为 0。 |
-| Linux 系统文档回退 | `winit-software` 发布构建 `44c16d0d…` 在缺少 WebKitGTK 的环境中正常启动。实际点击侧栏以及设置里的文档入口，各向系统浏览器打开器的测试替身传入一次 `https://docs.hotpe.top/`，主窗口留在原页面，两次辅助进程退出后均被回收。`e2ee9d78…` 另实测实际 `xdg-open` 通过隔离的桌面 HTTPS 默认关联准确分派一次官网地址，辅助命令拒绝额外 URL 参数。 [Linux 窗口](../rust/src/docs_window/linux.rs) |
-| Linux 系统 WebKitGTK 实测 | 使用 Debian 签名软件包提供的 GTK3 和 WebKitGTK 4.1（2.54.0），在隔离的 Xvfb 显示器运行 `winit-software` 构建 `3a5b9e90…`。侧栏及设置入口在 WebKitGTK 实际渲染官方文档首页。点击「开始阅读」时同一窗口渲染导览页，随后通过窗口关闭事件退出，退出码为 0。 [Linux 窗口](../rust/src/docs_window/linux.rs) |
-| Linux 文档新窗口链接 | `e2ee9d78…` 实测点击官网「查看仓库」时留在原页面，默认浏览器关联未收到请求。修复后 `69a43cf4…` 在真实 WebKitGTK 4.1 点击同一链接，通过真实 `xdg-open` 及隔离 HTTPS 关联只传递一次 `https://github.com/VirtualHotBar/HotPEToolBox`。当前窗口仍显示首页，点击「开始阅读」会在原窗口进入导览。实际 WebKitGTK 的无网络本地夹具也覆盖定时弹窗、脚本弹窗、文件链接和站内锚点。WebKitGTK 4.0 使用模拟运行时覆盖信号。 [Linux 窗口](../rust/src/docs_window/linux.rs) · [网址校验](../rust/src/docs_window/fallback.rs) |
-| Linux WebKitGTK 启动超时 | 首先加载本地 `about:blank` 确认 WebKitGTK 就绪，12 秒内无回调时打开默认浏览器。通过真实 GTK/Xvfb 和模拟 WebKit 的 9 项窗口夹具验证。无启动回调时约 12.13 秒只回退一次。用户关窗和就绪后的页面网络失败保留 WebView 会话的正常处理。 [启动探测](../rust/src/docs_window/linux.rs) |
-| Linux WebKitGTK 就绪前进程退出 | 旧候选加载了真实 WebKitGTK 库却缺少伴随网络进程时，辅助进程异常退出，默认浏览器回退未触发。`winit-software` 构建 `3a5b9e90…` 的侧栏和设置入口在同一缺损环境重测，每个入口都只向默认浏览器测试替身传入一次官网地址，主页面保持原位。缺少 WebKitGTK 库时结果一致。父进程另给就绪前的辅助进程设 15 秒上限，以处理 GTK 探测开始前的卡住。Rust 进程测试与 GTK/Xvfb 夹具覆盖超时、正常关闭、就绪前后异常退出及子进程继承状态通道。 [文档启动器及测试](../rust/src/docs_window/mod.rs) |
 | Rust 自动测试 | Debian 上的 `winit-software` 和 Skia CPU 分别通过 242 项测试。软件渲染版通过 `-D warnings` 的全目标 Clippy。覆盖原生鼠标和键盘、窗口角部命中、模块搜索和分类焦点、系统文档启动、浏览器回退与新窗口地址校验、文档夹具的排序和标题跳转、安装条件和结果提示、PE 卷标识及盘符复用、USB 最终布局与 UEFI 默认引导文件、OmniFs 清单解析和目标冲突、启动 API、当前与旧公告结构、gzip 解码、更新响应编码与续传保护、部分不可读的 ISO 缓存、PE 和 HPM 下载、同盘双卷同名任务、主动取消、关闭后续传、失败诊断、旧模块修改时间、便携配置兼容、客户端部署回退、系统卷设置、BCD 归属校验和卸载回退。 |
+| Windows MSVC 内嵌文档测试 | Windows 10.0.26300 x64、Rust 1.100.1 MSVC 的 `winit-software` 构建通过 182 项库测试和 20 项主程序测试；已知的 `chunks_exact_to_as_chunks` 样式告警单独排除后，全目标严格 Clippy 通过。文档嵌入使用系统 WebView2 158.0.4370.61 和随包加载器 1.0.4370.26。窗口内容区实际渲染官网首页，切换到设置后 WebView2 子窗口隐藏，返回文档后恢复同一页面。独立 `HotPE_Docs.exe` 不再构建。 [嵌入视图](../rust/src/docs/webview.rs) · [打包脚本](../rust/package.ps1) |
 | Windows 目标静态检查 | 含最新 OmniFs 卷核对和进程作业的源码通过 x64 MSVC 核心全目标检查。该目标的严格 Clippy 在既有磁盘接口字符解码处报告 `chunks_exact_to_as_chunks`，单独排除这条样式告警后通过。上一轮 i686 MSVC `winit-software` 通过全目标离线检查，i686 GNU 软件界面完成链接。32 位便携发行包待验收，随包外部工具混有 x86 和 x64。默认 Skia CPU 发行物的 MSVC 链接待可用的 Microsoft CRT 和 Windows SDK 导入库。 |
 | Windows 图标和清单 | 在 Linux 用 LLVM 19 把项目资源编译进 x64 GUI PE 夹具。GNU x64 候选客户端用 MinGW 资源编译器链接同一份资源。两种产物的 PE 资源表均包含 9 张原版图标和 `requireAdministrator`、`PerMonitorV2` 清单。 |
 | Windows PowerShell 语法与便携打包 | 用 PowerShell 解析磁盘清单及打包脚本。用 Linux 版 7-Zip 对含上述 PE 夹具和实际 Windows 工具的归档做完整性及解包检查，验证 SHA-256、目录结构、文件内容、数据排除及失败时保留旧包。正式客户端的归档和 Windows 打包待验证。 |
@@ -181,12 +177,7 @@ python3 docs/check-rust-parity.py
 | WinPE 离线 BCD 的完整条目事务 | 官方 AMD64 WinPE 的系统 `bcdedit.exe` 在明确指定的 X: RAM 副本中创建 HotPE UEFI 加载器与 SDI 选项，逐项读回指向 C: 的 WIM `device`、`osdevice`、加载器路径及 SDI 分区。原默认项保留，HotPE 加在显示顺序末尾。验证超时 3 秒和 9 秒后删除新条目并恢复原超时。最终全量清单及启动管理器清单均与变更前逐字节一致，启动盘和输入盘零写入。此项验收实际 BCDEdit 的离线事务，桌面默认存储和固件启动另行验收。 [系统 BCD 操作](../rust/src/platform/windows/system.rs) |
 | 真实 WinPE 的 DiskPart 分区子流程 | 另接仅供分区实验的 3 GiB QEMU 磁盘，用原生存储查询独立确认 Windows 磁盘号 3、USB 总线和序列号 `HPQASCRIPT03`。独立调用客户端使用的分区命令序列，DiskPart 返回 0。离线检查 QCOW2 无错误，MBR 第 1 分区为 2,045 MiB、`0x07` exFAT、非活动，第 2 分区为 1,024 MiB、`0x0C` FAT32、活动。写入前后核对原 3 GiB 测试盘仍为零写入。在 USB 启动的独立 WinPE 客体继承该盘的副本，重新核对相同设备序列号及分区范围，通过 DiskPart 移除 EFI 临时盘符、切换到 `0xEF`，并在另一覆盖层上还原。两次调用均退出 0。离线读回确认封闭后的 FAT32 分区仍为活动，还原后的磁盘只有一个非活动 `0x07` exFAT 主分区。启动盘、原测试 U 盘和工作盘的 QEMU 写入计数均为 0，只读启动盘的 SHA-256 相同。以上为 DiskPart 子流程，客户端完整制作、免格更新、还原、BOOTICE 引导仍继续验收。 [分区脚本生成](../rust/src/platform/windows/usb.rs#L1396) |
 | Windows x64 GUI 兼容测试 | 在隔离的 Debian Wine 10.0 中，以 `--fixture` 启动 GNU 候选版。软件渲染器实际显示 900×640 首页，缺少系统表情字体时仍显示彩色字形，能点击进入原生文档并正常关闭，进程退出码为 0。真实 Windows 的启动、系统对话框、权限提升和磁盘流程待实测。 |
-| Windows x64 文档回退兼容测试 | 隔离 Wine 10.0 实际运行 GNU 辅助程序 `8d53005f…`。带官方加载器但无 Evergreen Runtime 时，跟踪确认 DLL 已加载。移除加载器后重跑。两种情况均退出 0，沙箱内模拟的 HTTPS 处理程序各收到一次 `https://docs.hotpe.top/`。真实 Windows 上的 WebView2 窗口、系统默认浏览器和桌面 Shell 身份待实测。 [文档程序](../rust/src/docs_main.rs) |
-| Windows 原生 Shell 文档回退兼容复验 | 隔离 Wine 10.0 运行 GNU 文档助手 `8f19a66d…`。禁用 Wine 的外部浏览器适配，系统 HTTPS 关联指向测试登记器。带官方 Loader 但无 Evergreen 与移除 Loader 两种情况下，助手均退出 0，登记器各收到且只收到一次 `https://docs.hotpe.top/`。加载跟踪分别核对了 Loader 在位和缺失的情形，并记录了登记器进程启动。 [Windows 回退](../rust/src/docs_window/fallback.rs) |
-| WinPE 文档默认浏览器交接检查 | 此前的 x64 文档查看器 `8f19a66d…` 使用系统 Shell 回退。在官方 HotPE 251018 WinPE 中，默认 HTTPS 关联原本不存在。为隔离试验设置登记器后，Shell 可查询其关联命令，但文档查看器退出后未产生登记器记录。独立 `ShellExecuteExW` 探针向同一 Shell 请求 `https://docs.hotpe.top/`，系统返回 1155，未启动接收进程。本例保留为未通过的交接验证，完整 Windows 桌面上的默认浏览器和 WebView2 仍待实测。 [Windows 回退](../rust/src/docs_window/fallback.rs) |
-| Windows 文档回退错误读回 | x64 助手 `8fd4ef5a…` 通过 `ShellExecuteExW` 直接请求默认浏览器。在官方 AMD64 WinPE 移除测试副本的 Loader 后强制回退，系统没有 HTTPS 默认关联。助手显示 Loader 错误 126 与 Shell 错误 1155，关闭提示后退出 1。同一助手在隔离 Wine 10.0 的有效 HTTPS 测试关联下复验，官方 Loader 在位或缺失时均退出 0，测试登记器各收到一次准确 URL。完整 Windows 桌面的浏览器和 WebView2 仍待实测。 [Windows 回退](../rust/src/docs_window/fallback.rs) |
-| Windows x64 文档入口兼容测试 | 隔离 Wine 10.0 正常启动 GNU 候选 `ae2582a4…`，随包文档程序和官方加载器均在位。点击侧栏「文档」及设置页「关于」中的「HotPE 文档」，模拟 HTTPS 处理程序各收到一次 `https://docs.hotpe.top/`。主窗口保持原页面，通过标题栏按钮正常关闭，配置逐字节一致。两次回退均由主程序发起。真实 Windows 上 Explorer 启动文档程序和桌面用户权限待实测。 [文档启动器](../rust/src/docs_window/windows_launcher.rs) |
-| Windows x64 文档新窗口链接 | WebView2 使用 `NewWindowRequested` 回调截获新窗口，依照用户手势标志及 HTTP(S) 地址校验交给系统默认浏览器。回调在 STA 线程读取并释放 COM 字符串，浏览器启动在单独线程处理，普通文档导航留在 WebView。MSVC x64 已通过编译检查。真实 WebView2 中点击链接及阻挡脚本弹窗待实测。 [Windows 窗口](../rust/src/docs_window/windows.rs) · [WebView2 事件参数](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2newwindowrequestedeventargs) |
+| Windows 独立文档窗口（已移除） | 旧实现通过桌面 Shell 启动 `asInvoker` 的 `HotPE_Docs.exe`，并为它维护独立的清单、加载器和 Wine/WinPE 回退证据。内嵌 WebView2 取代该方案后，独立程序、启动器和测试夹具已从 `main` 删除，上述旧证据不再代表当前构建。当前 Windows 验证见「Windows MSVC 内嵌文档测试」。 |
 | Windows x64 JPG 对话框兼容测试 | 隔离 Wine 10.0 中使用 GNU 候选 `096cb0ed…` 的 `--fixture` 打开生成的双色 JPG。在实际打开对话框测试 Tab 和 Esc，重新打开后选择文件，确认左右色块随左转变为上下排列。在实际保存对话框确认 Esc 不生成文件，再另存到测试目录，导出与源图逐字节一致。Wine 文件类型筛选标签的中文显示为方框，真实 Windows 的对话框与字体待实测。 |
 | Windows x64 ISO 导出兼容测试 | 在隔离 Wine 10.0 正常启动 GNU 候选 `f0d57163…`，识别缓存中的 ISO9660 镜像。实际保存对话框的两次 Esc 均保留缓存并退出保存。输入相对文件名后导出到隔离桌面，45,056 字节与源 ISO 完全一致。导出完成首次截图后，通知在 8.8 秒时仍可见，10.6 秒时已消失。应用正常退出。真实 Windows 的文件对话框仍待实测。 |
 | Windows x64 暂存自更新兼容测试 | 在隔离 Wine 10.0 用 GNU 候选 `6678c596…` 执行本地暂存更新。成功场景等旧 Windows 进程退出后替换程序，备份旧版，重启并消费更新标记。失败场景的测试程序退出 37，并重建暂存工具目录。更新器报告失败，恢复并重新启动旧版，保留暂存夹具并将失败的工具放入独立恢复目录。两种场景均按哈希核对配置、镜像和客户端缓存及用户文件。旧版和新版的原生关闭均通过。真实 Windows 上的 HTTPS 下载、完整更新链路和重启待实测。 |
@@ -384,19 +375,28 @@ Windows 桌面和 WinPE 的运行条件各自验收。GNU 候选和随包 7-Zip 
 | GNU 候选产物 | 字节 | SHA-256 |
 | --- | ---: | --- |
 | `HotPE_Client.exe` | 41,995,704 | `d76d8101015c26f2a7b77f34d890053797b612f202ca6bba6986dde5d9eb6838` |
-| `HotPE_Docs.exe` | 3,651,640 | `8ae9c571dce180bba3a3445967ab87de1058e724c4c56d13ae2467025c2be4b6` |
 | `HotPE_Client.7z` | 18,418,846 | `6533f4077d74654b146e4a0f783f50606cd5dd5fee53aed807b8a9f91f838b02` |
 
-文档程序通过 Windows 桌面 Shell 以其用户身份启动。查看器以绝对路径动态加载随包的 WebView2 Loader，启动时使用系统已安装的 WebView2。主程序和查看器的导入表均无需 WebView2 DLL。 [清单](../rust/docs-window.manifest) · [桌面 Shell 启动](../rust/src/docs_window/windows_launcher.rs) · [WebView2 窗口](../rust/src/docs_window/windows.rs)
+当前 Windows 构建把文档 WebView2 嵌入主程序内容区，通过绝对路径动态加载随包的 `resources/tools/docs/WebView2Loader.dll`，运行时使用系统已安装的 WebView2。主程序导入表不需要 WebView2 DLL，也不再包含独立文档程序。 [嵌入视图](../rust/src/docs/webview.rs) · [浏览器回退](../rust/src/docs/browser.rs) · [加载器清单](../rust/webview2-loader.json)
+
+### Windows MSVC 内嵌文档构建
+
+2026-12-06 在 Windows 10.0.26300 x64 用 Rust 1.100.1 MSVC 构建 `winit-software` 发布版，并以固定版本的 Microsoft WebView2 SDK 加载器打包。实际窗口在 900×640 逻辑尺寸、150% 缩放下把官网首页绘制在侧栏右侧的内容区；切换到设置页时 WebView2 子窗口隐藏，返回文档页后恢复同一页面。便携归档通过 `rust/verify-release.py`，共 44 个成员，不含 `HotPE_Docs.exe`。
+
+| MSVC 软件渲染产物 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| `HotPE_Client.exe` | 22,551,552 | `d793ea384f7bb82ae33a1e55a31f2c5b1e62f96d90661795487f600a76baaf05` |
+| `HotPE_Client.7z` | 15,209,453 | `50e572e6f066cd0513c80098b6479f79edb15b56d968078eed9645ac15026dfa` |
+
+该 MSVC 构建动态链接 `VCRUNTIME140.dll` 和 Universal CRT；发布机器需要 Microsoft Visual C++ 运行库。嵌入式 WebView2 运行在客户端自身进程内，而当前客户端清单要求管理员权限。微软建议 WebView2 宿主使用标准用户完整性；本轮按嵌入式区域布局实现，禁用宿主对象、Web 消息和开发者工具，但提权宿主仍是剩余安全风险。 [WebView2 安全建议](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security#recommended-privilege-level-for-webview2-host-applications)
 
 ### i686 GNU 链接验证
 
-使用匹配版本的 Rust i686 GNU 标准库和 Debian 签名索引中的 MinGW i686 工具，在 Linux 将合入 OmniFs 回退之前的源码链接为 `winit-software` release。两个产物均为 i386 PE32 GUI，权限和 DPI 清单与源码一致，主程序 9 张图标通过比对，两个程序均导入 `ShellExecuteExW`。普通与延迟导入表均未发现浏览器或 GNU 动态运行库。相同构建输入也通过了 `i686-pc-windows-msvc --all-targets` 软件渲染编译检查，输入清单 SHA-256 为 `81ab2b0d9e8be38ff9b7b637d24cd7aa9da6674bd30bc10861a518ed846b5f75`。
+使用匹配版本的 Rust i686 GNU 标准库和 Debian 签名索引中的 MinGW i686 工具，在 Linux 将合入 OmniFs 回退之前的源码链接为 `winit-software` release。产物为 i386 PE32 GUI，权限和 DPI 清单与源码一致，主程序 9 张图标通过比对。普通与延迟导入表均未发现浏览器或 GNU 动态运行库。相同构建输入也通过了 `i686-pc-windows-msvc --all-targets` 软件渲染编译检查，输入清单 SHA-256 为 `81ab2b0d9e8be38ff9b7b637d24cd7aa9da6674bd30bc10861a518ed846b5f75`。
 
 | i686 GNU 链接产物 | 字节 | SHA-256 |
 | --- | ---: | --- |
 | `HotPE_Client.exe` | 42,140,728 | `2d61bff45bb0109603810e27a1e8dbccaf22b069d12c00b5939370438c87faf1` |
-| `HotPE_Docs.exe` | 3,737,061 | `024b3efc09d155ddc0aa60596d06fb549809281141b1e1e7e95463863ab73569` |
 
 i686 主程序 `9c05e1b3…` 和 `fc4f94c7…` 均从只读介质在官方 AMD64 HotPE 251018 中经 WoW64 实际启动。`fc4f94c7…` 使用 X: RAM 盘夹具工作目录，显示首页并打开设置，从标题栏正常关闭后退出 0，两块虚拟盘写入计数均为零。上表最新链接产物的运行验收仍待完成。
 

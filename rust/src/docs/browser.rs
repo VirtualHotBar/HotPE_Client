@@ -3,18 +3,6 @@ use reqwest::Url;
 
 pub const DOCS_URL: &str = "https://docs.hotpe.top/";
 
-pub fn prefer_webview(
-    webview: impl FnOnce(&str) -> Result<()>,
-    browser: impl FnOnce(&str) -> Result<()>,
-) -> Result<()> {
-    match webview(DOCS_URL) {
-        Ok(()) => Ok(()),
-        Err(webview_error) => browser(DOCS_URL).with_context(|| {
-            format!("系统 WebView 不可用（{webview_error:#}），且默认浏览器打开失败")
-        }),
-    }
-}
-
 pub fn open_browser(url: &str) -> Result<()> {
     let url = browser_url(url)?;
     open_default_browser(&url)
@@ -90,7 +78,6 @@ fn browser_url(raw: &str) -> Result<Url> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::cell::RefCell;
 
     #[test]
     fn browser_targets_are_absolute_http_urls() -> Result<()> {
@@ -117,53 +104,5 @@ mod tests {
             assert!(browser_url(unsupported).is_err(), "{unsupported}");
         }
         Ok(())
-    }
-
-    #[test]
-    fn successful_webview_never_launches_the_browser() -> Result<()> {
-        prefer_webview(
-            |url| {
-                assert_eq!(url, "https://docs.hotpe.top/");
-                Ok(())
-            },
-            |_| panic!("browser started after the WebView succeeded"),
-        )
-    }
-
-    #[test]
-    fn missing_or_failed_webview_launches_the_browser_once_with_the_official_url() -> Result<()> {
-        for reason in [
-            "missing runtime",
-            "environment callback error",
-            "startup timeout",
-        ] {
-            let attempts = RefCell::new(Vec::new());
-            prefer_webview(
-                |url| {
-                    assert_eq!(url, DOCS_URL);
-                    attempts.borrow_mut().push("webview");
-                    Err(anyhow::anyhow!(reason))
-                },
-                |url| {
-                    assert_eq!(url, DOCS_URL);
-                    attempts.borrow_mut().push("browser");
-                    Ok(())
-                },
-            )?;
-            assert_eq!(attempts.into_inner(), ["webview", "browser"]);
-        }
-        Ok(())
-    }
-
-    #[test]
-    fn reports_both_errors_when_the_default_browser_is_unavailable() {
-        let error = prefer_webview(
-            |_| Err(anyhow::anyhow!("missing runtime")),
-            |_| Err(anyhow::anyhow!("missing browser association")),
-        )
-        .unwrap_err();
-        let detail = format!("{error:#}");
-        assert!(detail.contains("missing runtime"));
-        assert!(detail.contains("missing browser association"));
     }
 }

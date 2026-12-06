@@ -17,7 +17,7 @@ cargo run --locked --manifest-path rust/Cargo.toml -- --fixture
 
 从 `86bc29c` 的 Electron 便携版迁移时，退出旧版，将 Rust 便携包解压到新目录。把旧版的 `resources/config.json`、`resources/files/` 以及有未完成模块下载时的 `resources/temp/hpm/` 复制到新目录下相同的位置，再从新目录运行 `HotPE_Client.exe`。保留旧目录即可继续运行旧版。原生自更新要求同架构的原生包和当前可执行文件所在的便携目录。 [配置和缓存对照](../docs/RUST-MIGRATION.md#对照修复)
 
-侧栏和设置里的文档入口访问 `https://docs.hotpe.top/`。Windows 用桌面 Shell 启动便携包内的普通权限文档窗口，优先使用已安装的 WebView2。Linux 优先动态加载系统 WebKitGTK 4.1 或 4.0。系统 WebView 无法启动时，交给系统默认浏览器直接打开原网址。在文档里点击需要新窗口的 HTTP(S) 链接时，默认浏览器打开目标链接，文档窗口留在当前页。原生文档视图用于 `--fixture` 对照。 [文档启动器](src/docs_window/mod.rs)
+侧栏和设置里的文档入口访问 `https://docs.hotpe.top/`，Windows 在内容区嵌入已安装的系统 WebView2。WebView2 不可用或初始化失败时，用默认浏览器打开原网址；文档内需要新窗口的 HTTP(S) 链接也交给默认浏览器。Linux 使用内置离线文档页。原生文档视图同时用于 `--fixture` 对照。客户端清单要求管理员权限，因此 WebView2 宿主也处于高完整性级别；微软建议 WebView2 宿主使用标准用户完整性，正式发布前应评估把提权操作拆到独立进程。 [文档嵌入](src/docs/webview.rs) · [浏览器回退](src/docs/browser.rs)
 
 默认构建使用 Skia CPU。要构建仅使用 Slint 软件渲染器的原生客户端，可运行：
 
@@ -35,7 +35,7 @@ cargo build --locked --release --manifest-path rust/Cargo.toml --target x86_64-p
   --no-default-features --features winit-software
 ```
 
-在 Windows PowerShell 中运行 `./rust/package.ps1`，生成 `out/rust/HotPE_Client.7z` 并打印 SHA-256。便携包包含主程序、当前版本工具以及 `resources/tools/docs` 下的文档窗口和 WebView2 加载器。打包脚本按固定版本下载并校验 Microsoft SDK，也可通过 `-WebView2SdkPackage` 传入已下载的包。运行时使用 Windows 已安装的 WebView2。旧配置、镜像缓存和临时下载属于使用者的便携目录数据。 [SDK 摘要清单](webview2-loader.json)
+在 Windows PowerShell 中运行 `./rust/package.ps1`，生成 `out/rust/HotPE_Client.7z` 并打印 SHA-256。便携包包含主程序、当前版本工具以及 `resources/tools/docs` 下的 WebView2 加载器。打包脚本按固定版本下载并校验 Microsoft SDK，也可通过 `-WebView2SdkPackage` 传入已下载的包。运行时使用 Windows 已安装的 WebView2。旧配置、镜像缓存和临时下载属于使用者的便携目录数据。 [SDK 摘要清单](webview2-loader.json)
 
 用 `./rust/package.ps1 -Renderer Software -OutputDirectory out/rust-software` 可以另外生成软件渲染版便携包。
 
@@ -45,7 +45,7 @@ cargo build --locked --release --manifest-path rust/Cargo.toml --target x86_64-p
 python rust/verify-release.py --exe rust/target/release/HotPE_Client.exe --archive out/rust/HotPE_Client.7z
 ```
 
-验证器检查两份 x64 GUI PE 的权限清单、主程序图标、普通和延迟 DLL 导入、归档结构，以及程序、工具、WebView2 加载器和许可证的字节一致性。Windows 实机验收覆盖文档窗口、浏览器回退、启动、写盘、BCD 和更新。
+验证器检查 x64 GUI PE 的权限清单、主程序图标、普通和延迟 DLL 导入、归档结构，以及程序、工具、WebView2 加载器和许可证的字节一致性。Windows 实机验收覆盖内嵌文档、浏览器回退、启动、写盘、BCD 和更新。
 
 ## 验证
 
