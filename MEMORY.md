@@ -5,7 +5,7 @@
 - The old Electron `main` was archived as `archive/electron-20261206` at
   `86bc29c659fa33d29bde27353896552e16ab8134`. That commit remains the parity
   baseline referenced by `docs/RUST-MIGRATION.md`.
-- New `main` starts at root commit `e48aa9a` with the contents of
+- New `main` starts at root commit `26df54d` with the contents of
   `D:\Downloads\HotPE_Client-Rust-project.zip` (git archive
   `f0692abe8cedb25c2a9b747290b5e0b57eb7f277`). The archive's top-level
   `HotPE_Client-Rust/` directory was flattened into the repository root.
